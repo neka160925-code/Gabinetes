@@ -3,13 +3,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #13151A;
-    color: #F1F5F9;
+    background-color: #0B121E;
+    color: #F8FAFC;
   }
 
   body {
-    background-color: #13151A;
-    color: #F1F5F9;
+    background-color: #0B121E;
+    color: #F8FAFC;
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     letter-spacing: 0.01em;

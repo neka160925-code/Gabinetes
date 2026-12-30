@@ -18,7 +18,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 from zoneinfo import ZoneInfo
 
 import requests
@@ -235,40 +235,147 @@ def extract_price_from_html_tags(soup: BeautifulSoup) -> Optional[float]:
     return None
 
 
-def fetch_store_price(session: requests.Session, url_tienda: str) -> Optional[float]:
-    """Descarga la URL de la tienda e intenta extraer un precio válido en MXN."""
+def _normalize_image_url(raw_url: Any, base_url: str) -> Optional[str]:
+    """Normaliza y valida una URL de imagen http/https."""
+    if not raw_url:
+        return None
+    candidate = str(raw_url).strip()
+    if not candidate or candidate.lower().startswith("data:"):
+        return None
+    resolved = urljoin(base_url, candidate)
+    parsed = urlparse(resolved)
+    if parsed.scheme in ("http", "https") and parsed.netloc:
+        return resolved
+    return None
+
+
+def extract_image_from_meta(soup: BeautifulSoup, base_url: str) -> Optional[str]:
+    """1) Intenta extraer la imagen principal desde og:image / twitter:image."""
+    meta_selectors = [
+        ("meta", {"property": "og:image:secure_url"}),
+        ("meta", {"property": "og:image"}),
+        ("meta", {"name": "og:image"}),
+        ("meta", {"name": "twitter:image"}),
+        ("meta", {"property": "twitter:image"}),
+        ("link", {"rel": "image_src"}),
+    ]
+    for tag_name, attrs in meta_selectors:
+        tag = soup.find(tag_name, attrs=attrs)
+        if not tag:
+            continue
+        raw = tag.get("content") or tag.get("href")
+        img = _normalize_image_url(raw, base_url)
+        if img:
+            return img
+    return None
+
+
+def _extract_image_value(image_field: Any, base_url: str) -> Optional[str]:
+    if isinstance(image_field, str):
+        return _normalize_image_url(image_field, base_url)
+    if isinstance(image_field, list):
+        for entry in image_field:
+            img = _extract_image_value(entry, base_url)
+            if img:
+                return img
+        return None
+    if isinstance(image_field, dict):
+        for key in ("url", "contentUrl", "@id"):
+            if key in image_field:
+                img = _normalize_image_url(image_field.get(key), base_url)
+                if img:
+                    return img
+    return None
+
+
+def _walk_jsonld_image(node: Any, base_url: str) -> Optional[str]:
+    if isinstance(node, list):
+        for item in node:
+            img = _walk_jsonld_image(item, base_url)
+            if img:
+                return img
+        return None
+
+    if not isinstance(node, dict):
+        return None
+
+    if "image" in node:
+        img = _extract_image_value(node.get("image"), base_url)
+        if img:
+            return img
+
+    if "@graph" in node:
+        img = _walk_jsonld_image(node.get("@graph"), base_url)
+        if img:
+            return img
+
+    return None
+
+
+def extract_image_from_jsonld(soup: BeautifulSoup, base_url: str) -> Optional[str]:
+    """2) Intenta extraer la propiedad image dentro de bloques JSON-LD."""
+    scripts = soup.find_all("script", attrs={"type": re.compile(r"ld\+json", re.I)})
+    for script in scripts:
+        raw = script.string or script.get_text()
+        if not raw or not raw.strip():
+            continue
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        img = _walk_jsonld_image(data, base_url)
+        if img:
+            return img
+    return None
+
+
+def fetch_store_metadata(
+    session: requests.Session,
+    url_tienda: str,
+    need_image: bool = True,
+) -> tuple[Optional[float], Optional[str]]:
+    """Descarga url_tienda una sola vez y extrae (precio_mxn, imagen_url)."""
     url = str(url_tienda or "").strip()
     if not url:
-        return None
+        return None, None
 
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
-        return None
+        return None, None
 
     # Las URLs de búsqueda (/s?k=...) no corresponden a una ficha de producto individual;
     # se omite scraping ambiguo para usar precio_respaldo hasta que se configure la URL exacta del producto.
     if parsed.path.rstrip("/") == "/s" and "k=" in parsed.query:
-        return None
+        return None, None
 
     try:
         response = session.get(url, headers=BROWSER_HEADERS, timeout=REQUEST_TIMEOUT_SEC)
         if response.status_code != 200 or not response.text:
-            return None
+            return None, None
     except requests.RequestException:
-        return None
+        return None, None
 
     soup = BeautifulSoup(response.text, "html.parser")
+    final_url = response.url or url
 
+    extracted_price: Optional[float] = None
     for extractor in (
         extract_price_from_meta,
         extract_price_from_jsonld,
         extract_price_from_html_tags,
     ):
-        price = extractor(soup)
-        if price is not None:
-            return price
+        extracted_price = extractor(soup)
+        if extracted_price is not None:
+            break
 
-    return None
+    extracted_image: Optional[str] = None
+    if need_image:
+        extracted_image = (
+            extract_image_from_meta(soup, final_url)
+            or extract_image_from_jsonld(soup, final_url)
+        )
+
+    return extracted_price, extracted_image
 
 
 def build_catalog() -> dict[str, Any]:
@@ -285,10 +392,12 @@ def build_catalog() -> dict[str, Any]:
     processed_products: list[dict[str, Any]] = []
     scraped_count = 0
     fallback_count = 0
+    images_extracted_count = 0
 
     for idx, item in enumerate(source_products):
+        es_incluido = bool(item.get("es_incluido"))
         precio_respaldo = float(item.get("precio_respaldo") or 0)
-        if precio_respaldo <= 0:
+        if precio_respaldo < 0 or (precio_respaldo == 0 and not es_incluido):
             raise ValueError(
                 f"El producto '{item.get('id', idx)}' tiene un precio_respaldo inválido (<= 0)."
             )
@@ -296,43 +405,75 @@ def build_catalog() -> dict[str, Any]:
         margen_porcentaje = float(item.get("margen_porcentaje") or 0)
         url_tienda = str(item.get("url_tienda") or "").strip()
         url_afiliado = str(item.get("url_afiliado") or url_tienda).strip()
+        manual_imagen_url = str(item.get("imagen_url") or "").strip()
+        marca = str(item.get("marca") or "").strip()
+        gama = str(item.get("gama") or "").strip().lower()
 
-        live_price = fetch_store_price(session, url_tienda)
-        if live_price is not None and live_price > 0:
-            precio_base = live_price
-            fuente_precio = "tienda"
-            scraped_count += 1
-        else:
-            precio_base = precio_respaldo
-            fuente_precio = "respaldo"
+        if es_incluido and precio_respaldo == 0:
+            live_price, scraped_image = None, None
+            precio_base = 0.0
+            precio_final = 0
+            fuente_precio = "incluido"
             fallback_count += 1
+        else:
+            live_price, scraped_image = fetch_store_metadata(
+                session, url_tienda, need_image=(not bool(manual_imagen_url))
+            )
 
-        precio_final = int(round(precio_base * (1.0 + margen_porcentaje / 100.0)))
-        if precio_final <= 0:
-            precio_base = precio_respaldo
-            precio_final = max(1, int(round(precio_respaldo * (1.0 + margen_porcentaje / 100.0))))
-            fuente_precio = "respaldo"
+            if live_price is not None and live_price > 0:
+                precio_base = live_price
+                fuente_precio = "tienda"
+                scraped_count += 1
+            else:
+                precio_base = precio_respaldo
+                fuente_precio = "respaldo"
+                fallback_count += 1
 
-        processed_products.append(
-            {
-                "id": str(item.get("id") or f"item-{idx + 1}"),
-                "categoria": str(item.get("categoria") or "").strip(),
-                "nombre": str(item.get("nombre") or "").strip(),
-                "socket": str(item.get("socket") or "N/A").strip(),
-                "ram_tipo": str(item.get("ram_tipo") or "N/A").strip(),
-                "watts": int(round(float(item.get("watts") or 0))),
-                "precio_base": round(precio_base, 2),
-                "precio_respaldo": round(precio_respaldo, 2),
-                "margen_porcentaje": margen_porcentaje,
-                "precio_final": precio_final,
-                "fuente_precio": fuente_precio,
-                "url_tienda": url_tienda,
-                "url_afiliado": url_afiliado,
-                "imagen_url": str(item.get("imagen_url") or "").strip(),
-            }
-        )
+            precio_final = int(round(precio_base * (1.0 + margen_porcentaje / 100.0)))
+            if precio_final <= 0:
+                precio_base = precio_respaldo
+                precio_final = max(1, int(round(precio_respaldo * (1.0 + margen_porcentaje / 100.0))))
+                fuente_precio = "respaldo"
 
-        if url_tienda and live_price is not None:
+        if manual_imagen_url:
+            imagen_url_final = manual_imagen_url
+        elif scraped_image:
+            imagen_url_final = scraped_image
+            images_extracted_count += 1
+        else:
+            imagen_url_final = ""
+
+        raw_dias = item.get("dias_envio_proveedor")
+        try:
+            dias_envio = int(raw_dias) if raw_dias is not None and int(raw_dias) > 0 else 3
+        except (TypeError, ValueError):
+            dias_envio = 3
+
+        product_entry: dict[str, Any] = {
+            "id": str(item.get("id") or f"item-{idx + 1}"),
+            "categoria": str(item.get("categoria") or "").strip(),
+            "nombre": str(item.get("nombre") or "").strip(),
+            "marca": marca,
+            "gama": gama,
+            "socket": str(item.get("socket") or "N/A").strip(),
+            "ram_tipo": str(item.get("ram_tipo") or "N/A").strip(),
+            "watts": int(round(float(item.get("watts") or 0))),
+            "dias_envio_proveedor": dias_envio,
+            "precio_base": round(precio_base, 2),
+            "precio_respaldo": round(precio_respaldo, 2),
+            "margen_porcentaje": margen_porcentaje,
+            "precio_final": precio_final,
+            "fuente_precio": fuente_precio,
+            "url_tienda": url_tienda,
+            "url_afiliado": url_afiliado,
+            "imagen_url": imagen_url_final,
+        }
+        if es_incluido:
+            product_entry["es_incluido"] = True
+
+        processed_products.append(product_entry)
+
+        if url_tienda and (live_price is not None or scraped_image is not None):
             time.sleep(DELAY_BETWEEN_REQUESTS_SEC)
 
     now_utc = datetime.now(timezone.utc)
@@ -347,6 +488,7 @@ def build_catalog() -> dict[str, Any]:
             "total_productos": len(processed_products),
             "actualizados_desde_tienda": scraped_count,
             "con_precio_respaldo": fallback_count,
+            "imagenes_extraidas": images_extracted_count,
         },
         "productos": processed_products,
     }
@@ -361,8 +503,8 @@ def main() -> None:
     resumen = catalog["resumen"]
     print(
         f"catalogo.json generado correctamente ({resumen['total_productos']} productos | "
-        f"tienda: {resumen['actualizados_desde_tienda']} | respaldo: {resumen['con_precio_respaldo']}) "
-        f"— {catalog['fecha_actualizacion']}"
+        f"tienda: {resumen['actualizados_desde_tienda']} | respaldo: {resumen['con_precio_respaldo']} | "
+        f"imágenes og:image: {resumen['imagenes_extraidas']}) — {catalog['fecha_actualizacion']}"
     )
 
 

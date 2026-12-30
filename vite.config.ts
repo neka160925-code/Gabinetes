@@ -30,6 +30,11 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(rootCatalog)) {
             fs.copyFileSync(rootCatalog, distCatalog);
           }
+          const rootLogo = path.resolve(__dirname, 'logo.png');
+          const distLogo = path.resolve(distDir, 'logo.png');
+          if (fs.existsSync(distDir) && fs.existsSync(rootLogo)) {
+            fs.copyFileSync(rootLogo, distLogo);
+          }
         },
       },
     ],
