@@ -1,0 +1,2519 @@
+<!doctype html>
+<html lang="es-MX" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ensamble MX — Armado de PCs a Medida</title>
+    <meta
+      name="description"
+      content="Configurador profesional de PCs a medida en México con carga desde Google Sheets, validación de compatibilidad y watts, estimador de FPS en 1080p y cotización directa por WhatsApp."
+    />
+    <meta property="og:title" content="Ensamble MX — Armado de PCs a Medida" />
+    <meta
+      property="og:description"
+      content="Arma tu PC a medida en México con precios transparentes en MXN, validación inteligente de compatibilidad, cálculo de watts y cotización lista por WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Tipografía profesional: Archivo (Display), Plus Jakarta Sans (Cuerpo), IBM Plex Mono (Datos tabulares) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS compilado por Vite con respaldo automático CDN para uso en un solo archivo standalone -->
+    <link
+      rel="stylesheet"
+      href="/src/index.css"
+      onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);"
+    />
+
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html {
+        scroll-behavior: smooth;
+        background-color: #13151a;
+        color: #f1f5f9;
+      }
+      body {
+        background-color: #13151a;
+        color: #f1f5f9;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        letter-spacing: 0.01em;
+      }
+      h1,
+      h2,
+      h3,
+      .font-display {
+        font-family: "Archivo", "Plus Jakarta Sans", system-ui, sans-serif;
+        text-wrap: balance;
+      }
+      .font-mono-num {
+        font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      /* Scrollbar discreta en paneles largos */
+      .custom-scroll::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .custom-scroll::-webkit-scrollbar-track {
+        background: #13151a;
+      }
+      .custom-scroll::-webkit-scrollbar-thumb {
+        background: #2c313c;
+        border-radius: 999px;
+      }
+      .custom-scroll::-webkit-scrollbar-thumb:hover {
+        background: #3e4554;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-[#13151A] text-slate-100 min-h-screen flex flex-col selection:bg-[#3B82F6]/30 selection:text-white">
+    <!-- =================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN (CONTRATO 3 ZONAS)                              -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-40 bg-[#13151A]/95 backdrop-blur-md border-b border-[#2C313C]">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        <!-- Zona 1: Marca en una sola línea -->
+        <a
+          href="#inicio"
+          class="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-slate-200 transition-colors"
+        >
+          Ensamble MX
+        </a>
+
+        <!-- Zona 2: 4 enlaces de navegación concisos -->
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
+          <a href="#armador" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Armador</a>
+          <a href="#servicios" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Servicios</a>
+          <a href="#resumen" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Rendimiento</a>
+          <a href="#proceso" class="hover:text-white transition-colors whitespace-nowrap shrink-0">Proceso</a>
+        </nav>
+
+        <!-- Zona 3: 1 acción principal -->
+        <div class="flex items-center shrink-0">
+          <a
+            href="#armador"
+            class="px-4 py-2 text-sm font-semibold text-white bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors whitespace-nowrap shrink-0"
+          >
+            Armar mi PC
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio" class="flex-1">
+      <!-- =================================================================== -->
+      <!-- HERO SOBRIO Y PROFESIONAL                                           -->
+      <!-- =================================================================== -->
+      <section class="border-b border-[#2C313C]">
+        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            <!-- Columna editorial -->
+            <div class="lg:col-span-6 flex flex-col justify-center">
+              <p class="text-xs font-medium text-slate-400 mb-4 tracking-wide">
+                Ensamblaje a medida en México · Precios en MXN · Compatibilidad verificada
+              </p>
+
+              <h1
+                class="font-display font-bold text-white tracking-tight leading-[1.08] mb-5"
+                style="font-size: clamp(2.15rem, 3.6vw, 3.35rem);"
+              >
+                Configura tu PC con margen transparente y sin cuellos de botella
+              </h1>
+
+              <p class="text-base text-slate-400 leading-relaxed max-w-xl mb-8">
+                Selecciona pieza por pieza con validación automática de socket, memoria RAM y consumo real en Watts. Paga el costo directo de proveedor más un margen justo y recibe tu cotización lista por WhatsApp.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-4">
+                <a
+                  href="#armador"
+                  class="px-6 py-3 text-sm font-semibold text-white bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                >
+                  Comenzar configuración
+                </a>
+                <button
+                  type="button"
+                  id="btn-preset-hero"
+                  class="px-5 py-3 text-sm font-medium text-slate-200 bg-[#1C1F26] hover:bg-[#232730] border border-[#2C313C] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Cargar equipo recomendado AM5
+                </button>
+              </div>
+            </div>
+
+            <!-- Columna visual de estudio -->
+            <div class="lg:col-span-6">
+              <div class="relative h-full min-h-[260px] lg:min-h-[360px] rounded-xl overflow-hidden border border-[#2C313C] bg-[#1C1F26]">
+                <img
+                  src="/src/assets/images/hero_custom_pc_mx_1798671548125.jpg"
+                  alt="Computadora de escritorio ensamblada a medida en gabinete negro mate con vidrio templado ahumado y cableado limpio"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover object-center"
+                  onerror="this.style.display='none'; document.getElementById('hero-img-fallback').classList.remove('hidden');"
+                />
+                <div
+                  id="hero-img-fallback"
+                  class="hidden w-full h-full min-h-[260px] flex flex-col items-center justify-center p-8 text-center bg-[#1C1F26]"
+                >
+                  <svg class="w-16 h-16 text-[#3B82F6] mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="4" y="2" width="16" height="20" rx="2" />
+                    <line x1="8" y1="6" x2="16" y2="6" />
+                    <rect x="7" y="10" width="10" height="8" rx="1" />
+                    <circle cx="12" cy="14" r="1.5" />
+                  </svg>
+                  <p class="font-display text-base font-semibold text-white">Ensamblaje Profesional a Medida</p>
+                  <p class="text-xs text-slate-400 mt-1">Gestión limpia de cables y pruebas térmicas de estabilidad</p>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#13151A]/90 via-[#13151A]/40 to-transparent px-5 py-4 flex items-center justify-between gap-4 text-xs text-slate-300">
+                  <span>Ensamblaje en banco antiestático ESD</span>
+                  <span class="font-mono-num text-slate-200">Pruebas térmicas 45 min</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Franja de 4 datos clave a ancho completo debajo del hero -->
+          <div class="mt-10 pt-8 border-t border-[#2C313C] grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div>
+              <p class="font-mono-num text-xl font-semibold text-white">100% Compatible</p>
+              <p class="text-xs text-slate-400 mt-1">Filtro automático AM4, AM5 y LGA1700</p>
+            </div>
+            <div>
+              <p class="font-mono-num text-xl font-semibold text-white">Desde $650 MXN</p>
+              <p class="text-xs text-slate-400 mt-1">Servicio de ensamblaje o lista gratis</p>
+            </div>
+            <div>
+              <p class="font-mono-num text-xl font-semibold text-white">Margen transparente</p>
+              <p class="text-xs text-slate-400 mt-1">Costo de proveedor sin sobreprecios</p>
+            </div>
+            <div>
+              <p class="font-mono-num text-xl font-semibold text-white">Envío asegurado</p>
+              <p class="text-xs text-slate-400 mt-1">Entrega en CDMX y toda la República</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- ARMADOR PASO A PASO + PANEL LATERAL FIJO                            -->
+      <!-- =================================================================== -->
+      <section id="armador" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Cabecera del configurador + Preconfiguraciones rápidas -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              Armador de PC paso a paso
+            </h2>
+            <p class="text-sm text-slate-400 mt-1.5" id="catalog-source-caption">
+              Cargando catálogo de componentes actualizados en MXN...
+            </p>
+          </div>
+
+          <!-- Preconfiguraciones rápidas y limpiar -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-slate-400 mr-1">Bases rápidas:</span>
+            <button
+              type="button"
+              data-preset="entrada"
+              class="preset-btn px-3 py-2 text-xs font-medium text-slate-200 bg-[#1C1F26] hover:bg-[#242832] border border-[#2C313C] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              1080p Entrada (i5 + RX 9050)
+            </button>
+            <button
+              type="button"
+              data-preset="equilibrada"
+              class="preset-btn px-3 py-2 text-xs font-medium text-slate-200 bg-[#1C1F26] hover:bg-[#242832] border border-[#2C313C] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              AM5 Equilibrada (7600X + RTX 5060)
+            </button>
+            <button
+              type="button"
+              data-preset="pro"
+              class="preset-btn px-3 py-2 text-xs font-medium text-slate-200 bg-[#1C1F26] hover:bg-[#242832] border border-[#2C313C] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Alto Rendimiento (7800X3D + RX 9060 XT)
+            </button>
+            <button
+              type="button"
+              id="btn-reset-build"
+              class="px-3 py-2 text-xs font-medium text-slate-400 hover:text-white border border-transparent hover:border-[#2C313C] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Limpiar
+            </button>
+          </div>
+        </div>
+
+        <!-- Notificación en línea de compatibilidad / carga -->
+        <div
+          id="inline-notice"
+          role="status"
+          aria-live="polite"
+          class="hidden mb-6 px-4 py-3 rounded-lg border text-sm flex items-start justify-between gap-4"
+        >
+          <span id="inline-notice-text"></span>
+          <button
+            type="button"
+            id="inline-notice-close"
+            class="text-xs font-medium text-slate-400 hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
+            aria-label="Cerrar aviso"
+          >
+            Cerrar
+          </button>
+        </div>
+
+        <!-- Cuadrícula principal: Configurador (izq) + Panel fijo de cotización (der) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- COLUMNA IZQUIERDA: Pasos y catálogo -->
+          <div class="lg:col-span-8 space-y-6">
+            <!-- Barra de pasos interactiva -->
+            <div class="bg-[#1C1F26] border border-[#2C313C] rounded-xl p-2">
+              <div
+                id="steps-nav"
+                role="tablist"
+                aria-label="Pasos del armador"
+                class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"
+              >
+                <!-- Generado dinámicamente por JS -->
+              </div>
+            </div>
+
+            <!-- Cabecera del paso activo + búsqueda y orden -->
+            <div class="bg-[#1C1F26] border border-[#2C313C] rounded-xl p-5 sm:p-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#2C313C]">
+                <div>
+                  <p class="text-xs font-medium text-slate-400" id="active-step-index">Paso 1 de 8</p>
+                  <h3 class="font-display text-xl font-bold text-white mt-0.5" id="active-step-title">
+                    Procesador (CPU)
+                  </h3>
+                  <p class="text-xs text-slate-400 mt-1" id="active-step-subtitle">
+                    Elige el cerebro de tu equipo; filtraremos tarjetas madre y RAM automáticamente.
+                  </p>
+                </div>
+
+                <!-- Controles de búsqueda y ordenamiento -->
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <div class="relative">
+                    <label for="search-component" class="sr-only">Buscar componente</label>
+                    <input
+                      type="search"
+                      id="search-component"
+                      placeholder="Buscar modelo..."
+                      class="w-40 sm:w-48 bg-[#13151A] border border-[#2C313C] rounded-lg pl-3 pr-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-[#3B82F6] transition-colors"
+                    />
+                  </div>
+                  <label for="sort-component" class="sr-only">Ordenar por</label>
+                  <select
+                    id="sort-component"
+                    class="bg-[#13151A] border border-[#2C313C] rounded-lg px-3 py-2 text-xs text-slate-200 focus:border-[#3B82F6] transition-colors cursor-pointer"
+                  >
+                    <option value="price-asc">Precio: menor a mayor</option>
+                    <option value="price-desc">Precio: mayor a menor</option>
+                    <option value="watts-asc">Watts: menor a mayor</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Aviso contextual de compatibilidad del paso actual -->
+              <div
+                id="step-filter-context"
+                class="hidden mt-4 px-3.5 py-2.5 rounded-lg bg-[#13151A] border border-[#2C313C] text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2"
+              ></div>
+
+              <!-- Cuadrícula de componentes -->
+              <div id="components-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Tarjetas generadas dinámicamente -->
+              </div>
+
+              <!-- Navegación inferior entre pasos -->
+              <div class="mt-6 pt-5 border-t border-[#2C313C] flex items-center justify-between gap-4">
+                <button
+                  type="button"
+                  id="btn-prev-step"
+                  class="px-4 py-2.5 text-sm font-medium text-slate-300 hover:text-white bg-[#13151A] hover:bg-[#232730] border border-[#2C313C] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                >
+                  Paso anterior
+                </button>
+                <div class="text-xs text-slate-400 hidden sm:block font-mono-num" id="step-progress-text">
+                  0 de 8 piezas seleccionadas
+                </div>
+                <button
+                  type="button"
+                  id="btn-next-step"
+                  class="px-5 py-2.5 text-sm font-semibold text-white bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Siguiente paso
+                </button>
+              </div>
+            </div>
+
+            <!-- SECCIÓN DE MODALIDADES DE COMPRA / SERVICIO -->
+            <div id="servicios" class="bg-[#1C1F26] border border-[#2C313C] rounded-xl p-5 sm:p-6">
+              <div class="pb-4 border-b border-[#2C313C]">
+                <h3 class="font-display text-lg font-bold text-white">Modalidad de compra y ensamblaje</h3>
+                <p class="text-xs text-slate-400 mt-1">
+                  Elige si deseas que armemos y probemos tu equipo en nuestro taller o si prefieres comprar las piezas directamente por tu cuenta.
+                </p>
+              </div>
+
+              <div class="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4" role="radiogroup" aria-label="Modalidad de servicio">
+                <!-- Opción 1: Armado Estándar -->
+                <button
+                  type="button"
+                  data-service="estandar"
+                  class="service-option text-left p-4 rounded-xl border transition-colors cursor-pointer flex flex-col justify-between"
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-display font-semibold text-sm text-white">Armado Estándar</span>
+                      <span class="font-mono-num text-sm font-semibold text-white">$650 MXN</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                      Ensamblaje limpio, gestión profesional de cables, instalación en banco antiestático y pruebas de encendido.
+                    </p>
+                  </div>
+                  <p class="text-xs font-medium mt-4 service-state-label text-[#3B82F6]">Seleccionado</p>
+                </button>
+
+                <!-- Opción 2: Armado Pro Gaming / IA -->
+                <button
+                  type="button"
+                  data-service="pro"
+                  class="service-option text-left p-4 rounded-xl border transition-colors cursor-pointer flex flex-col justify-between"
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-display font-semibold text-sm text-white">Armado Pro Gaming / IA</span>
+                      <span class="font-mono-num text-sm font-semibold text-white">$950 MXN</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                      Incluye actualización de BIOS, perfil XMP/EXPO, Windows y drivers optimizados, más pruebas de estrés térmico.
+                    </p>
+                  </div>
+                  <p class="text-xs font-medium mt-4 service-state-label text-slate-500">Elegir modalidad</p>
+                </button>
+
+                <!-- Opción 3: Solo Lista de Compras -->
+                <button
+                  type="button"
+                  data-service="lista"
+                  class="service-option text-left p-4 rounded-xl border transition-colors cursor-pointer flex flex-col justify-between"
+                >
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-display font-semibold text-sm text-white">Solo Lista de Compras</span>
+                      <span class="font-mono-num text-sm font-semibold text-white">$0 MXN</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                      Sin costo de ensamblaje. Muestra enlaces directos de afiliado para comprar cada componente en tiendas de México.
+                    </p>
+                  </div>
+                  <p class="text-xs font-medium mt-4 service-state-label text-slate-500">Elegir modalidad</p>
+                </button>
+              </div>
+
+              <!-- Lista de enlaces directos de afiliado (visible cuando se elige Solo Lista de Compras) -->
+              <div id="affiliate-links-panel" class="hidden mt-5 pt-5 border-t border-[#2C313C]">
+                <div class="flex items-center justify-between gap-4 mb-3">
+                  <h4 class="font-display text-sm font-semibold text-white">
+                    Enlaces directos de compra por componente
+                  </h4>
+                  <span class="text-xs text-slate-400">Se abren en nueva pestaña</span>
+                </div>
+                <div id="affiliate-links-list" class="divide-y divide-[#2C313C]">
+                  <!-- Generado dinámicamente -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: Panel lateral fijo con resumen, watts, FPS y WhatsApp -->
+          <aside id="resumen" class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+            <div class="bg-[#1C1F26] border border-[#2C313C] rounded-xl overflow-hidden">
+              <!-- Encabezado resumen -->
+              <div class="px-5 py-4 border-b border-[#2C313C] flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-display text-base font-bold text-white">Resumen de tu equipo</h3>
+                  <p class="text-xs text-slate-400 mt-0.5" id="summary-count-label">0 de 8 componentes</p>
+                </div>
+                <span class="font-mono-num text-xs text-slate-400">MXN</span>
+              </div>
+
+              <!-- Alerta de Watts / Compatibilidad -->
+              <div class="px-5 py-4 border-b border-[#2C313C]">
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="text-slate-400">Consumo estimado</span>
+                  <span class="font-mono-num font-semibold text-slate-100" id="watts-summary-label">0 W</span>
+                </div>
+
+                <!-- Barra de carga eléctrica -->
+                <div class="w-full h-2 bg-[#13151A] rounded-full overflow-hidden border border-[#2C313C]">
+                  <div
+                    id="watts-bar"
+                    class="h-full bg-[#3B82F6] transition-all duration-200"
+                    style="width: 0%"
+                  ></div>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px] text-slate-400 mt-2">
+                  <span id="watts-recommended-label">Fuente recomendada: —</span>
+                  <span id="watts-psu-label" class="font-mono-num">Fuente elegida: —</span>
+                </div>
+
+                <!-- Alerta en rojo si la fuente elegida es insuficiente -->
+                <div
+                  id="psu-warning-box"
+                  role="alert"
+                  class="hidden mt-3 px-3 py-2.5 rounded-lg bg-red-500/10 border border-red-500/40 text-red-300 text-xs leading-relaxed flex items-start gap-2.5"
+                >
+                  <svg class="w-4 h-4 text-red-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                  <span id="psu-warning-text"></span>
+                </div>
+
+                <!-- Confirmación limpia cuando la fuente es suficiente -->
+                <div
+                  id="psu-ok-box"
+                  class="hidden mt-3 text-xs text-emerald-400 flex items-center gap-2"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  <span id="psu-ok-text">Fuente con margen seguro de potencia.</span>
+                </div>
+              </div>
+
+              <!-- Lista de los 8 componentes -->
+              <div id="summary-items-list" class="px-5 divide-y divide-[#2C313C] max-h-[300px] overflow-y-auto custom-scroll">
+                <!-- Generado por JS -->
+              </div>
+
+              <!-- Estimador visual de rendimiento (FPS en 1080p) -->
+              <div class="px-5 py-4 border-t border-[#2C313C] bg-[#181B22]">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h4 class="font-display text-xs font-semibold text-white tracking-wide">
+                    Estimador de rendimiento (1080p)
+                  </h4>
+                  <span class="text-[11px] text-slate-400 font-mono-num" id="fps-tier-label">Sin combo</span>
+                </div>
+
+                <div id="fps-estimator-body">
+                  <!-- Generado dinámicamente por JS -->
+                </div>
+              </div>
+
+              <!-- Desglose de totales + CTA WhatsApp -->
+              <div class="px-5 py-5 border-t border-[#2C313C] space-y-3">
+                <div class="space-y-1.5 text-xs">
+                  <div class="flex items-center justify-between text-slate-400">
+                    <span>Componentes (precio transparente)</span>
+                    <span class="font-mono-num text-slate-200" id="total-parts-mxn">$0 MXN</span>
+                  </div>
+                  <div class="flex items-center justify-between text-slate-400">
+                    <span id="total-service-name">Armado Estándar</span>
+                    <span class="font-mono-num text-slate-200" id="total-service-mxn">$650 MXN</span>
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-[#2C313C] flex items-baseline justify-between gap-3">
+                  <span class="text-sm font-semibold text-white">Total estimado</span>
+                  <span class="font-mono-num text-2xl font-bold text-white" id="grand-total-mxn">$650 MXN</span>
+                </div>
+
+                <div class="pt-1 space-y-2.5">
+                  <a
+                    id="btn-whatsapp-quote"
+                    href="#armador"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-3 px-4 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors text-center"
+                  >
+                    <span>📲 Pedir Cotización por WhatsApp</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    id="btn-copy-summary"
+                    class="w-full py-2.5 px-4 rounded-lg bg-[#13151A] hover:bg-[#232730] border border-[#2C313C] text-slate-300 hover:text-white text-xs font-medium transition-colors cursor-pointer"
+                  >
+                    Copiar lista y cotización al portapapeles
+                  </button>
+                </div>
+
+                <p id="whatsapp-hint" class="text-[11px] text-slate-500 text-center leading-relaxed">
+                  Selecciona al menos un componente para generar tu mensaje personalizado.
+                </p>
+              </div>
+            </div>
+
+            <!-- Botón discreto para dueños del negocio: Guía rápida Google Sheets -->
+            <div class="flex justify-end">
+              <button
+                type="button"
+                id="btn-open-sheets-guide"
+                class="text-xs text-slate-500 hover:text-slate-200 transition-colors py-1.5 px-2 rounded cursor-pointer"
+              >
+                ⚙️ Guía rápida: Conectar mi Google Sheets
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECCIÓN DE PROCESO Y TRANSPARENCIA DEL TALLER                       -->
+      <!-- =================================================================== -->
+      <section id="proceso" class="border-t border-[#2C313C] bg-[#161920]">
+        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            <div class="lg:col-span-5">
+              <div class="h-full min-h-[240px] rounded-xl overflow-hidden border border-[#2C313C] bg-[#1C1F26]">
+                <img
+                  src="/src/assets/images/workshop_assembly_desk_1798671548025.jpg"
+                  alt="Banco de armado profesional con tarjeta madre negra, destornillador antiestático y unidad NVMe"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-cover object-center"
+                  onerror="this.style.display='none';"
+                />
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col justify-center">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+                Cómo trabajamos cada ensamble
+              </h2>
+              <p class="text-sm text-slate-400 leading-relaxed mb-8 max-w-2xl">
+                Cada cotización se calcula en tiempo real tomando el costo directo de distribuidor en México más un margen transparente y fijo, sin cargos ocultos ni piezas sobredimensionadas.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="pt-4 border-t border-[#2C313C]">
+                  <p class="font-mono-num text-xs text-[#3B82F6] font-semibold mb-1.5">01</p>
+                  <h3 class="font-display text-sm font-semibold text-white mb-1.5">Validación técnica</h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    Revisamos disponibilidad en almacén MX, dimensiones físicas del gabinete y margen eléctrico real antes de confirmar.
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-[#2C313C]">
+                  <p class="font-mono-num text-xs text-[#3B82F6] font-semibold mb-1.5">02</p>
+                  <h3 class="font-display text-sm font-semibold text-white mb-1.5">Armado y pruebas</h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    Ensamble con gestión limpia de cables, actualización de BIOS en modalidad Pro y reporte fotográfico de temperaturas.
+                  </p>
+                </div>
+                <div class="pt-4 border-t border-[#2C313C]">
+                  <p class="font-mono-num text-xs text-[#3B82F6] font-semibold mb-1.5">03</p>
+                  <h3 class="font-display text-sm font-semibold text-white mb-1.5">Entrega protegida</h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    Empaque con espuma interna protectora de GPU, cajas originales de tus piezas y soporte post-entrega en México.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- PIE DE PÁGINA SOBRIO                                                -->
+    <!-- =================================================================== -->
+    <footer class="border-t border-[#2C313C] bg-[#13151A] pb-20 lg:pb-0">
+      <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="font-display font-semibold text-slate-300">Ensamble MX</span>
+          <span aria-hidden="true">·</span>
+          <span>Precios referenciales en MXN sujetos a cambio de inventario.</span>
+          <span id="footer-updated-sep" class="hidden" aria-hidden="true">·</span>
+          <span id="footer-updated-at" class="hidden font-mono-num text-slate-400"></span>
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="#armador" class="hover:text-slate-200 transition-colors">Armador</a>
+          <a href="#servicios" class="hover:text-slate-200 transition-colors">Modalidades</a>
+          <button
+            type="button"
+            id="btn-open-sheets-guide-footer"
+            class="hover:text-slate-200 transition-colors cursor-pointer"
+          >
+            ⚙️ Conectar Google Sheets
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- BARRA MÓVIL INFERIOR COMPACTA (<= 15% ALTURA MÓVIL)                 -->
+    <!-- =================================================================== -->
+    <div class="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-[#1C1F26]/95 backdrop-blur-md border-t border-[#2C313C] px-4 py-3 flex items-center justify-between gap-4">
+      <div>
+        <p class="text-[11px] text-slate-400" id="mobile-bar-count">0 piezas · Estándar</p>
+        <p class="font-mono-num text-base font-bold text-white" id="mobile-bar-total">$650 MXN</p>
+      </div>
+      <a
+        href="#resumen"
+        class="px-4 py-2 text-xs font-semibold text-white bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors whitespace-nowrap shrink-0"
+      >
+        Ver resumen y cotizar
+      </a>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODAL DISCRETO: GUÍA RÁPIDA PARA CONECTAR GOOGLE SHEETS             -->
+    <!-- =================================================================== -->
+    <div
+      id="sheets-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sheets-modal-title"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+    >
+      <div class="w-full max-w-2xl bg-[#1C1F26] border border-[#2C313C] rounded-xl overflow-hidden max-h-[90vh] flex flex-col">
+        <!-- Encabezado modal -->
+        <div class="px-6 py-4 border-b border-[#2C313C] flex items-center justify-between gap-4">
+          <div>
+            <h3 id="sheets-modal-title" class="font-display text-lg font-bold text-white">
+              Conectar tu hoja de Google Sheets en 3 clics
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Actualiza precios, márgenes e inventario sin tocar código cada semana.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btn-close-sheets-modal"
+            class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-[#252932] transition-colors cursor-pointer"
+            aria-label="Cerrar ventana"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Cuerpo modal -->
+        <div class="p-6 overflow-y-auto custom-scroll space-y-6 text-sm text-slate-300">
+          <!-- 3 pasos -->
+          <ol class="space-y-4">
+            <li class="flex gap-3.5">
+              <span class="font-mono-num text-xs font-semibold text-[#3B82F6] mt-0.5 shrink-0">01</span>
+              <div>
+                <p class="font-semibold text-white">Prepara las columnas exactas en tu hoja</p>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                  Usa estos encabezados en la fila 1 (en Fuentes de Poder, la columna <code class="font-mono-num text-slate-200">watts</code> representa la capacidad en Watts, ej. 650 o 750):
+                </p>
+                <div class="mt-2.5 p-3 rounded-lg bg-[#13151A] border border-[#2C313C] font-mono-num text-[11px] text-slate-200 overflow-x-auto">
+                  categoria,nombre,socket,ram_tipo,watts,precio_proveedor,margen_porcentaje,enlace_afiliado,imagen_url
+                </div>
+                <div class="mt-2.5 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    id="btn-copy-csv-headers"
+                    class="px-3 py-1.5 text-xs font-medium text-slate-200 bg-[#13151A] hover:bg-[#252932] border border-[#2C313C] rounded-lg transition-colors cursor-pointer"
+                  >
+                    Copiar encabezados
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-download-csv-template"
+                    class="px-3 py-1.5 text-xs font-medium text-white bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors cursor-pointer"
+                  >
+                    Descargar plantilla CSV lista
+                  </button>
+                </div>
+              </div>
+            </li>
+
+            <li class="flex gap-3.5">
+              <span class="font-mono-num text-xs font-semibold text-[#3B82F6] mt-0.5 shrink-0">02</span>
+              <div>
+                <p class="font-semibold text-white">Publica la hoja como CSV (3 clics)</p>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                  Dentro de Google Sheets haz clic en <strong class="text-slate-200">Archivo</strong> → <strong class="text-slate-200">Compartir</strong> → <strong class="text-slate-200">Publicar en la web</strong>. Selecciona tu pestaña, cambia el formato de <em>Página web</em> a <strong class="text-slate-200">Valores separados por comas (.csv)</strong> y pulsa <strong class="text-slate-200">Publicar</strong>.
+                </p>
+              </div>
+            </li>
+
+            <li class="flex gap-3.5">
+              <span class="font-mono-num text-xs font-semibold text-[#3B82F6] mt-0.5 shrink-0">03</span>
+              <div>
+                <p class="font-semibold text-white">Pega el enlace en el archivo index.html</p>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                  Copia la URL CSV generada y pégala en la constante <code class="font-mono-num text-slate-200">GOOGLE_SHEET_CSV_URL</code> al inicio del bloque <code class="font-mono-num text-slate-200">&lt;script&gt;</code>. También configura tu número en <code class="font-mono-num text-slate-200">WHATSAPP_NEGOCIO</code>.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <!-- Probador en vivo del enlace CSV -->
+          <div class="pt-5 border-t border-[#2C313C]">
+            <label for="test-csv-url-input" class="block text-xs font-semibold text-white mb-1.5">
+              Probar tu enlace CSV ahora mismo (vista previa local)
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                type="url"
+                id="test-csv-url-input"
+                placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
+                class="flex-1 bg-[#13151A] border border-[#2C313C] rounded-lg px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-[#3B82F6]"
+              />
+              <button
+                type="button"
+                id="btn-test-csv-load"
+                class="px-4 py-2 text-xs font-semibold text-white bg-[#3B82F6] hover:bg-[#2563EB] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Cargar catálogo CSV
+              </button>
+            </div>
+            <p id="test-csv-status" class="text-xs text-slate-400 mt-2"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- LÓGICA PURA EN JAVASCRIPT                                           -->
+    <!-- =================================================================== -->
+    <script>
+      // =========================================================================
+      // 1. CONFIGURACIÓN PRINCIPAL DEL NEGOCIO (EDITA ESTOS VALORES)
+      // =========================================================================
+      const GOOGLE_SHEET_CSV_URL = ""; // Opcional: pega aquí tu enlace público CSV de Google Sheets
+      const CATALOGO_JSON_URL = "./catalogo.json"; // Catálogo actualizado diariamente por GitHub Actions
+      const WHATSAPP_NEGOCIO = "525512345678"; // Número de WhatsApp México (52 + 10 dígitos, sin espacios ni +)
+      const NOMBRE_NEGOCIO = "Ensamble MX";
+
+      // =========================================================================
+      // 2. DEFINICIÓN DE PASOS Y SERVICIOS
+      // =========================================================================
+      const STEPS = [
+        {
+          key: "CPU",
+          shortLabel: "Procesador",
+          title: "Procesador (CPU)",
+          subtitle: "Define el socket y plataforma de tu equipo; las tarjetas madre y RAM se filtrarán automáticamente."
+        },
+        {
+          key: "Tarjeta Madre",
+          shortLabel: "Tarjeta Madre",
+          title: "Tarjeta Madre",
+          subtitle: "Compatible con el socket de tu procesador y determina si usarás memoria DDR4 o DDR5."
+        },
+        {
+          key: "RAM",
+          shortLabel: "Memoria RAM",
+          title: "Memoria RAM",
+          subtitle: "Elige capacidad y generación DDR compatible para aprovechar doble canal."
+        },
+        {
+          key: "GPU",
+          shortLabel: "Tarjeta Gráfica",
+          title: "Tarjeta Gráfica (GPU)",
+          subtitle: "Principal factor para rendimiento en juegos 1080p/1440p, edición y cargas de IA."
+        },
+        {
+          key: "Almacenamiento",
+          shortLabel: "SSD NVMe",
+          title: "Almacenamiento NVMe",
+          subtitle: "Unidades M.2 PCIe 4.0 de alta velocidad para sistema operativo y biblioteca de juegos."
+        },
+        {
+          key: "Fuente",
+          shortLabel: "Fuente de Poder",
+          title: "Fuente de Poder (PSU)",
+          subtitle: "Validamos en tiempo real que tenga potencia suficiente más margen de seguridad."
+        },
+        {
+          key: "Gabinete",
+          shortLabel: "Gabinete",
+          title: "Gabinete",
+          subtitle: "Chasis con frente perforado (mesh) para flujo de aire constante y bajas temperaturas."
+        },
+        {
+          key: "Enfriamiento",
+          shortLabel: "Enfriamiento",
+          title: "Enfriamiento",
+          subtitle: "Disipador por aire o líquido compatible con tu socket para mantener frecuencias estables."
+        }
+      ];
+
+      const SERVICES = {
+        estandar: {
+          id: "estandar",
+          name: "Armado Estándar",
+          price: 650,
+          desc: "Ensamblaje limpio, gestión de cables y pruebas."
+        },
+        pro: {
+          id: "pro",
+          name: "Armado Pro Gaming / IA",
+          price: 950,
+          desc: "Actualización de BIOS, Windows/Drivers optimizados y pruebas de estrés."
+        },
+        lista: {
+          id: "lista",
+          name: "Solo Lista de Compras",
+          price: 0,
+          desc: "Enlaces directos de afiliado para cada componente."
+        }
+      };
+
+      // =========================================================================
+      // 3. CATÁLOGO DE RESPALDO INTEGRADO (MERCADO MÉXICO - MXN)
+      //    Se usa automáticamente si GOOGLE_SHEET_CSV_URL está vacía o falla la red.
+      // =========================================================================
+      const CATALOGO_RESPALDO = [
+        // --- CPUs ---
+        {
+          categoria: "CPU",
+          nombre: "AMD Ryzen 5 5600 (6 Núcleos / 12 Hilos)",
+          socket: "AM4",
+          ram_tipo: "DDR4",
+          watts: 65,
+          precio_proveedor: 2290,
+          margen_porcentaje: 8,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+5600",
+          imagen_url: ""
+        },
+        {
+          categoria: "CPU",
+          nombre: "Intel Core i5-14400F (10 Núcleos / 16 Hilos)",
+          socket: "LGA1700",
+          ram_tipo: "DDR4/DDR5",
+          watts: 65,
+          precio_proveedor: 3150,
+          margen_porcentaje: 8,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Intel+Core+i5+14400F",
+          imagen_url: ""
+        },
+        {
+          categoria: "CPU",
+          nombre: "AMD Ryzen 5 7600X (6 Núcleos / 5.3 GHz)",
+          socket: "AM5",
+          ram_tipo: "DDR5",
+          watts: 105,
+          precio_proveedor: 3890,
+          margen_porcentaje: 7,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+7600X",
+          imagen_url: ""
+        },
+        {
+          categoria: "CPU",
+          nombre: "Intel Core i5-14600K (14 Núcleos / 5.3 GHz)",
+          socket: "LGA1700",
+          ram_tipo: "DDR4/DDR5",
+          watts: 125,
+          precio_proveedor: 4950,
+          margen_porcentaje: 7,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Intel+Core+i5+14600K",
+          imagen_url: ""
+        },
+        {
+          categoria: "CPU",
+          nombre: "AMD Ryzen 7 7800X3D (8 Núcleos / 3D V-Cache)",
+          socket: "AM5",
+          ram_tipo: "DDR5",
+          watts: 120,
+          precio_proveedor: 7250,
+          margen_porcentaje: 6,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+7800X3D",
+          imagen_url: ""
+        },
+
+        // --- TARJETAS MADRE ---
+        {
+          categoria: "Tarjeta Madre",
+          nombre: "MSI B550M PRO-VDH WiFi Micro-ATX",
+          socket: "AM4",
+          ram_tipo: "DDR4",
+          watts: 45,
+          precio_proveedor: 2050,
+          margen_porcentaje: 8,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=MSI+B550M+PRO-VDH+WiFi",
+          imagen_url: ""
+        },
+        {
+          categoria: "Tarjeta Madre",
+          nombre: "Gigabyte B760M DS3H DDR4 Micro-ATX",
+          socket: "LGA1700",
+          ram_tipo: "DDR4",
+          watts: 50,
+          precio_proveedor: 2290,
+          margen_porcentaje: 8,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Gigabyte+B760M+DS3H+DDR4",
+          imagen_url: ""
+        },
+        {
+          categoria: "Tarjeta Madre",
+          nombre: "MSI PRO B760M-A WiFi DDR5 Micro-ATX",
+          socket: "LGA1700",
+          ram_tipo: "DDR5",
+          watts: 55,
+          precio_proveedor: 3120,
+          margen_porcentaje: 7,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=MSI+PRO+B760M-A+WiFi+DDR5",
+          imagen_url: ""
+        },
+        {
+          categoria: "Tarjeta Madre",
+          nombre: "MSI PRO B650-S WiFi ATX AM5",
+          socket: "AM5",
+          ram_tipo: "DDR5",
+          watts: 55,
+          precio_proveedor: 2980,
+          margen_porcentaje: 8,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=MSI+PRO+B650-S+WiFi",
+          imagen_url: ""
+        },
+        {
+          categoria: "Tarjeta Madre",
+          nombre: "ASUS TUF Gaming B650M-PLUS WiFi",
+          socket: "AM5",
+          ram_tipo: "DDR5",
+          watts: 55,
+          precio_proveedor: 3450,
+          margen_porcentaje: 7,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=ASUS+TUF+Gaming+B650M-PLUS+WiFi",
+          imagen_url: ""
+        },
+
+        // --- MEMORIA RAM ---
+        {
+          categoria: "RAM",
+          nombre: "Kingston Fury Beast 16GB (2x8GB) DDR4 3200MHz",
+          socket: "AM4/LGA1700",
+          ram_tipo: "DDR4",
+          watts: 10,
+          precio_proveedor: 780,
+          margen_porcentaje: 10,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Kingston+Fury+Beast+16GB+DDR4+3200",
+          imagen_url: ""
+        },
+        {
+          categoria: "RAM",
+          nombre: "Corsair Vengeance LPX 32GB (2x16GB) DDR4 3600MHz",
+          socket: "AM4/LGA1700",
+          ram_tipo: "DDR4",
+          watts: 12,
+          precio_proveedor: 1390,
+          margen_porcentaje: 9,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Corsair+Vengeance+LPX+32GB+DDR4",
+          imagen_url: ""
+        },
+        {
+          categoria: "RAM",
+          nombre: "Kingston Fury Beast 32GB (2x16GB) DDR5 6000MHz CL30",
+          socket: "AM5/LGA1700",
+          ram_tipo: "DDR5",
+          watts: 14,
+          precio_proveedor: 2190,
+          margen_porcentaje: 8,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Kingston+Fury+Beast+32GB+DDR5+6000",
+          imagen_url: ""
+        },
+        {
+          categoria: "RAM",
+          nombre: "G.Skill Flare X5 32GB (2x16GB) DDR5 6000MHz EXPO",
+          socket: "AM5/LGA1700",
+          ram_tipo: "DDR5",
+          watts: 14,
+          precio_proveedor: 2350,
+          margen_porcentaje: 8,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=G.Skill+Flare+X5+32GB+DDR5",
+          imagen_url: ""
+        },
+
+        // --- TARJETAS GRÁFICAS ---
+        {
+          categoria: "GPU",
+          nombre: "AMD Radeon RX 9050 8GB GDDR6",
+          socket: "PCIe",
+          ram_tipo: "N/A",
+          watts: 135,
+          precio_proveedor: 5490,
+          margen_porcentaje: 7,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Radeon+RX+9050+8GB",
+          imagen_url: ""
+        },
+        {
+          categoria: "GPU",
+          nombre: "NVIDIA GeForce RTX 5060 8GB GDDR7",
+          socket: "PCIe",
+          ram_tipo: "N/A",
+          watts: 150,
+          precio_proveedor: 6850,
+          margen_porcentaje: 7,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=GeForce+RTX+5060+8GB",
+          imagen_url: ""
+        },
+        {
+          categoria: "GPU",
+          nombre: "AMD Radeon RX 9060 XT 16GB GDDR6",
+          socket: "PCIe",
+          ram_tipo: "N/A",
+          watts: 190,
+          precio_proveedor: 8290,
+          margen_porcentaje: 6,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Radeon+RX+9060+XT",
+          imagen_url: ""
+        },
+        {
+          categoria: "GPU",
+          nombre: "NVIDIA GeForce RTX 5070 12GB GDDR7",
+          socket: "PCIe",
+          ram_tipo: "N/A",
+          watts: 250,
+          precio_proveedor: 12490,
+          margen_porcentaje: 6,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=GeForce+RTX+5070+12GB",
+          imagen_url: ""
+        },
+
+        // --- ALMACENAMIENTO NVMe ---
+        {
+          categoria: "Almacenamiento",
+          nombre: "Kingston NV3 1TB SSD M.2 PCIe 4.0 NVMe",
+          socket: "M.2",
+          ram_tipo: "N/A",
+          watts: 10,
+          precio_proveedor: 1120,
+          margen_porcentaje: 10,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Kingston+NV3+1TB+NVMe",
+          imagen_url: ""
+        },
+        {
+          categoria: "Almacenamiento",
+          nombre: "WD Black SN770 1TB SSD M.2 PCIe 4.0 NVMe",
+          socket: "M.2",
+          ram_tipo: "N/A",
+          watts: 10,
+          precio_proveedor: 1490,
+          margen_porcentaje: 8,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=WD+Black+SN770+1TB",
+          imagen_url: ""
+        },
+        {
+          categoria: "Almacenamiento",
+          nombre: "Samsung 990 EVO Plus 2TB M.2 PCIe 4.0 NVMe",
+          socket: "M.2",
+          ram_tipo: "N/A",
+          watts: 12,
+          precio_proveedor: 2790,
+          margen_porcentaje: 7,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Samsung+990+EVO+Plus+2TB",
+          imagen_url: ""
+        },
+
+        // --- FUENTES DE PODER (watts = capacidad nominal) ---
+        {
+          categoria: "Fuente",
+          nombre: "Cooler Master MWE 550W 80+ Bronze V2",
+          socket: "ATX",
+          ram_tipo: "N/A",
+          watts: 550,
+          precio_proveedor: 1050,
+          margen_porcentaje: 9,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Cooler+Master+MWE+550W+Bronze",
+          imagen_url: ""
+        },
+        {
+          categoria: "Fuente",
+          nombre: "XPG Pylon 650W 80+ Bronze",
+          socket: "ATX",
+          ram_tipo: "N/A",
+          watts: 650,
+          precio_proveedor: 1290,
+          margen_porcentaje: 9,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=XPG+Pylon+650W+80+Bronze",
+          imagen_url: ""
+        },
+        {
+          categoria: "Fuente",
+          nombre: "Corsair RM750e 750W 80+ Gold Modular ATX 3.1",
+          socket: "ATX",
+          ram_tipo: "N/A",
+          watts: 750,
+          precio_proveedor: 2250,
+          margen_porcentaje: 7,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Corsair+RM750e+750W+Gold",
+          imagen_url: ""
+        },
+        {
+          categoria: "Fuente",
+          nombre: "MSI MAG A850GL PCIE5 850W 80+ Gold Modular",
+          socket: "ATX",
+          ram_tipo: "N/A",
+          watts: 850,
+          precio_proveedor: 2690,
+          margen_porcentaje: 7,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=MSI+MAG+A850GL+850W+Gold",
+          imagen_url: ""
+        },
+
+        // --- GABINETES ---
+        {
+          categoria: "Gabinete",
+          nombre: "DeepCool CC560 V2 Mesh Negro ATX (4 Ventiladores)",
+          socket: "ATX",
+          ram_tipo: "N/A",
+          watts: 15,
+          precio_proveedor: 1190,
+          margen_porcentaje: 10,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=DeepCool+CC560+V2",
+          imagen_url: ""
+        },
+        {
+          categoria: "Gabinete",
+          nombre: "Corsair 4000D Airflow Negro Vidrio Templado",
+          socket: "ATX",
+          ram_tipo: "N/A",
+          watts: 15,
+          precio_proveedor: 1890,
+          margen_porcentaje: 8,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Corsair+4000D+Airflow+Negro",
+          imagen_url: ""
+        },
+        {
+          categoria: "Gabinete",
+          nombre: "NZXT H5 Flow Matte Black Compact ATX",
+          socket: "ATX",
+          ram_tipo: "N/A",
+          watts: 15,
+          precio_proveedor: 1980,
+          margen_porcentaje: 8,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=NZXT+H5+Flow+Black",
+          imagen_url: ""
+        },
+
+        // --- ENFRIAMIENTO ---
+        {
+          categoria: "Enfriamiento",
+          nombre: "Thermalright Assassin X 120 Refined SE Negro",
+          socket: "AM4/AM5/LGA1700",
+          ram_tipo: "N/A",
+          watts: 8,
+          precio_proveedor: 490,
+          margen_porcentaje: 12,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Thermalright+Assassin+X+120+SE",
+          imagen_url: ""
+        },
+        {
+          categoria: "Enfriamiento",
+          nombre: "DeepCool AK400 Zero Dark Torre Negra",
+          socket: "AM4/AM5/LGA1700",
+          ram_tipo: "N/A",
+          watts: 10,
+          precio_proveedor: 890,
+          margen_porcentaje: 10,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=DeepCool+AK400+Zero+Dark",
+          imagen_url: ""
+        },
+        {
+          categoria: "Enfriamiento",
+          nombre: "Thermalright Peerless Assassin 120 SE Doble Torre",
+          socket: "AM4/AM5/LGA1700",
+          ram_tipo: "N/A",
+          watts: 12,
+          precio_proveedor: 1050,
+          margen_porcentaje: 9,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Thermalright+Peerless+Assassin+120+SE",
+          imagen_url: ""
+        },
+        {
+          categoria: "Enfriamiento",
+          nombre: "Arctic Liquid Freezer III 240 Negro AIO",
+          socket: "AM4/AM5/LGA1700",
+          ram_tipo: "N/A",
+          watts: 20,
+          precio_proveedor: 2150,
+          margen_porcentaje: 8,
+          enlace_afiliado: "https://www.amazon.com.mx/s?k=Arctic+Liquid+Freezer+III+240",
+          imagen_url: ""
+        }
+      ];
+
+      // =========================================================================
+      // 4. ESTADO DE LA APLICACIÓN
+      // =========================================================================
+      const state = {
+        catalog: [],
+        catalogSource: "respaldo",
+        activeStepIndex: 0,
+        searchQuery: "",
+        sortBy: "price-asc",
+        serviceId: "estandar",
+        selected: {
+          CPU: null,
+          "Tarjeta Madre": null,
+          RAM: null,
+          GPU: null,
+          Almacenamiento: null,
+          Fuente: null,
+          Gabinete: null,
+          Enfriamiento: null
+        }
+      };
+
+      // =========================================================================
+      // 5. UTILIDADES SEGURAS Y FORMATO MXN
+      // =========================================================================
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function sanitizeUrl(url) {
+        const clean = String(url ?? "").trim();
+        if (!clean) return "";
+        if (/^https?:\/\//i.test(clean) || clean.startsWith("/")) {
+          return clean;
+        }
+        return "";
+      }
+
+      function formatMXN(amount) {
+        const rounded = Math.round(Number(amount) || 0);
+        return "$" + rounded.toLocaleString("es-MX") + " MXN";
+      }
+
+      function calcPublicPrice(item) {
+        const proveedor = Number(item.precio_proveedor) || 0;
+        const margen = Number(item.margen_porcentaje) || 0;
+        return Math.round(proveedor * (1 + margen / 100));
+      }
+
+      function normalizeCategory(raw) {
+        const v = String(raw ?? "")
+          .trim()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+
+        if (v.includes("cpu") || v.includes("procesador")) return "CPU";
+        if (v.includes("madre") || v.includes("mother") || v.includes("mobo") || v.includes("placa")) return "Tarjeta Madre";
+        if (v === "ram" || v.includes("memoria")) return "RAM";
+        if (v.includes("gpu") || v.includes("grafica") || v.includes("video")) return "GPU";
+        if (v.includes("ssd") || v.includes("nvme") || v.includes("almacenamiento") || v.includes("disco")) return "Almacenamiento";
+        if (v.includes("fuente") || v.includes("psu") || v.includes("poder")) return "Fuente";
+        if (v.includes("gabinete") || v.includes("case") || v.includes("chasis")) return "Gabinete";
+        if (v.includes("enfria") || v.includes("cooler") || v.includes("disipador") || v.includes("liquida")) return "Enfriamiento";
+        return null;
+      }
+
+      function normalizeCatalogItem(raw, idx) {
+        const categoria = normalizeCategory(raw.categoria);
+        const nombre = String(raw.nombre ?? "").trim();
+        if (!categoria || !nombre) return null;
+
+        const baseCandidate = raw.precio_base ?? raw.precio_proveedor ?? raw.precio_respaldo ?? "0";
+        const precioProveedor = parseFloat(String(baseCandidate).replace(/[^0-9.-]/g, "")) || 0;
+        const margenPorcentaje = parseFloat(String(raw.margen_porcentaje ?? "0").replace(/[^0-9.-]/g, "")) || 0;
+        const watts = Math.max(0, Math.round(parseFloat(String(raw.watts ?? "0").replace(/[^0-9.-]/g, "")) || 0));
+
+        const precioFinalRaw =
+          raw.precio_final !== undefined && raw.precio_final !== null
+            ? parseFloat(String(raw.precio_final).replace(/[^0-9.-]/g, ""))
+            : NaN;
+        const precioPublico =
+          Number.isFinite(precioFinalRaw) && precioFinalRaw > 0
+            ? Math.round(precioFinalRaw)
+            : Math.round(precioProveedor * (1 + margenPorcentaje / 100));
+
+        const rawAffiliate = raw.url_afiliado || raw.enlace_afiliado || raw.url_tienda || "";
+        const stableId = raw.id
+          ? String(raw.id).trim()
+          : `${categoria}-${idx}-${nombre.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+        return {
+          id: stableId,
+          categoria,
+          nombre,
+          socket: String(raw.socket ?? "N/A").trim().toUpperCase(),
+          ram_tipo: String(raw.ram_tipo ?? "N/A").trim().toUpperCase(),
+          watts,
+          precio_proveedor: precioProveedor,
+          margen_porcentaje: margenPorcentaje,
+          precio_publico: precioPublico,
+          enlace_afiliado: sanitizeUrl(rawAffiliate),
+          imagen_url: sanitizeUrl(raw.imagen_url)
+        };
+      }
+
+      // =========================================================================
+      // 6. PARSER CSV ROBUSTO (RFC-4180) PARA GOOGLE SHEETS
+      // =========================================================================
+      function parseCSVText(csvText) {
+        const text = String(csvText ?? "").replace(/^\uFEFF/, "");
+        const rows = [];
+        let row = [];
+        let field = "";
+        let inQuotes = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const next = text[i + 1];
+
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ",") {
+              row.push(field.trim());
+              field = "";
+            } else if (ch === "\n") {
+              row.push(field.trim());
+              if (row.some((cell) => cell !== "")) rows.push(row);
+              row = [];
+              field = "";
+            } else if (ch === "\r") {
+              if (next === "\n") i++;
+              row.push(field.trim());
+              if (row.some((cell) => cell !== "")) rows.push(row);
+              row = [];
+              field = "";
+            } else {
+              field += ch;
+            }
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field.trim());
+          if (row.some((cell) => cell !== "")) rows.push(row);
+        }
+
+        if (rows.length < 2) return [];
+
+        const headers = rows[0].map((h) =>
+          h
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/\s+/g, "_")
+        );
+
+        const items = [];
+        for (let r = 1; r < rows.length; r++) {
+          const obj = {};
+          headers.forEach((h, colIdx) => {
+            obj[h] = rows[r][colIdx] ?? "";
+          });
+          const normalized = normalizeCatalogItem(obj, r);
+          if (normalized) items.push(normalized);
+        }
+        return items;
+      }
+
+      function setFooterUpdatedDate(fechaTexto) {
+        const sepEl = document.getElementById("footer-updated-sep");
+        const dateEl = document.getElementById("footer-updated-at");
+        if (!sepEl || !dateEl) return;
+
+        if (fechaTexto) {
+          dateEl.textContent = `Precios actualizados el: ${fechaTexto}`;
+          sepEl.classList.remove("hidden");
+          dateEl.classList.remove("hidden");
+        } else {
+          dateEl.textContent = "";
+          sepEl.classList.add("hidden");
+          dateEl.classList.add("hidden");
+        }
+      }
+
+      async function loadCatalog(customUrl = GOOGLE_SHEET_CSV_URL, isManualTest = false) {
+        const caption = document.getElementById("catalog-source-caption");
+        const url = String(customUrl ?? "").trim();
+
+        // 1) Si hay enlace público de Google Sheets configurado (o prueba manual en modal)
+        if (url) {
+          try {
+            const response = await fetch(url, { cache: "no-store" });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            const csvText = await response.text();
+            const parsed = parseCSVText(csvText);
+
+            if (parsed.length === 0) {
+              throw new Error("El archivo CSV no contiene filas válidas con los encabezados esperados.");
+            }
+
+            state.catalog = parsed;
+            state.catalogSource = "google-sheets";
+            clearSelectionSilently();
+            caption.textContent = `Catálogo sincronizado en vivo desde Google Sheets (${parsed.length} componentes en MXN).`;
+            setFooterUpdatedDate(new Date().toLocaleDateString("es-MX"));
+            renderAll();
+            return { ok: true, count: parsed.length };
+          } catch (err) {
+            if (isManualTest) {
+              return { ok: false, error: err.message || "Error de conexión o formato CSV." };
+            }
+            console.warn("Fallo al cargar Google Sheets, intentando ./catalogo.json:", err);
+          }
+        }
+
+        // 2) Carga automática desde ./catalogo.json actualizado diariamente por GitHub Actions
+        if (!isManualTest) {
+          try {
+            const response = await fetch(CATALOGO_JSON_URL, { cache: "no-store" });
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            const data = await response.json();
+            const rawList = Array.isArray(data) ? data : Array.isArray(data?.productos) ? data.productos : [];
+            const parsedJson = rawList.map((item, idx) => normalizeCatalogItem(item, idx)).filter(Boolean);
+
+            if (parsedJson.length > 0) {
+              state.catalog = parsedJson;
+              state.catalogSource = "catalogo-json";
+              const fechaActualizacion =
+                data?.fecha_actualizacion ||
+                (data?.actualizado_iso ? new Date(data.actualizado_iso).toLocaleDateString("es-MX") : "");
+              caption.textContent = `Catálogo automatizado en la nube (${parsedJson.length} componentes actualizados en MXN).`;
+              setFooterUpdatedDate(fechaActualizacion);
+              renderAll();
+              return { ok: true, count: parsedJson.length, source: "catalogo.json" };
+            }
+          } catch (err) {
+            console.warn("No se pudo cargar ./catalogo.json, usando catálogo embebido de respaldo:", err);
+          }
+        }
+
+        // 3) Respaldo de emergencia embebido en index.html
+        state.catalog = CATALOGO_RESPALDO.map((item, idx) => normalizeCatalogItem(item, idx)).filter(Boolean);
+        state.catalogSource = "respaldo";
+        caption.textContent = `Catálogo integrado de respaldo (${state.catalog.length} componentes verificados en MXN).`;
+        setFooterUpdatedDate("");
+        renderAll();
+        return { ok: true, count: state.catalog.length, fallback: true };
+      }
+
+      // =========================================================================
+      // 7. MOTOR DE COMPATIBILIDAD, WATTS Y ESTIMADOR DE FPS 1080p
+      // =========================================================================
+      function tokensInclude(haystack, needle) {
+        if (!needle || needle === "N/A") return true;
+        if (!haystack || haystack === "N/A") return true;
+        const hTokens = haystack.split(/[\/,|&\s]+/).filter(Boolean);
+        const nTokens = needle.split(/[\/,|&\s]+/).filter(Boolean);
+        return hTokens.some((h) => nTokens.includes(h));
+      }
+
+      function getCompatibleItemsForCategory(category) {
+        const all = state.catalog.filter((item) => item.categoria === category);
+        const cpu = state.selected.CPU;
+        const mobo = state.selected["Tarjeta Madre"];
+
+        if (category === "Tarjeta Madre" && cpu) {
+          return all.filter((m) => tokensInclude(m.socket, cpu.socket));
+        }
+
+        if (category === "RAM") {
+          if (mobo && mobo.ram_tipo !== "N/A") {
+            return all.filter((r) => tokensInclude(r.ram_tipo, mobo.ram_tipo));
+          }
+          if (cpu && cpu.ram_tipo !== "N/A") {
+            return all.filter((r) => tokensInclude(r.ram_tipo, cpu.ram_tipo));
+          }
+        }
+
+        if (category === "Enfriamiento" && cpu) {
+          return all.filter((c) => tokensInclude(c.socket, cpu.socket));
+        }
+
+        return all;
+      }
+
+      function calculatePowerMetrics() {
+        let nonPsuWatts = 0;
+        let selectedNonPsuCount = 0;
+
+        for (const step of STEPS) {
+          if (step.key === "Fuente") continue;
+          const part = state.selected[step.key];
+          if (part) {
+            nonPsuWatts += part.watts;
+            selectedNonPsuCount++;
+          }
+        }
+
+        // Consumo base adicional (ventiladores, USB, periféricos) cuando hay componentes elegidos
+        const baseOverhead = selectedNonPsuCount > 0 ? 35 : 0;
+        const estimatedWatts = nonPsuWatts + baseOverhead;
+
+        // Margen de seguridad del 35% para picos transitorios de GPU/CPU, redondeado a múltiplos de 50W
+        const recommendedPsuWatts =
+          estimatedWatts > 0 ? Math.max(450, Math.ceil((estimatedWatts * 1.35) / 50) * 50) : 0;
+
+        const psu = state.selected.Fuente;
+        const psuWatts = psu ? psu.watts : 0;
+        const isInsufficient = Boolean(psu && estimatedWatts > 0 && psuWatts < recommendedPsuWatts);
+        const loadPercent = psuWatts > 0 ? Math.min(100, Math.round((estimatedWatts / psuWatts) * 100)) : Math.min(100, Math.round((estimatedWatts / 850) * 100));
+
+        return {
+          estimatedWatts,
+          recommendedPsuWatts,
+          psuWatts,
+          isInsufficient,
+          loadPercent
+        };
+      }
+
+      function getCpuScore(cpu) {
+        if (!cpu) return 0;
+        const name = cpu.nombre.toLowerCase();
+        if (name.includes("9800x3d") || name.includes("7800x3d")) return 1.18;
+        if (name.includes("7950") || name.includes("7900") || name.includes("14900") || name.includes("14700")) return 1.14;
+        if (name.includes("14600") || name.includes("7700") || name.includes("9600")) return 1.07;
+        if (name.includes("7600") || name.includes("7500")) return 1.02;
+        if (name.includes("14400") || name.includes("13400") || name.includes("12400") || name.includes("5700x3d")) return 0.94;
+        if (name.includes("5600")) return 0.88;
+        // Fallback por precio si proviene de Google Sheets con otro modelo
+        if (cpu.precio_publico >= 7000) return 1.12;
+        if (cpu.precio_publico >= 4000) return 1.02;
+        return 0.88;
+      }
+
+      function getGpuMetrics(gpu) {
+        if (!gpu) return null;
+        const name = gpu.nombre.toLowerCase();
+        if (name.includes("5090") || name.includes("4090")) return { comp: 460, br: 245, aaa: 165, ai: 98, tier: "Gama Extrema" };
+        if (name.includes("5080") || name.includes("4080") || name.includes("9070 xt")) return { comp: 420, br: 215, aaa: 142, ai: 92, tier: "Gama Alta+" };
+        if (name.includes("5070") || name.includes("4070") || name.includes("9070")) return { comp: 380, br: 192, aaa: 124, ai: 86, tier: "1080p Ultra / 1440p" };
+        if (name.includes("9060 xt") || name.includes("5060 ti") || name.includes("7700 xt")) return { comp: 335, br: 164, aaa: 102, ai: 78, tier: "1080p Alto / Ultra" };
+        if (name.includes("5060") || name.includes("4060") || name.includes("7600")) return { comp: 295, br: 142, aaa: 86, ai: 72, tier: "1080p Alto" };
+        if (name.includes("9050") || name.includes("3060") || name.includes("6600")) return { comp: 245, br: 118, aaa: 68, ai: 58, tier: "1080p Competitivo" };
+
+        // Heurística por precio para modelos personalizados de Google Sheets
+        const p = gpu.precio_publico;
+        if (p >= 12000) return { comp: 375, br: 188, aaa: 120, ai: 85, tier: "1080p Ultra / 1440p" };
+        if (p >= 8000) return { comp: 325, br: 158, aaa: 98, ai: 76, tier: "1080p Alto / Ultra" };
+        if (p >= 6000) return { comp: 285, br: 138, aaa: 82, ai: 68, tier: "1080p Alto" };
+        return { comp: 235, br: 112, aaa: 64, ai: 55, tier: "1080p Entrada" };
+      }
+
+      function estimate1080pPerformance() {
+        const cpu = state.selected.CPU;
+        const gpu = state.selected.GPU;
+        if (!cpu || !gpu) return null;
+
+        const cpuMult = getCpuScore(cpu);
+        const gpuBase = getGpuMetrics(gpu);
+        const ramBonus = state.selected.RAM && state.selected.RAM.ram_tipo === "DDR5" ? 1.04 : 1.0;
+
+        // En juegos competitivos 1080p pesa más el CPU; en AAA pesa más la GPU
+        const competitiveFps = Math.round(gpuBase.comp * (0.45 + 0.55 * cpuMult) * ramBonus);
+        const battleRoyaleFps = Math.round(gpuBase.br * (0.65 + 0.35 * cpuMult) * ramBonus);
+        const aaaFps = Math.round(gpuBase.aaa * (0.82 + 0.18 * cpuMult) * ramBonus);
+        const aiIndex = Math.min(100, Math.round(gpuBase.ai * (0.85 + 0.15 * cpuMult)));
+
+        return {
+          tier: gpuBase.tier,
+          games: [
+            { label: "Valorant / CS2 (Competitivo)", value: competitiveFps, unit: "FPS", max: 450 },
+            { label: "Warzone / Fortnite (Alto)", value: battleRoyaleFps, unit: "FPS", max: 240 },
+            { label: "Cyberpunk 2077 (Alto)", value: aaaFps, unit: "FPS", max: 160 },
+            { label: "Edición / IA Local", value: aiIndex, unit: "/100", max: 100 }
+          ]
+        };
+      }
+
+      // =========================================================================
+      // 8. ICONOGRAFÍA SVG DE HARDWARE PARA TARJETAS SIN IMAGEN (ZERO BROKEN IMG)
+      // =========================================================================
+      function getCategorySvg(category) {
+        const common = 'class="w-7 h-7 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+        switch (category) {
+          case "CPU":
+            return `<svg ${common}><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>`;
+          case "Tarjeta Madre":
+            return `<svg ${common}><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="5" height="5"/><line x1="15" y1="7" x2="17" y2="7"/><line x1="15" y1="11" x2="17" y2="11"/><line x1="7" y1="16" x2="17" y2="16"/></svg>`;
+          case "RAM":
+            return `<svg ${common}><rect x="2" y="7" width="20" height="8" rx="1.5"/><line x1="6" y1="15" x2="6" y2="18"/><line x1="10" y1="15" x2="10" y2="18"/><line x1="14" y1="15" x2="14" y2="18"/><line x1="18" y1="15" x2="18" y2="18"/><rect x="5" y="10" width="3" height="2"/><rect x="10.5" y="10" width="3" height="2"/><rect x="16" y="10" width="3" height="2"/></svg>`;
+          case "GPU":
+            return `<svg ${common}><rect x="2" y="6" width="20" height="11" rx="2"/><circle cx="8" cy="11.5" r="2.5"/><circle cx="16" cy="11.5" r="2.5"/><line x1="6" y1="17" x2="6" y2="20"/><line x1="10" y1="17" x2="10" y2="20"/></svg>`;
+          case "Almacenamiento":
+            return `<svg ${common}><rect x="3" y="8" width="18" height="8" rx="1.5"/><line x1="7" y1="12" x2="11" y2="12"/><circle cx="17" cy="12" r="1"/></svg>`;
+          case "Fuente":
+            return `<svg ${common}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M13 8l-3 4h3l-1 4 4-5h-3l1-3z"/></svg>`;
+          case "Gabinete":
+            return `<svg ${common}><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="6" x2="15" y2="6"/><rect x="8" y="10" width="8" height="8" rx="1"/></svg>`;
+          default:
+            return `<svg ${common}><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v5.5M12 14.5V20M4 12h5.5M14.5 12H20"/></svg>`;
+        }
+      }
+
+      // =========================================================================
+      // 9. NOTIFICACIONES EN LÍNEA
+      // =========================================================================
+      function showNotice(message, tone = "info") {
+        const box = document.getElementById("inline-notice");
+        const text = document.getElementById("inline-notice-text");
+        box.className = "mb-6 px-4 py-3 rounded-lg border text-sm flex items-start justify-between gap-4";
+
+        if (tone === "warning") {
+          box.classList.add("bg-amber-500/10", "border-amber-500/35", "text-amber-200");
+        } else if (tone === "success") {
+          box.classList.add("bg-emerald-500/10", "border-emerald-500/35", "text-emerald-200");
+        } else {
+          box.classList.add("bg-[#1C1F26]", "border-[#3B82F6]/40", "text-slate-200");
+        }
+        text.textContent = message;
+        box.classList.remove("hidden");
+      }
+
+      function hideNotice() {
+        document.getElementById("inline-notice").classList.add("hidden");
+      }
+
+      // =========================================================================
+      // 10. SELECCIÓN DE PIEZAS Y REVALIDACIÓN INTELIGENTE
+      // =========================================================================
+      function selectComponent(item) {
+        const prev = state.selected[item.categoria];
+        if (prev && prev.id === item.id) {
+          state.selected[item.categoria] = null;
+          renderAll();
+          return;
+        }
+
+        state.selected[item.categoria] = item;
+        const clearedParts = [];
+
+        // Si se selecciona CPU, validar Tarjeta Madre, RAM y Enfriamiento existentes
+        if (item.categoria === "CPU") {
+          const mobo = state.selected["Tarjeta Madre"];
+          if (mobo && !tokensInclude(mobo.socket, item.socket)) {
+            state.selected["Tarjeta Madre"] = null;
+            clearedParts.push("Tarjeta Madre");
+          }
+          const ram = state.selected.RAM;
+          if (ram && !tokensInclude(ram.ram_tipo, item.ram_tipo)) {
+            state.selected.RAM = null;
+            clearedParts.push("Memoria RAM");
+          }
+          const cooler = state.selected.Enfriamiento;
+          if (cooler && !tokensInclude(cooler.socket, item.socket)) {
+            state.selected.Enfriamiento = null;
+            clearedParts.push("Enfriamiento");
+          }
+        }
+
+        // Si se selecciona Tarjeta Madre, validar RAM existente
+        if (item.categoria === "Tarjeta Madre") {
+          const ram = state.selected.RAM;
+          if (ram && item.ram_tipo !== "N/A" && !tokensInclude(ram.ram_tipo, item.ram_tipo)) {
+            state.selected.RAM = null;
+            clearedParts.push("Memoria RAM");
+          }
+        }
+
+        if (clearedParts.length > 0) {
+          showNotice(
+            `Compatibilidad actualizada: se removió ${clearedParts.join(" y ")} porque no coincide con ${item.nombre}.`,
+            "warning"
+          );
+        } else {
+          hideNotice();
+        }
+
+        renderAll();
+      }
+
+      function removeComponent(category) {
+        state.selected[category] = null;
+        renderAll();
+      }
+
+      function clearSelectionSilently() {
+        for (const step of STEPS) {
+          state.selected[step.key] = null;
+        }
+      }
+
+      function applyPreset(presetKey) {
+        clearSelectionSilently();
+
+        const pickByKeyword = (cat, keyword) => {
+          const list = getCompatibleItemsForCategory(cat);
+          const kw = keyword.toLowerCase();
+          return list.find((item) => item.nombre.toLowerCase().includes(kw)) || list[0] || null;
+        };
+
+        if (presetKey === "entrada") {
+          state.selected.CPU = pickByKeyword("CPU", "14400f");
+          state.selected["Tarjeta Madre"] = pickByKeyword("Tarjeta Madre", "b760m ds3h");
+          state.selected.RAM = pickByKeyword("RAM", "16gb");
+          state.selected.GPU = pickByKeyword("GPU", "9050");
+          state.selected.Almacenamiento = pickByKeyword("Almacenamiento", "nv3");
+          state.selected.Fuente = pickByKeyword("Fuente", "650w");
+          state.selected.Gabinete = pickByKeyword("Gabinete", "cc560");
+          state.selected.Enfriamiento = pickByKeyword("Enfriamiento", "assassin x");
+          state.serviceId = "estandar";
+          showNotice("Se cargó la base 1080p Entrada (Intel Core i5-14400F + RX 9050). Puedes modificar cualquier pieza.", "success");
+        } else if (presetKey === "equilibrada") {
+          state.selected.CPU = pickByKeyword("CPU", "7600x");
+          state.selected["Tarjeta Madre"] = pickByKeyword("Tarjeta Madre", "b650-s");
+          state.selected.RAM = pickByKeyword("RAM", "fury beast 32gb");
+          state.selected.GPU = pickByKeyword("GPU", "5060");
+          state.selected.Almacenamiento = pickByKeyword("Almacenamiento", "sn770");
+          state.selected.Fuente = pickByKeyword("Fuente", "650w");
+          state.selected.Gabinete = pickByKeyword("Gabinete", "4000d");
+          state.selected.Enfriamiento = pickByKeyword("Enfriamiento", "ak400");
+          state.serviceId = "estandar";
+          showNotice("Se cargó la base AM5 Equilibrada (Ryzen 5 7600X + RTX 5060). Lista para personalizar.", "success");
+        } else if (presetKey === "pro") {
+          state.selected.CPU = pickByKeyword("CPU", "7800x3d");
+          state.selected["Tarjeta Madre"] = pickByKeyword("Tarjeta Madre", "tuf gaming b650m");
+          state.selected.RAM = pickByKeyword("RAM", "flare x5");
+          state.selected.GPU = pickByKeyword("GPU", "9060 xt");
+          state.selected.Almacenamiento = pickByKeyword("Almacenamiento", "990 evo");
+          state.selected.Fuente = pickByKeyword("Fuente", "750w");
+          state.selected.Gabinete = pickByKeyword("Gabinete", "h5 flow");
+          state.selected.Enfriamiento = pickByKeyword("Enfriamiento", "peerless assassin");
+          state.serviceId = "pro";
+          showNotice("Se cargó la base Alto Rendimiento (Ryzen 7 7800X3D + RX 9060 XT + Armado Pro).", "success");
+        }
+
+        renderAll();
+      }
+
+      // =========================================================================
+      // 11. GENERACIÓN DEL MENSAJE DE COTIZACIÓN PARA WHATSAPP
+      // =========================================================================
+      function buildQuotePlainText() {
+        const service = SERVICES[state.serviceId];
+        const power = calculatePowerMetrics();
+        const fps = estimate1080pPerformance();
+        let partsTotal = 0;
+        const lines = [];
+
+        lines.push(`Hola ${NOMBRE_NEGOCIO}, quiero solicitar la siguiente cotización de PC a medida:`);
+        lines.push("");
+
+        STEPS.forEach((step) => {
+          const item = state.selected[step.key];
+          if (item) {
+            partsTotal += item.precio_publico;
+            lines.push(`• ${step.shortLabel}: ${item.nombre} — ${formatMXN(item.precio_publico)}`);
+          } else {
+            lines.push(`• ${step.shortLabel}: Sin seleccionar`);
+          }
+        });
+
+        lines.push("");
+        lines.push(`Modalidad: ${service.name} (${formatMXN(service.price)})`);
+        lines.push(`Consumo estimado: ${power.estimatedWatts} W (Fuente recomendada: ${power.recommendedPsuWatts || "—"} W)`);
+
+        if (fps) {
+          lines.push(`Rendimiento estimado 1080p: Valorant/CS2 ~${fps.games[0].value} FPS | Warzone/Fortnite ~${fps.games[1].value} FPS | Cyberpunk ~${fps.games[2].value} FPS`);
+        }
+
+        lines.push("");
+        lines.push(`Subtotal componentes: ${formatMXN(partsTotal)}`);
+        lines.push(`Servicio: ${formatMXN(service.price)}`);
+        lines.push(`TOTAL ESTIMADO: ${formatMXN(partsTotal + service.price)}`);
+
+        if (power.isInsufficient) {
+          lines.push("");
+          lines.push("Nota: El configurador marcó alerta de fuente insuficiente; agradecería recomendación de fuente compatible.");
+        }
+
+        return lines.join("\n");
+      }
+
+      // =========================================================================
+      // 12. RENDERIZADO COMPLETO DE LA INTERFAZ
+      // =========================================================================
+      function renderStepsNav() {
+        const nav = document.getElementById("steps-nav");
+        nav.innerHTML = STEPS.map((step, idx) => {
+          const isActive = idx === state.activeStepIndex;
+          const isSelected = Boolean(state.selected[step.key]);
+
+          const btnClass = isActive
+            ? "bg-[#3B82F6] text-white font-semibold"
+            : isSelected
+            ? "bg-[#13151A] text-slate-100 hover:bg-[#232730] font-medium"
+            : "text-slate-400 hover:text-slate-100 hover:bg-[#232730] font-medium";
+
+          const checkMark = isSelected
+            ? `<svg class="w-3.5 h-3.5 shrink-0 ${isActive ? "text-white" : "text-emerald-400"}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`
+            : `<span class="font-mono-num text-[11px] ${isActive ? "text-blue-100" : "text-slate-500"}">${idx + 1}</span>`;
+
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive ? "true" : "false"}"
+              data-step-index="${idx}"
+              class="step-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${btnClass}"
+            >
+              ${checkMark}
+              <span>${escapeHtml(step.shortLabel)}</span>
+            </button>
+          `;
+        }).join("");
+
+        nav.querySelectorAll(".step-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.activeStepIndex = Number(btn.dataset.stepIndex);
+            state.searchQuery = "";
+            document.getElementById("search-component").value = "";
+            renderAll();
+          });
+        });
+      }
+
+      function renderComponentsGrid() {
+        const step = STEPS[state.activeStepIndex];
+        const grid = document.getElementById("components-grid");
+        const filterContext = document.getElementById("step-filter-context");
+        const power = calculatePowerMetrics();
+
+        document.getElementById("active-step-index").textContent = `Paso ${state.activeStepIndex + 1} de ${STEPS.length}`;
+        document.getElementById("active-step-title").textContent = step.title;
+        document.getElementById("active-step-subtitle").textContent = step.subtitle;
+
+        // Contexto inteligente de compatibilidad por paso
+        const cpu = state.selected.CPU;
+        const mobo = state.selected["Tarjeta Madre"];
+        let contextHtml = "";
+
+        if (step.key === "Tarjeta Madre" && cpu) {
+          contextHtml = `
+            <span>Filtro activo: mostrando tarjetas madre compatibles con socket <strong class="text-white font-mono-num">${escapeHtml(cpu.socket)}</strong> (${escapeHtml(cpu.nombre)}).</span>
+            <button type="button" id="ctx-change-cpu" class="text-[#3B82F6] hover:underline font-medium cursor-pointer">Cambiar CPU</button>
+          `;
+        } else if (step.key === "RAM" && (mobo || cpu)) {
+          const ramTarget = mobo && mobo.ram_tipo !== "N/A" ? mobo.ram_tipo : cpu.ram_tipo;
+          const basis = mobo ? mobo.nombre : cpu.nombre;
+          contextHtml = `
+            <span>Filtro activo: mostrando memorias <strong class="text-white font-mono-num">${escapeHtml(ramTarget)}</strong> compatibles con ${escapeHtml(basis)}.</span>
+          `;
+        } else if (step.key === "Fuente" && power.estimatedWatts > 0) {
+          contextHtml = `
+            <span>Consumo actual estimado: <strong class="text-white font-mono-num">${power.estimatedWatts} W</strong> · Capacidad mínima recomendada: <strong class="text-white font-mono-num">${power.recommendedPsuWatts} W</strong>.</span>
+          `;
+        } else if (step.key === "Enfriamiento" && cpu) {
+          contextHtml = `
+            <span>Filtro activo: disipadores compatibles con socket <strong class="text-white font-mono-num">${escapeHtml(cpu.socket)}</strong>.</span>
+          `;
+        }
+
+        if (contextHtml) {
+          filterContext.innerHTML = contextHtml;
+          filterContext.classList.remove("hidden");
+          const changeCpuBtn = document.getElementById("ctx-change-cpu");
+          if (changeCpuBtn) {
+            changeCpuBtn.addEventListener("click", () => {
+              state.activeStepIndex = 0;
+              renderAll();
+            });
+          }
+        } else {
+          filterContext.classList.add("hidden");
+        }
+
+        // Obtener elementos compatibles, filtrar por búsqueda y ordenar
+        let items = getCompatibleItemsForCategory(step.key);
+        const query = state.searchQuery.trim().toLowerCase();
+        if (query) {
+          items = items.filter(
+            (i) =>
+              i.nombre.toLowerCase().includes(query) ||
+              i.socket.toLowerCase().includes(query) ||
+              i.ram_tipo.toLowerCase().includes(query)
+          );
+        }
+
+        items = [...items].sort((a, b) => {
+          if (state.sortBy === "price-desc") return b.precio_publico - a.precio_publico;
+          if (state.sortBy === "watts-asc") return a.watts - b.watts;
+          return a.precio_publico - b.precio_publico;
+        });
+
+        if (items.length === 0) {
+          grid.innerHTML = `
+            <div class="md:col-span-2 py-12 px-6 text-center rounded-xl border border-dashed border-[#2C313C] bg-[#13151A]">
+              <p class="font-display text-sm font-semibold text-white">No encontramos componentes con este filtro</p>
+              <p class="text-xs text-slate-400 mt-1.5">
+                Prueba limpiar la búsqueda o verifica la compatibilidad de socket y tipo de RAM seleccionados.
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        const currentSelected = state.selected[step.key];
+
+        grid.innerHTML = items
+          .map((item) => {
+            const isChosen = currentSelected && currentSelected.id === item.id;
+            const isPsuUnderpowered =
+              step.key === "Fuente" && power.recommendedPsuWatts > 0 && item.watts < power.recommendedPsuWatts;
+
+            // Metadatos sin píldoras (texto limpio con separadores ·)
+            const specs = [];
+            if (item.socket && item.socket !== "N/A" && item.socket !== "PCIE" && item.socket !== "M.2" && item.socket !== "ATX") {
+              specs.push(item.socket);
+            }
+            if (item.ram_tipo && item.ram_tipo !== "N/A") {
+              specs.push(item.ram_tipo);
+            }
+            if (step.key === "Fuente") {
+              specs.push(`Capacidad ${item.watts} W`);
+            } else {
+              specs.push(`${item.watts} W est.`);
+            }
+
+            const cardBorder = isChosen
+              ? "border-[#3B82F6] bg-[#1F2533]"
+              : isPsuUnderpowered
+              ? "border-red-500/35 bg-[#16181F] hover:border-red-500/60"
+              : "border-[#2C313C] bg-[#161920] hover:border-slate-500";
+
+            const mediaHtml = item.imagen_url
+              ? `<img
+                  src="${escapeHtml(item.imagen_url)}"
+                  alt="${escapeHtml(item.nombre)}"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-full object-contain p-2"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden w-full h-full flex items-center justify-center">${getCategorySvg(item.categoria)}</div>`
+              : `<div class="w-full h-full flex items-center justify-center">${getCategorySvg(item.categoria)}</div>`;
+
+            return `
+              <article
+                class="rounded-xl border p-4 flex flex-col justify-between gap-4 transition-colors ${cardBorder}"
+              >
+                <div class="flex items-start gap-3.5">
+                  <div class="w-16 h-16 rounded-lg bg-[#13151A] border border-[#2C313C] shrink-0 overflow-hidden flex items-center justify-center">
+                    ${mediaHtml}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <h4 class="font-display text-sm font-semibold text-white leading-snug">
+                      ${escapeHtml(item.nombre)}
+                    </h4>
+                    <p class="font-mono-num text-xs text-slate-400 mt-1.5">
+                      ${escapeHtml(specs.join(" · "))}
+                    </p>
+                    ${
+                      isPsuUnderpowered
+                        ? `<p class="text-[11px] text-red-400 mt-1.5 font-medium">Capacidad inferior a los ${power.recommendedPsuWatts} W recomendados</p>`
+                        : ""
+                    }
+                  </div>
+                </div>
+
+                <div class="pt-3 border-t border-[#2C313C] flex items-center justify-between gap-3">
+                  <div>
+                    <p class="font-mono-num text-base font-bold text-white">${formatMXN(item.precio_publico)}</p>
+                    <p class="text-[11px] text-slate-500 font-mono-num">Margen transparente ${item.margen_porcentaje}%</p>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-item-id="${escapeHtml(item.id)}"
+                    class="select-part-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      isChosen
+                        ? "bg-[#3B82F6] text-white hover:bg-[#2563EB]"
+                        : "bg-[#1C1F26] text-slate-200 border border-[#2C313C] hover:border-[#3B82F6] hover:text-white"
+                    }"
+                  >
+                    ${isChosen ? "Seleccionado ✓" : "Seleccionar"}
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        grid.querySelectorAll(".select-part-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = items.find((i) => i.id === btn.dataset.itemId);
+            if (target) selectComponent(target);
+          });
+        });
+
+        // Actualizar botones de navegación de pasos
+        const prevBtn = document.getElementById("btn-prev-step");
+        const nextBtn = document.getElementById("btn-next-step");
+        prevBtn.disabled = state.activeStepIndex === 0;
+        nextBtn.textContent =
+          state.activeStepIndex === STEPS.length - 1 ? "Revisar resumen" : "Siguiente paso";
+      }
+
+      function renderServiceCards() {
+        document.querySelectorAll(".service-option").forEach((btn) => {
+          const isSelected = btn.dataset.service === state.serviceId;
+          const label = btn.querySelector(".service-state-label");
+
+          btn.setAttribute("aria-checked", isSelected ? "true" : "false");
+          btn.classList.remove("border-[#3B82F6]", "bg-[#1F2533]", "border-[#2C313C]", "bg-[#13151A]", "hover:border-slate-500");
+
+          if (isSelected) {
+            btn.classList.add("border-[#3B82F6]", "bg-[#1F2533]");
+            label.textContent = "Modalidad activa ✓";
+            label.className = "text-xs font-medium mt-4 service-state-label text-[#3B82F6]";
+          } else {
+            btn.classList.add("border-[#2C313C]", "bg-[#13151A]", "hover:border-slate-500");
+            label.textContent = "Elegir modalidad";
+            label.className = "text-xs font-medium mt-4 service-state-label text-slate-500";
+          }
+        });
+
+        // Mostrar enlaces directos de afiliado si está en "Solo Lista de Compras"
+        const affPanel = document.getElementById("affiliate-links-panel");
+        const affList = document.getElementById("affiliate-links-list");
+
+        if (state.serviceId === "lista") {
+          affPanel.classList.remove("hidden");
+          const chosen = STEPS.map((s) => ({ step: s, item: state.selected[s.key] })).filter((x) => x.item);
+
+          if (chosen.length === 0) {
+            affList.innerHTML = `<p class="text-xs text-slate-400 py-3">Selecciona tus componentes arriba para generar los botones directos de compra.</p>`;
+          } else {
+            affList.innerHTML = chosen
+              .map(({ step, item }) => {
+                const href = item.enlace_afiliado || `https://www.amazon.com.mx/s?k=${encodeURIComponent(item.nombre)}`;
+                return `
+                  <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="text-xs text-slate-400">${escapeHtml(step.shortLabel)}</p>
+                      <p class="text-sm font-medium text-white truncate">${escapeHtml(item.nombre)}</p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                      <span class="font-mono-num text-xs font-semibold text-slate-200">${formatMXN(item.precio_publico)}</span>
+                      <a
+                        href="${escapeHtml(href)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-3 py-1.5 rounded-lg bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Ver tienda ↗
+                      </a>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+          }
+        } else {
+          affPanel.classList.add("hidden");
+        }
+      }
+
+      function renderSummaryPanel() {
+        const selectedEntries = STEPS.map((step, idx) => ({
+          step,
+          idx,
+          item: state.selected[step.key]
+        }));
+        const selectedCount = selectedEntries.filter((e) => e.item).length;
+        const partsSubtotal = selectedEntries.reduce((acc, e) => acc + (e.item ? e.item.precio_publico : 0), 0);
+        const service = SERVICES[state.serviceId];
+        const grandTotal = partsSubtotal + service.price;
+        const power = calculatePowerMetrics();
+
+        // Contadores
+        document.getElementById("summary-count-label").textContent = `${selectedCount} de ${STEPS.length} componentes`;
+        document.getElementById("step-progress-text").textContent = `${selectedCount} de ${STEPS.length} piezas seleccionadas`;
+        document.getElementById("mobile-bar-count").textContent = `${selectedCount} piezas · ${service.name}`;
+        document.getElementById("mobile-bar-total").textContent = formatMXN(grandTotal);
+
+        // Watts y alerta PSU
+        document.getElementById("watts-summary-label").textContent = `${power.estimatedWatts} W`;
+        document.getElementById("watts-recommended-label").textContent =
+          power.recommendedPsuWatts > 0 ? `Recomendada: ${power.recommendedPsuWatts} W+` : "Fuente recomendada: —";
+        document.getElementById("watts-psu-label").textContent =
+          power.psuWatts > 0 ? `Elegida: ${power.psuWatts} W` : "Elegida: —";
+
+        const wattsBar = document.getElementById("watts-bar");
+        wattsBar.style.width = `${power.loadPercent}%`;
+        wattsBar.className = `h-full transition-all duration-200 ${
+          power.isInsufficient ? "bg-red-500" : power.loadPercent > 80 ? "bg-amber-400" : "bg-[#3B82F6]"
+        }`;
+
+        const warnBox = document.getElementById("psu-warning-box");
+        const okBox = document.getElementById("psu-ok-box");
+
+        if (power.isInsufficient) {
+          warnBox.classList.remove("hidden");
+          okBox.classList.add("hidden");
+          document.getElementById("psu-warning-text").textContent =
+            `Fuente insuficiente (${power.psuWatts} W): tu equipo requiere al menos ${power.recommendedPsuWatts} W recomendados para operar con seguridad. Elige una fuente de mayor capacidad.`;
+        } else if (power.psuWatts > 0 && power.estimatedWatts > 0) {
+          warnBox.classList.add("hidden");
+          okBox.classList.remove("hidden");
+          document.getElementById("psu-ok-text").textContent =
+            `Potencia verificada: ${power.psuWatts} W cubren con margen tu consumo de ${power.estimatedWatts} W.`;
+        } else {
+          warnBox.classList.add("hidden");
+          okBox.classList.add("hidden");
+        }
+
+        // Lista de piezas en el resumen
+        const listEl = document.getElementById("summary-items-list");
+        listEl.innerHTML = selectedEntries
+          .map(({ step, idx, item }) => {
+            if (!item) {
+              return `
+                <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+                  <span class="text-slate-500">${escapeHtml(step.shortLabel)}</span>
+                  <button
+                    type="button"
+                    data-jump-step="${idx}"
+                    class="jump-step-btn text-slate-400 hover:text-[#3B82F6] transition-colors cursor-pointer"
+                  >
+                    + Elegir
+                  </button>
+                </div>
+              `;
+            }
+
+            const affHref = item.enlace_afiliado || `https://www.amazon.com.mx/s?k=${encodeURIComponent(item.nombre)}`;
+            const affiliateQuickLink =
+              state.serviceId === "lista"
+                ? `<a href="${escapeHtml(affHref)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-[#3B82F6] hover:underline ml-2">Comprar ↗</a>`
+                : "";
+
+            return `
+              <div class="py-2.5 flex items-start justify-between gap-3 text-xs">
+                <div class="min-w-0 flex-1">
+                  <p class="text-[11px] text-slate-400">${escapeHtml(step.shortLabel)}${affiliateQuickLink}</p>
+                  <p class="text-slate-100 font-medium truncate mt-0.5" title="${escapeHtml(item.nombre)}">
+                    ${escapeHtml(item.nombre)}
+                  </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-mono-num text-slate-200 font-medium">${formatMXN(item.precio_publico)}</span>
+                  <button
+                    type="button"
+                    data-remove-cat="${escapeHtml(step.key)}"
+                    class="remove-part-btn text-slate-500 hover:text-red-400 transition-colors p-0.5 cursor-pointer"
+                    aria-label="Quitar ${escapeHtml(step.shortLabel)}"
+                    title="Quitar pieza"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        listEl.querySelectorAll(".jump-step-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.activeStepIndex = Number(btn.dataset.jumpStep);
+            renderAll();
+            document.getElementById("armador").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+
+        listEl.querySelectorAll(".remove-part-btn").forEach((btn) => {
+          btn.addEventListener("click", () => removeComponent(btn.dataset.removeCat));
+        });
+
+        // Estimador visual de FPS en 1080p
+        const fpsBody = document.getElementById("fps-estimator-body");
+        const fpsTierLabel = document.getElementById("fps-tier-label");
+        const fpsData = estimate1080pPerformance();
+
+        if (!fpsData) {
+          fpsTierLabel.textContent = "Pendiente";
+          fpsBody.innerHTML = `
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Selecciona <strong class="text-slate-200">Procesador (CPU)</strong> y <strong class="text-slate-200">Tarjeta Gráfica (GPU)</strong> para calcular el rendimiento estimado en 1080p.
+            </p>
+          `;
+        } else {
+          fpsTierLabel.textContent = fpsData.tier;
+          fpsBody.innerHTML = `
+            <div class="space-y-3">
+              ${fpsData.games
+                .map((g) => {
+                  const pct = Math.min(100, Math.max(12, Math.round((g.value / g.max) * 100)));
+                  return `
+                    <div>
+                      <div class="flex items-center justify-between text-xs mb-1">
+                        <span class="text-slate-300">${escapeHtml(g.label)}</span>
+                        <span class="font-mono-num font-semibold text-white">${g.value} ${g.unit}</span>
+                      </div>
+                      <div class="w-full h-1.5 bg-[#13151A] rounded-full overflow-hidden">
+                        <div class="h-full bg-[#3B82F6] rounded-full transition-all duration-200" style="width: ${pct}%"></div>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+            <p class="text-[11px] text-slate-500 mt-3">
+              Referencia aproximada en 1080p según combinación CPU + GPU.
+            </p>
+          `;
+        }
+
+        // Totales y botón de WhatsApp
+        document.getElementById("total-parts-mxn").textContent = formatMXN(partsSubtotal);
+        document.getElementById("total-service-name").textContent = service.name;
+        document.getElementById("total-service-mxn").textContent = formatMXN(service.price);
+        document.getElementById("grand-total-mxn").textContent = formatMXN(grandTotal);
+
+        const waBtn = document.getElementById("btn-whatsapp-quote");
+        const waHint = document.getElementById("whatsapp-hint");
+        const phoneClean = String(WHATSAPP_NEGOCIO).replace(/[^0-9]/g, "");
+
+        if (selectedCount === 0) {
+          waBtn.href = "#armador";
+          waBtn.removeAttribute("target");
+          waBtn.classList.add("opacity-60");
+          waHint.textContent = "Selecciona al menos un componente para generar tu mensaje personalizado.";
+        } else {
+          const message = buildQuotePlainText();
+          waBtn.href = `https://wa.me/${phoneClean}?text=${encodeURIComponent(message)}`;
+          waBtn.setAttribute("target", "_blank");
+          waBtn.classList.remove("opacity-60");
+          waHint.textContent = "Abre WhatsApp con el desglose completo listo para enviar.";
+        }
+      }
+
+      function renderAll() {
+        renderStepsNav();
+        renderComponentsGrid();
+        renderServiceCards();
+        renderSummaryPanel();
+      }
+
+      // =========================================================================
+      // 13. MODAL DE GUÍA RÁPIDA GOOGLE SHEETS Y PLANTILLA CSV
+      // =========================================================================
+      const CSV_HEADERS = "categoria,nombre,socket,ram_tipo,watts,precio_proveedor,margen_porcentaje,enlace_afiliado,imagen_url";
+
+      function openSheetsModal() {
+        const modal = document.getElementById("sheets-modal");
+        modal.classList.remove("hidden");
+        document.getElementById("test-csv-status").textContent = "";
+      }
+
+      function closeSheetsModal() {
+        document.getElementById("sheets-modal").classList.add("hidden");
+      }
+
+      function downloadCsvTemplate() {
+        const csvRows = [CSV_HEADERS];
+        CATALOGO_RESPALDO.forEach((item) => {
+          const cols = [
+            item.categoria,
+            item.nombre,
+            item.socket,
+            item.ram_tipo,
+            item.watts,
+            item.precio_proveedor,
+            item.margen_porcentaje,
+            item.enlace_afiliado,
+            item.imagen_url
+          ].map((val) => `"${String(val ?? "").replace(/"/g, '""')}"`);
+          csvRows.push(cols.join(","));
+        });
+
+        const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "plantilla_catalogo_pc_mx.csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      // =========================================================================
+      // 14. EVENT LISTENERS E INICIALIZACIÓN
+      // =========================================================================
+      document.addEventListener("DOMContentLoaded", () => {
+        // Búsqueda y ordenamiento
+        document.getElementById("search-component").addEventListener("input", (e) => {
+          state.searchQuery = e.target.value;
+          renderComponentsGrid();
+        });
+
+        document.getElementById("sort-component").addEventListener("change", (e) => {
+          state.sortBy = e.target.value;
+          renderComponentsGrid();
+        });
+
+        // Botones paso anterior / siguiente
+        document.getElementById("btn-prev-step").addEventListener("click", () => {
+          if (state.activeStepIndex > 0) {
+            state.activeStepIndex--;
+            state.searchQuery = "";
+            document.getElementById("search-component").value = "";
+            renderAll();
+          }
+        });
+
+        document.getElementById("btn-next-step").addEventListener("click", () => {
+          if (state.activeStepIndex < STEPS.length - 1) {
+            state.activeStepIndex++;
+            state.searchQuery = "";
+            document.getElementById("search-component").value = "";
+            renderAll();
+          } else {
+            document.getElementById("resumen").scrollIntoView({ behavior: "smooth" });
+          }
+        });
+
+        // Selección de modalidad de servicio
+        document.querySelectorAll(".service-option").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.serviceId = btn.dataset.service;
+            renderServiceCards();
+            renderSummaryPanel();
+          });
+        });
+
+        // Presets y limpiar
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+          btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+        });
+
+        document.getElementById("btn-preset-hero").addEventListener("click", () => {
+          applyPreset("equilibrada");
+          document.getElementById("armador").scrollIntoView({ behavior: "smooth" });
+        });
+
+        document.getElementById("btn-reset-build").addEventListener("click", () => {
+          clearSelectionSilently();
+          state.activeStepIndex = 0;
+          hideNotice();
+          renderAll();
+        });
+
+        document.getElementById("inline-notice-close").addEventListener("click", hideNotice);
+
+        // Copiar cotización al portapapeles
+        document.getElementById("btn-copy-summary").addEventListener("click", async () => {
+          const btn = document.getElementById("btn-copy-summary");
+          const hasAny = STEPS.some((s) => Boolean(state.selected[s.key]));
+          if (!hasAny) {
+            showNotice("Selecciona al menos una pieza antes de copiar la cotización.", "info");
+            return;
+          }
+          const text = buildQuotePlainText();
+          try {
+            await navigator.clipboard.writeText(text);
+            const original = btn.textContent;
+            btn.textContent = "Cotización copiada ✓";
+            setTimeout(() => {
+              btn.textContent = original;
+            }, 2200);
+          } catch {
+            showNotice("No se pudo acceder al portapapeles del navegador.", "warning");
+          }
+        });
+
+        // Modal Google Sheets
+        document.getElementById("btn-open-sheets-guide").addEventListener("click", openSheetsModal);
+        document.getElementById("btn-open-sheets-guide-footer").addEventListener("click", openSheetsModal);
+        document.getElementById("btn-close-sheets-modal").addEventListener("click", closeSheetsModal);
+
+        document.getElementById("sheets-modal").addEventListener("click", (e) => {
+          if (e.target.id === "sheets-modal") closeSheetsModal();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeSheetsModal();
+        });
+
+        document.getElementById("btn-copy-csv-headers").addEventListener("click", async (e) => {
+          const btn = e.currentTarget;
+          try {
+            await navigator.clipboard.writeText(CSV_HEADERS);
+            btn.textContent = "Encabezados copiados ✓";
+            setTimeout(() => {
+              btn.textContent = "Copiar encabezados";
+            }, 2000);
+          } catch {
+            btn.textContent = "Copia manualmente arriba";
+          }
+        });
+
+        document.getElementById("btn-download-csv-template").addEventListener("click", downloadCsvTemplate);
+
+        document.getElementById("btn-test-csv-load").addEventListener("click", async () => {
+          const input = document.getElementById("test-csv-url-input");
+          const status = document.getElementById("test-csv-status");
+          const url = input.value.trim();
+
+          if (!url) {
+            status.className = "text-xs text-amber-300 mt-2";
+            status.textContent = "Pega primero un enlace público CSV de Google Sheets.";
+            return;
+          }
+
+          status.className = "text-xs text-slate-400 mt-2";
+          status.textContent = "Descargando y validando archivo CSV...";
+
+          const result = await loadCatalog(url, true);
+          if (result.ok) {
+            status.className = "text-xs text-emerald-400 mt-2";
+            status.textContent = `Listo: se cargaron ${result.count} componentes desde tu Google Sheet. Recuerda pegar este enlace en GOOGLE_SHEET_CSV_URL para hacerlo permanente.`;
+          } else {
+            status.className = "text-xs text-red-400 mt-2";
+            status.textContent = `No se pudo leer el CSV (${result.error}). Verifica que la hoja esté publicada en la web en formato .csv.`;
+          }
+        });
+
+        // Carga inicial del catálogo (Google Sheets si está configurado, o respaldo MX)
+        loadCatalog();
+      });
+    </script>
+  </body>
+</html>
