@@ -18,27 +18,90 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Estilo crítico anti-FOUC antes de cargar Tailwind CSS / fuentes -->
+    <!-- Estilo crítico sin bloqueo de opacidad (evita pantalla negra permanente en móviles) -->
     <style id="critical-fouc-guard">
-      html { background-color: #0B121E; }
-      body { opacity: 0; transition: opacity 0.15s ease-in; }
-      @media print {
-        body { opacity: 1 !important; }
+      html,
+      body {
+        background-color: #0B121E;
+        color: #F8FAFC;
+        opacity: 1;
       }
     </style>
+
+    <!-- Diagnóstico visible ante errores fatales + limpieza de Service Workers antiguos -->
     <script>
       (function () {
-        var revealed = false;
-        function revealBody() {
-          if (revealed) return;
-          revealed = true;
-          if (document.body) {
-            document.body.style.opacity = "1";
+        function renderFatalDiagnostic(title, detail) {
+          try {
+            var mount = document.body || document.documentElement;
+            if (!mount) return;
+            var box = document.getElementById("sgl-fatal-error-banner");
+            if (!box) {
+              box = document.createElement("div");
+              box.id = "sgl-fatal-error-banner";
+              box.setAttribute("role", "alert");
+              box.style.cssText =
+                "position:fixed;inset:12px 12px auto 12px;z-index:99999;max-width:720px;margin:0 auto;" +
+                "background:#1F0E14;color:#FEE2E2;border:1px solid #F87171;border-radius:12px;" +
+                "padding:14px 16px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;" +
+                "line-height:1.45;box-shadow:0 16px 40px rgba(0,0,0,0.75);";
+              mount.appendChild(box);
+            }
+            var item = document.createElement("div");
+            item.style.cssText = "margin-top:6px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,monospace;font-size:12px;color:#FCA5A5;";
+            item.textContent = String(title || "Error") + ": " + String(detail || "Error desconocido");
+            if (!box.dataset.initialized) {
+              box.dataset.initialized = "1";
+              var hdr = document.createElement("div");
+              hdr.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;color:#FEF2F2;";
+              hdr.innerHTML = '<span>⚠️ Diagnóstico de arranque (SoporteGL)</span>';
+              var closeBtn = document.createElement("button");
+              closeBtn.type = "button";
+              closeBtn.textContent = "Cerrar";
+              closeBtn.style.cssText = "background:#7F1D1D;color:#FFF;border:1px solid #F87171;border-radius:6px;padding:3px 9px;font-size:11px;cursor:pointer;";
+              closeBtn.onclick = function () { box.remove(); };
+              hdr.appendChild(closeBtn);
+              box.appendChild(hdr);
+            }
+            box.appendChild(item);
+          } catch (_) {
+            // Evitar bucles si el DOM aún no está disponible
           }
         }
-        document.addEventListener("DOMContentLoaded", revealBody);
-        window.addEventListener("load", revealBody);
-        setTimeout(revealBody, 300);
+
+        window.__sglReportFatalError = function (title, err) {
+          var detail = err && err.stack ? err.stack : (err && err.message ? err.message : String(err));
+          renderFatalDiagnostic(title, detail);
+        };
+
+        window.addEventListener("error", function (event) {
+          if (!event || !event.message) return;
+          var loc = event.filename ? " (" + event.filename + ":" + event.lineno + ":" + event.colno + ")" : "";
+          renderFatalDiagnostic("Error JS", event.message + loc);
+        });
+
+        window.addEventListener("unhandledrejection", function (event) {
+          var reason = event && event.reason ? event.reason : "Promesa rechazada sin capturar";
+          var msg = reason && reason.stack ? reason.stack : (reason && reason.message ? reason.message : String(reason));
+          renderFatalDiagnostic("Promesa rechazada", msg);
+        });
+
+        // Evita que un Service Worker viejo sirva una versión rota o congelada tras desplegar en /Gabinetes/
+        if ("serviceWorker" in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            if (!regs || !regs.length) return;
+            regs.forEach(function (reg) {
+              reg.unregister().catch(function () {});
+            });
+            if ("caches" in window) {
+              caches.keys().then(function (keys) {
+                keys.forEach(function (k) {
+                  caches.delete(k).catch(function () {});
+                });
+              }).catch(function () {});
+            }
+          }).catch(function () {});
+        }
       })();
     </script>
 
@@ -50,12 +113,51 @@
       rel="stylesheet"
     />
 
-    <!-- Tailwind CSS compilado por Vite con respaldo automático CDN para uso en un solo archivo standalone -->
-    <link
-      rel="stylesheet"
-      href="/src/index.css"
-      onerror="var s=document.createElement('script');s.src='https://cdn.tailwindcss.com';document.head.appendChild(s);"
-    />
+    <!-- Tailwind CSS relativo (./src/index.css para Vite y respaldo automático CDN si GitHub Pages sirve el CSS sin compilar) -->
+    <link id="app-tailwind-css" rel="stylesheet" href="./src/index.css" />
+    <script>
+      (function () {
+        var cdnInjected = false;
+        function injectTailwindCdn() {
+          if (cdnInjected) return;
+          cdnInjected = true;
+          var s = document.createElement("script");
+          s.src = "https://cdn.tailwindcss.com";
+          s.onerror = function () {
+            if (window.__sglReportFatalError) {
+              window.__sglReportFatalError("Estilos Tailwind CDN", "No se pudo cargar https://cdn.tailwindcss.com");
+            }
+          };
+          document.head.appendChild(s);
+        }
+        function verifyTailwindApplied() {
+          if (cdnInjected) return;
+          var host = document.body || document.documentElement;
+          if (!host) return;
+          var probe = document.createElement("span");
+          probe.className = "hidden";
+          probe.setAttribute("aria-hidden", "true");
+          host.appendChild(probe);
+          var isHidden = window.getComputedStyle(probe).display === "none";
+          probe.remove();
+          if (!isHidden) {
+            injectTailwindCdn();
+          }
+        }
+        var linkEl = document.getElementById("app-tailwind-css");
+        if (linkEl) {
+          linkEl.addEventListener("error", injectTailwindCdn);
+          linkEl.addEventListener("load", function () {
+            if (document.body) verifyTailwindApplied();
+          });
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", verifyTailwindApplied);
+        } else {
+          verifyTailwindApplied();
+        }
+      })();
+    </script>
 
     <!-- Generador directo de PDF real (sin window.print ni encabezados del navegador) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
@@ -1488,7 +1590,7 @@
             <div class="lg:col-span-5">
               <div class="h-full min-h-[240px] rounded-2xl overflow-hidden border border-[#1E3A5F] bg-[#121B2E] shadow-[0_18px_40px_-18px_rgba(2,6,23,0.85)]">
                 <img
-                  src="/src/assets/images/workshop_assembly_desk_1798671548025.jpg"
+                  src="./src/assets/images/workshop_assembly_desk_1798671548025.jpg"
                   alt="Banco de armado profesional con tarjeta madre negra, destornillador antiestático y unidad NVMe"
                   referrerpolicy="no-referrer"
                   class="w-full h-full object-cover object-center"
@@ -3503,9 +3605,18 @@
       async function loadCatalog() {
         const caption = document.getElementById("catalog-source-caption");
 
-        // 1) Carga automática desde ./catalogo.json actualizado diariamente por GitHub Actions
+        // 1) Carga automática desde ./catalogo.json actualizado diariamente por GitHub Actions (con timeout móvil de 6s)
+        let fetchTimer = null;
         try {
-          const response = await fetch(CATALOGO_JSON_URL, { cache: "no-store" });
+          const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+          if (controller) {
+            fetchTimer = setTimeout(() => controller.abort(), 6000);
+          }
+          const response = await fetch(CATALOGO_JSON_URL, {
+            cache: "no-store",
+            signal: controller ? controller.signal : undefined
+          });
+          if (fetchTimer) clearTimeout(fetchTimer);
           if (!response.ok) throw new Error("HTTP " + response.status);
           const data = await response.json();
           const rawList = Array.isArray(data) ? data : Array.isArray(data?.productos) ? data.productos : [];
@@ -3518,13 +3629,16 @@
             const fechaActualizacion =
               data?.fecha_actualizacion ||
               (data?.actualizado_iso ? new Date(data.actualizado_iso).toLocaleDateString("es-MX") : "");
-            caption.textContent = `Catálogo actualizado automáticamente (${parsedJson.length} componentes en MXN).`;
+            if (caption) {
+              caption.textContent = `Catálogo actualizado automáticamente (${parsedJson.length} componentes en MXN).`;
+            }
             setFooterUpdatedDate(fechaActualizacion);
             applySurtidoFromUrl();
             renderAll();
             return;
           }
         } catch (err) {
+          if (fetchTimer) clearTimeout(fetchTimer);
           console.warn("No se pudo cargar ./catalogo.json, usando catálogo embebido de respaldo:", err);
         }
 
@@ -3532,7 +3646,9 @@
         state.catalog = CATALOGO_RESPALDO.map((item, idx) => normalizeCatalogItem(item, idx)).filter(Boolean);
         recalculateCatalogPrices();
         state.catalogSource = "respaldo";
-        caption.textContent = `Catálogo integrado de respaldo (${state.catalog.length} componentes verificados en MXN).`;
+        if (caption) {
+          caption.textContent = `Catálogo integrado de respaldo (${state.catalog.length} componentes verificados en MXN).`;
+        }
         setFooterUpdatedDate("");
         applySurtidoFromUrl();
         renderAll();
@@ -7720,7 +7836,8 @@
       // =========================================================================
       // 14. EVENT LISTENERS E INICIALIZACIÓN
       // =========================================================================
-      document.addEventListener("DOMContentLoaded", () => {
+      function initSoporteGLApp() {
+        try {
         // Desbloqueo secreto de administrador: 5 toques/clics seguidos en ./logo.png
         let logoTapCount = 0;
         let lastLogoTapTime = 0;
@@ -9050,7 +9167,19 @@
 
         // Carga inicial automática desde ./catalogo.json (con respaldo embebido)
         loadCatalog();
-      });
+        } catch (bootErr) {
+          console.error("Error fatal al iniciar SoporteGL:", bootErr);
+          if (window.__sglReportFatalError) {
+            window.__sglReportFatalError("Error al iniciar SoporteGL", bootErr);
+          }
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initSoporteGLApp);
+      } else {
+        initSoporteGLApp();
+      }
     </script>
   </body>
 </html>
