@@ -260,7 +260,7 @@
     </style>
   </head>
 
-  <body class="bg-[#0B121E] text-[#F8FAFC] min-h-screen flex flex-col selection:bg-[#22D3EE]/25 selection:text-white">
+  <body class="bg-[#0B121E] text-[#F8FAFC] min-h-screen flex flex-col overflow-x-clip selection:bg-[#22D3EE]/25 selection:text-white">
     <!-- =================================================================== -->
     <!-- BARRA DE NAVEGACIÓN OFICIAL (CONTRATO 3 ZONAS + ./logo.png)         -->
     <!-- =================================================================== -->
@@ -644,7 +644,7 @@
         <!-- Cuadrícula principal: Configurador (izq) + Panel fijo de cotización (der) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <!-- COLUMNA IZQUIERDA: Visor en vivo + Pasos y catálogo -->
-          <div class="lg:col-span-8 space-y-6">
+          <div class="lg:col-span-8 min-w-0 space-y-6">
             <!-- VISOR INTERACTIVO DE GABINETE ENSAMBLÁNDOSE EN VIVO (CON RESPLANDOR RADIAL) -->
             <div class="viz-ambient-aura">
               <div id="pc-visualizer-card" class="glass-panel rounded-2xl overflow-hidden">
@@ -781,8 +781,8 @@
             </div>
 
             <!-- Cabecera del paso activo + búsqueda, filtros y catálogo -->
-            <div class="glass-panel rounded-2xl p-5 sm:p-6">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#1E3A5F]/80">
+            <div class="glass-panel rounded-2xl py-5 sm:py-6 overflow-hidden min-w-0">
+              <div class="px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#1E3A5F]/80">
                 <div>
                   <p class="font-mono-num text-xs font-semibold text-[#22D3EE]" id="active-step-index">Paso 1 de 11</p>
                   <h3 class="font-display text-xl font-bold text-[#F8FAFC] mt-0.5" id="active-step-title">
@@ -819,7 +819,7 @@
               <!-- Barra para saltar pasos opcionales (Monitor, Teclado, Mouse) -->
               <div
                 id="optional-step-skip-bar"
-                class="hidden mt-4 px-4 py-3 rounded-xl bg-[#0B121E]/85 border border-[#1E3A5F] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                class="hidden mt-4 mx-4 sm:mx-6 px-4 py-3 rounded-xl bg-[#0B121E]/85 border border-[#1E3A5F] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div class="min-w-0">
                   <p class="text-xs font-semibold text-[#F8FAFC]">Paso opcional de periféricos</p>
@@ -837,7 +837,7 @@
               </div>
 
               <!-- Filtros rápidos por Gama y Marca dentro del paso -->
-              <div id="step-quick-filters" class="mt-4 space-y-2.5">
+              <div id="step-quick-filters" class="mt-4 px-4 sm:px-6 space-y-2.5">
                 <div class="flex flex-wrap items-center gap-1.5" id="tier-filters-row" role="group" aria-label="Filtrar por gama">
                   <!-- Botones de gama generados dinámicamente -->
                 </div>
@@ -849,16 +849,16 @@
               <!-- Aviso contextual de compatibilidad del paso actual -->
               <div
                 id="step-filter-context"
-                class="hidden mt-4 px-3.5 py-2.5 rounded-xl bg-[#0B121E]/85 border border-[#1E3A5F] text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2"
+                class="hidden mt-4 mx-4 sm:mx-6 px-3.5 py-2.5 rounded-xl bg-[#0B121E]/85 border border-[#1E3A5F] text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2"
               ></div>
 
               <!-- Cuadrícula de componentes -->
-              <div id="components-grid" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div id="components-grid" class="mt-5 px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Tarjetas generadas dinámicamente -->
               </div>
 
               <!-- Navegación inferior entre pasos -->
-              <div class="mt-6 pt-5 border-t border-[#1E3A5F]/80 flex items-center justify-between gap-4">
+              <div class="mt-6 mx-4 sm:mx-6 pt-5 border-t border-[#1E3A5F]/80 flex items-center justify-between gap-4">
                 <button
                   type="button"
                   id="btn-prev-step"
@@ -956,7 +956,7 @@
           </div>
 
           <!-- COLUMNA DERECHA: Panel lateral fijo con logo oficial, resumen, watts, FPS y WhatsApp -->
-          <aside id="resumen" class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+          <aside id="resumen" class="lg:col-span-4 min-w-0 lg:sticky lg:top-20 space-y-4">
             <div class="glass-panel rounded-2xl overflow-hidden">
               <!-- Encabezado resumen con ./logo.png -->
               <div class="px-5 py-4 border-b border-[#1E3A5F]/80 bg-gradient-to-r from-[#121B2E] to-[#162540] flex items-center justify-between gap-3">
@@ -1035,13 +1035,51 @@
                 <!-- Generado por JS -->
               </div>
 
-              <!-- Estimador visual de rendimiento (FPS en 1080p) -->
-              <div class="px-5 py-4 border-t border-[#1E3A5F]/80 bg-[#0D1627]/85">
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <h4 class="font-display text-xs font-semibold text-[#F8FAFC] tracking-wide">
-                    Estimador de rendimiento (1080p)
-                  </h4>
-                  <span class="text-[11px] text-[#22D3EE] font-mono-num" id="fps-tier-label">Sin combo</span>
+              <!-- Verificador de Rendimiento en Vivo tipo "Can You RUN It" -->
+              <div id="can-you-run-it-panel" class="px-5 py-4 border-t border-[#1E3A5F]/80 bg-[#0D1627]/85">
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <div>
+                    <p class="font-mono-num text-[10px] uppercase tracking-[0.12em] text-[#22D3EE] font-semibold">
+                      Can You RUN It · En Vivo
+                    </p>
+                    <h4 class="font-display text-xs font-bold text-[#F8FAFC] tracking-wide mt-0.5">
+                      Verificador de rendimiento
+                    </h4>
+                  </div>
+                  <span class="text-[11px] text-[#22D3EE] font-mono-num text-right shrink-0" id="fps-tier-label">Pendiente</span>
+                </div>
+
+                <!-- Selector Rápido de Uso Principal (Gaming vs Trabajo / Diseño / IA) -->
+                <div
+                  class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#0B121E]/90 border border-[#1E3A5F] mb-3"
+                  role="tablist"
+                  aria-label="Uso principal de la PC"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    id="perf-tab-gaming"
+                    data-perf-tab="gaming"
+                    aria-selected="true"
+                    class="perf-mode-tab px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer text-center leading-tight"
+                  >
+                    🎮 Juegos Actuales
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="perf-tab-work"
+                    data-perf-tab="work"
+                    aria-selected="false"
+                    class="perf-mode-tab px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer text-center leading-tight"
+                  >
+                    💼 Diseño / IA
+                  </button>
+                </div>
+
+                <!-- Resumen compacto de CPU + GPU + RAM evaluados -->
+                <div id="perf-hw-strip" class="mb-3 flex flex-wrap items-center gap-1.5 text-[10px] font-mono-num">
+                  <!-- Generado dinámicamente por JS -->
                 </div>
 
                 <div id="fps-estimator-body">
@@ -2042,10 +2080,10 @@
         { id: "ram-corsair-vengeance-64gb-ddr5", categoria: "RAM", nombre: "Corsair Vengeance 64GB (2x32GB) DDR5 6000MHz", marca: "Corsair", gama: "alto-rendimiento", socket: "AM5/LGA1700", ram_tipo: "DDR5", watts: 16, dias_envio_proveedor: 3, precio_proveedor: 3890, margen_porcentaje: 7, url_tienda: "https://www.amazon.com.mx/s?k=Corsair+Vengeance+64GB+DDR5+6000", imagen_url: "https://mipc.com.mx/media/catalog/product/i/c/icecat_1213132_a368d33b2574_0.jpg" },
 
         // --- TARJETAS GRÁFICAS (7) ---
-        { id: "gpu-rx-9050-8gb", categoria: "GPU", nombre: "AMD Radeon RX 9050 8GB GDDR6", marca: "AMD", gama: "economico", socket: "PCIe", ram_tipo: "N/A", watts: 135, dias_envio_proveedor: 3, precio_proveedor: 5190, margen_porcentaje: 7, url_tienda: "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9050+8GB", imagen_url: "https://mipc.com.mx/media/catalog/product/i/c/icecat_7592658_7d83bae0ad68_0.jpg" },
+        { id: "gpu-rx-9050-8gb", categoria: "GPU", nombre: "AMD Radeon RX 9050 8GB GDDR6", marca: "AMD", gama: "economico", socket: "PCIe", ram_tipo: "N/A", watts: 135, dias_envio_proveedor: 3, precio_proveedor: 5190, margen_porcentaje: 7, url_tienda: "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9050+8GB", imagen_url: "https://www.cyberpuerta.mx/img/product/XL/CP-XFX-RX-76PSWFTFY-3bd6e0.jpg" },
         { id: "gpu-rtx-5050-8gb", categoria: "GPU", nombre: "NVIDIA GeForce RTX 5050 8GB GDDR6", marca: "NVIDIA", gama: "economico", socket: "PCIe", ram_tipo: "N/A", watts: 130, dias_envio_proveedor: 3, precio_proveedor: 5690, margen_porcentaje: 7, url_tienda: "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5050+8GB", imagen_url: "https://mipc.com.mx/media/catalog/product/7/1/7166841_1_9ff5b4fe533ec965f764e0dcb164b07cac98c386.jpg" },
         { id: "gpu-rtx-5060-8gb", categoria: "GPU", nombre: "NVIDIA GeForce RTX 5060 8GB GDDR7", marca: "NVIDIA", gama: "calidad-precio", socket: "PCIe", ram_tipo: "N/A", watts: 150, dias_envio_proveedor: 3, precio_proveedor: 6850, margen_porcentaje: 7, url_tienda: "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5060+8GB", imagen_url: "https://mipc.com.mx/media/catalog/product/7/0/7000275_1_c2b95957f5abe2295eaca9a63b6b6ae4533b83a4.jpg" },
-        { id: "gpu-rx-9060-xt-16gb", categoria: "GPU", nombre: "AMD Radeon RX 9060 XT 16GB GDDR6", marca: "AMD", gama: "calidad-precio", socket: "PCIe", ram_tipo: "N/A", watts: 190, dias_envio_proveedor: 3, precio_proveedor: 8290, margen_porcentaje: 6, url_tienda: "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9060+XT+16GB", imagen_url: "https://mipc.com.mx/media/catalog/product/i/c/icecat_7592658_7d83bae0ad68_0.jpg" },
+        { id: "gpu-rx-9060-xt-16gb", categoria: "GPU", nombre: "AMD Radeon RX 9060 XT 16GB GDDR6", marca: "AMD", gama: "calidad-precio", socket: "PCIe", ram_tipo: "N/A", watts: 190, dias_envio_proveedor: 3, precio_proveedor: 8290, margen_porcentaje: 6, url_tienda: "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9060+XT+16GB", imagen_url: "https://www.cyberpuerta.mx/img/product/XL/CP-XFX-RX-96TS316B7-09b8e5.jpg" },
         { id: "gpu-rtx-5060-ti-16gb", categoria: "GPU", nombre: "NVIDIA GeForce RTX 5060 Ti 16GB GDDR7", marca: "NVIDIA", gama: "calidad-precio", socket: "PCIe", ram_tipo: "N/A", watts: 180, dias_envio_proveedor: 3, precio_proveedor: 9490, margen_porcentaje: 6, url_tienda: "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5060+Ti+16GB", imagen_url: "https://mipc.com.mx/media/catalog/product/i/c/icecat_6839229_7de37366f2e2_0.jpg" },
         { id: "gpu-rtx-5070-12gb", categoria: "GPU", nombre: "NVIDIA GeForce RTX 5070 12GB GDDR7", marca: "NVIDIA", gama: "alto-rendimiento", socket: "PCIe", ram_tipo: "N/A", watts: 250, dias_envio_proveedor: 3, precio_proveedor: 12490, margen_porcentaje: 6, url_tienda: "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5070+12GB", imagen_url: "https://mipc.com.mx/media/catalog/product/i/c/icecat_6790479_d364ddb3aef3_0.jpg" },
         { id: "gpu-rx-9070-xt-16gb", categoria: "GPU", nombre: "AMD Radeon RX 9070 XT 16GB GDDR6", marca: "AMD", gama: "alto-rendimiento", socket: "PCIe", ram_tipo: "N/A", watts: 304, dias_envio_proveedor: 3, precio_proveedor: 14290, margen_porcentaje: 6, url_tienda: "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9070+XT+16GB", imagen_url: "https://mipc.com.mx/media/catalog/product/6/2/6234148_1_d8fbcd86d59a57e1eeb201242078bd326e5d16eb.jpg" },
@@ -2156,6 +2194,7 @@
         serviceId: "esencial",
         deliveryMode: "local",
         lightingMode: "cyan",
+        perfCheckerTab: "gaming",
         prevSelectedIds: {},
         surtidoItems: [],
         appliedCouponCode: null,
@@ -2758,6 +2797,704 @@
             { short: "IA Local", label: "Edición / IA Local", value: aiIndex, unit: "/100", max: 100 }
           ]
         };
+      }
+
+      // =========================================================================
+      // 7B. VERIFICADOR DE RENDIMIENTO EN VIVO TIPO "CAN YOU RUN IT"
+      // =========================================================================
+      function parseCapacityGb(text) {
+        if (!text) return 0;
+        const match = String(text).match(/(\d+)\s*gb/i);
+        return match ? Number(match[1]) : 0;
+      }
+
+      function evaluateCanYouRunIt() {
+        const cpu = state.selected.CPU;
+        const gpu = state.selected.GPU;
+        const ram = state.selected.RAM;
+
+        const hasAnyHw = Boolean(cpu || gpu || ram);
+        const cpuMult = getCpuScore(cpu);
+        const cpuScore = cpu
+          ? Math.min(100, Math.max(54, Math.round(((cpuMult - 0.80) / 0.38) * 44 + 54)))
+          : 0;
+
+        const hasDedicatedGpu = Boolean(gpu && !gpu.es_incluido && !/integrad/i.test(gpu.nombre || ""));
+        const gpuMetrics = hasDedicatedGpu ? getGpuMetrics(gpu) : null;
+        const gpuVram = hasDedicatedGpu ? parseCapacityGb(gpu.nombre) || 8 : 0;
+        const isNvidia = Boolean(hasDedicatedGpu && /rtx|nvidia|geforce/i.test(gpu.nombre || ""));
+        const gpuGamingScore = gpuMetrics
+          ? Math.min(100, Math.max(52, Math.round((gpuMetrics.aaa / 145) * 96)))
+          : 0;
+        const gpuWorkScore = gpuMetrics
+          ? Math.min(100, Math.round(gpuMetrics.ai + (gpuVram >= 16 ? 8 : gpuVram >= 12 ? 4 : 0) + (isNvidia ? 5 : 0)))
+          : 0;
+
+        const ramGb = ram ? parseCapacityGb(ram.nombre) || 16 : 0;
+        const isDdr5 = Boolean(ram && ram.ram_tipo === "DDR5");
+
+        const fpsData = estimate1080pPerformance();
+        const fpsVal = fpsData ? fpsData.games[0].value : 0;
+        const fpsWz = fpsData ? fpsData.games[2].value : 0;
+        const fpsCp = fpsData ? fpsData.games[3].value : 0;
+        const fpsForza = fpsData ? Math.round(fpsWz * 0.92 + 12) : 0;
+
+        function makeEntry(title, subtitle, level, detail, upgrade) {
+          return { title, subtitle, level, detail, upgrade: upgrade || null };
+        }
+
+        // --- PESTAÑA 1: JUEGOS ACTUALES ---
+        const gamingItems = [];
+
+        // 1. Valorant / Fortnite
+        if (!cpu) {
+          gamingItems.push(
+            makeEntry(
+              "Valorant / Fortnite",
+              "Competitivo · Esports",
+              "justo",
+              "Falta procesador para evaluar FPS competitivos.",
+              { action: "pick-cpu", label: "Elegir procesador" }
+            )
+          );
+        } else if (!hasDedicatedGpu) {
+          gamingItems.push(
+            makeEntry(
+              "Valorant / Fortnite",
+              "Competitivo · Esports",
+              "justo",
+              "Cumple solo con gráficos integrados en ajustes bajos.",
+              { action: "pick-gpu", label: "Elegir gráfica dedicada" }
+            )
+          );
+        } else if (ramGb === 0) {
+          gamingItems.push(
+            makeEntry(
+              "Valorant / Fortnite",
+              "Competitivo · Esports",
+              "fluido",
+              `~${fpsVal} FPS estimados en 1080p; añade memoria RAM para completar.`,
+              { action: "upgrade-ram-32", label: "Añadir 32GB RAM" }
+            )
+          );
+        } else if (cpuScore >= 58 && ramGb >= 16) {
+          gamingItems.push(
+            makeEntry(
+              "Valorant / Fortnite",
+              "Competitivo · Esports",
+              "optimo",
+              `Sobrado en 1080p/1440p (~${fpsVal} FPS competitivos).`
+            )
+          );
+        } else {
+          gamingItems.push(
+            makeEntry(
+              "Valorant / Fortnite",
+              "Competitivo · Esports",
+              "fluido",
+              `Corre muy bien en calidad media-alta (~${fpsVal} FPS).`
+            )
+          );
+        }
+
+        // 2. Warzone / Apex
+        if (!hasDedicatedGpu) {
+          gamingItems.push(
+            makeEntry(
+              "Warzone / Apex",
+              "Battle Royale · 1080p/1440p",
+              "justo",
+              "Requiere gráfica dedicada para mantener FPS estables.",
+              { action: "pick-gpu", label: "Elegir gráfica dedicada" }
+            )
+          );
+        } else if (!cpu) {
+          gamingItems.push(
+            makeEntry(
+              "Warzone / Apex",
+              "Battle Royale · 1080p/1440p",
+              "justo",
+              "Selecciona un procesador compatible para validar fluidez.",
+              { action: "pick-cpu", label: "Elegir procesador" }
+            )
+          );
+        } else if (ramGb > 0 && ramGb < 16) {
+          gamingItems.push(
+            makeEntry(
+              "Warzone / Apex",
+              "Battle Royale · 1080p/1440p",
+              "justo",
+              "Justo de memoria RAM; pueden aparecer tirones en mapas grandes.",
+              { action: "upgrade-ram-32", label: "Subir a 32GB RAM" }
+            )
+          );
+        } else if (gpuGamingScore >= 72 && cpuScore >= 70 && (ramGb >= 16 || ramGb === 0)) {
+          gamingItems.push(
+            makeEntry(
+              "Warzone / Apex",
+              "Battle Royale · 1080p/1440p",
+              "optimo",
+              `Ultra fluido en 1080p/1440p (~${fpsWz} FPS en Alto).`
+            )
+          );
+        } else if (gpuGamingScore >= 52 && cpuScore >= 56) {
+          gamingItems.push(
+            makeEntry(
+              "Warzone / Apex",
+              "Battle Royale · 1080p/1440p",
+              "fluido",
+              `Fluido en 1080p calidad media-alta (~${fpsWz} FPS).`
+            )
+          );
+        } else {
+          gamingItems.push(
+            makeEntry(
+              "Warzone / Apex",
+              "Battle Royale · 1080p/1440p",
+              "justo",
+              "Corre en ajustes básicos; sube de GPU para mayor fluidez.",
+              { action: "upgrade-gpu-12gb", label: "Mejorar a GPU 12GB+" }
+            )
+          );
+        }
+
+        // 3. GTA VI / Cyberpunk 2077
+        if (!hasDedicatedGpu) {
+          gamingItems.push(
+            makeEntry(
+              "GTA VI / Cyberpunk 2077",
+              "AAA Exigente · Mundo Abierto",
+              "justo",
+              "Necesita tarjeta gráfica dedicada para gráficos modernos.",
+              { action: "pick-gpu", label: "Elegir gráfica dedicada" }
+            )
+          );
+        } else if (!cpu) {
+          gamingItems.push(
+            makeEntry(
+              "GTA VI / Cyberpunk 2077",
+              "AAA Exigente · Mundo Abierto",
+              "justo",
+              "Selecciona procesador para calcular rendimiento AAA.",
+              { action: "pick-cpu", label: "Elegir procesador" }
+            )
+          );
+        } else if (gpuGamingScore >= 82 && gpuVram >= 12 && cpuScore >= 74 && ramGb >= 32) {
+          gamingItems.push(
+            makeEntry(
+              "GTA VI / Cyberpunk 2077",
+              "AAA Exigente · Mundo Abierto",
+              "optimo",
+              `Sobrado para 1080p Ultra / 1440p (~${fpsCp} FPS + ${gpuVram}GB VRAM).`
+            )
+          );
+        } else if (gpuGamingScore >= 64 && cpuScore >= 64 && (ramGb >= 16 || ramGb === 0)) {
+          gamingItems.push(
+            makeEntry(
+              "GTA VI / Cyberpunk 2077",
+              "AAA Exigente · Mundo Abierto",
+              "fluido",
+              `Corre bien en 1080p medio-alto con DLSS/FSR (~${fpsCp} FPS).`
+            )
+          );
+        } else {
+          const suggestUpgrade =
+            ramGb > 0 && ramGb < 32 && gpuVram >= 12
+              ? { action: "upgrade-ram-32", label: "Subir a 32GB RAM" }
+              : { action: "upgrade-gpu-12gb", label: "Subir a GPU 12GB/16GB" };
+          gamingItems.push(
+            makeEntry(
+              "GTA VI / Cyberpunk 2077",
+              "AAA Exigente · Mundo Abierto",
+              "justo",
+              "Cumple requisitos mínimos en 1080p medio-bajo (~60 FPS con escalado).",
+              suggestUpgrade
+            )
+          );
+        }
+
+        // 4. Forza Horizon
+        if (!hasDedicatedGpu) {
+          gamingItems.push(
+            makeEntry(
+              "Forza Horizon",
+              "Carreras · Alta Tasa de Cuadros",
+              "justo",
+              "Requiere GPU dedicada para texturas detalladas y 60+ FPS.",
+              { action: "pick-gpu", label: "Elegir gráfica dedicada" }
+            )
+          );
+        } else if (!cpu) {
+          gamingItems.push(
+            makeEntry(
+              "Forza Horizon",
+              "Carreras · Alta Tasa de Cuadros",
+              "justo",
+              "Falta procesador para evaluar fluidez de carga de mapa.",
+              { action: "pick-cpu", label: "Elegir procesador" }
+            )
+          );
+        } else if (gpuGamingScore >= 72 && cpuScore >= 66 && (ramGb >= 16 || ramGb === 0)) {
+          gamingItems.push(
+            makeEntry(
+              "Forza Horizon",
+              "Carreras · Alta Tasa de Cuadros",
+              "optimo",
+              `Ultra fluido en 1080p/1440p Alto-Ultra (~${fpsForza} FPS).`
+            )
+          );
+        } else {
+          gamingItems.push(
+            makeEntry(
+              "Forza Horizon",
+              "Carreras · Alta Tasa de Cuadros",
+              "fluido",
+              `Corre fluido en 1080p calidad alta (~${fpsForza} FPS).`
+            )
+          );
+        }
+
+        // --- PESTAÑA 2: PROGRAMAS PROFESIONALES ---
+        const workItems = [];
+
+        // 1. AutoCAD / SolidWorks (3D)
+        if (!cpu) {
+          workItems.push(
+            makeEntry(
+              "AutoCAD / SolidWorks (3D)",
+              "Diseño CAD · Modelado",
+              "justo",
+              "Selecciona un procesador para evaluar modelado 3D.",
+              { action: "pick-cpu", label: "Elegir procesador" }
+            )
+          );
+        } else if (!hasDedicatedGpu) {
+          workItems.push(
+            makeEntry(
+              "AutoCAD / SolidWorks (3D)",
+              "Diseño CAD · Modelado",
+              "justo",
+              "Sirve para planos 2D básicos; falta gráfica dedicada para 3D.",
+              { action: "pick-gpu", label: "Elegir gráfica dedicada" }
+            )
+          );
+        } else if (cpuScore >= 74 && ramGb >= 32) {
+          workItems.push(
+            makeEntry(
+              "AutoCAD / SolidWorks (3D)",
+              "Diseño CAD · Modelado",
+              "optimo",
+              "Sobrado para ensamblajes 3D complejos y múltiples planos."
+            )
+          );
+        } else if (cpuScore >= 58 && ramGb >= 16) {
+          workItems.push(
+            makeEntry(
+              "AutoCAD / SolidWorks (3D)",
+              "Diseño CAD · Modelado",
+              "fluido",
+              "Fluido en planos 2D y modelado 3D intermedio."
+            )
+          );
+        } else {
+          workItems.push(
+            makeEntry(
+              "AutoCAD / SolidWorks (3D)",
+              "Diseño CAD · Modelado",
+              "justo",
+              "Cumple uso básico; recomendamos 32GB RAM para proyectos 3D.",
+              { action: "upgrade-ram-32", label: "Subir a 32GB RAM" }
+            )
+          );
+        }
+
+        // 2. Adobe Premiere / After Effects (Edición 4K)
+        if (!hasDedicatedGpu) {
+          workItems.push(
+            makeEntry(
+              "Adobe Premiere / After Effects",
+              "Edición 4K · Motion Graphics",
+              "justo",
+              "Sin gráfica dedicada los exports y efectos en 4K son muy lentos.",
+              { action: "pick-gpu", label: "Elegir gráfica dedicada" }
+            )
+          );
+        } else if (ramGb < 32) {
+          workItems.push(
+            makeEntry(
+              "Adobe Premiere / After Effects",
+              "Edición 4K · Motion Graphics",
+              "justo",
+              ramGb === 0
+                ? "Falta memoria RAM (32GB recomendados para edición 4K)."
+                : `Con ${ramGb}GB RAM corre 1080p, pero queda justo para 4K y After Effects.`,
+              { action: "upgrade-ram-32", label: "Subir a 32GB RAM" }
+            )
+          );
+        } else if (gpuWorkScore >= 80 && cpuScore >= 74 && ramGb >= 32) {
+          workItems.push(
+            makeEntry(
+              "Adobe Premiere / After Effects",
+              "Edición 4K · Motion Graphics",
+              "optimo",
+              `Timeline 4K fluido, aceleración GPU y ${ramGb}GB RAM sobrados.`
+            )
+          );
+        } else {
+          workItems.push(
+            makeEntry(
+              "Adobe Premiere / After Effects",
+              "Edición 4K · Motion Graphics",
+              "fluido",
+              "Buen flujo para edición 1080p/4K moderada y composición."
+            )
+          );
+        }
+
+        // 3. Photoshop / Illustrator
+        if (!cpu) {
+          workItems.push(
+            makeEntry(
+              "Photoshop / Illustrator",
+              "Diseño Gráfico · Vectores",
+              "justo",
+              "Elige un procesador para evaluar diseño profesional.",
+              { action: "pick-cpu", label: "Elegir procesador" }
+            )
+          );
+        } else if (ramGb === 0) {
+          workItems.push(
+            makeEntry(
+              "Photoshop / Illustrator",
+              "Diseño Gráfico · Vectores",
+              "justo",
+              "Agrega memoria RAM para trabajar capas y lienzos pesados.",
+              { action: "upgrade-ram-32", label: "Subir a 32GB RAM" }
+            )
+          );
+        } else if (cpuScore >= 68 && ramGb >= 32 && hasDedicatedGpu) {
+          workItems.push(
+            makeEntry(
+              "Photoshop / Illustrator",
+              "Diseño Gráfico · Vectores",
+              "optimo",
+              `Ultra fluido en archivos pesados, filtros GPU y ${ramGb}GB RAM.`
+            )
+          );
+        } else {
+          workItems.push(
+            makeEntry(
+              "Photoshop / Illustrator",
+              "Diseño Gráfico · Vectores",
+              "fluido",
+              "Flujo de trabajo profesional fluido para diseño e ilustración."
+            )
+          );
+        }
+
+        // 4. Blender / Render 3D
+        if (!hasDedicatedGpu) {
+          workItems.push(
+            makeEntry(
+              "Blender / Render 3D",
+              "Cycles / Escenas 3D",
+              "justo",
+              "Sin GPU dedicada el renderizado depende solo del CPU.",
+              { action: "pick-gpu", label: "Elegir gráfica dedicada" }
+            )
+          );
+        } else if (gpuVram >= 12 && gpuWorkScore >= 82 && ramGb >= 32) {
+          workItems.push(
+            makeEntry(
+              "Blender / Render 3D",
+              "Cycles / Escenas 3D",
+              "optimo",
+              `Render acelerado por GPU (${gpuVram}GB VRAM) listo para escenas pesadas.`
+            )
+          );
+        } else if (gpuGamingScore >= 64 && ramGb >= 16) {
+          workItems.push(
+            makeEntry(
+              "Blender / Render 3D",
+              "Cycles / Escenas 3D",
+              "fluido",
+              "Viewport ágil y renders medios fluidos en Eevee/Cycles."
+            )
+          );
+        } else {
+          const upg =
+            ramGb < 32
+              ? { action: "upgrade-ram-32", label: "Subir a 32GB RAM" }
+              : { action: "upgrade-gpu-12gb", label: "Subir a GPU 12GB/16GB" };
+          workItems.push(
+            makeEntry(
+              "Blender / Render 3D",
+              "Cycles / Escenas 3D",
+              "justo",
+              "Sirve para aprendizaje y escenas ligeras; limitado en VRAM/RAM.",
+              upg
+            )
+          );
+        }
+
+        // 5. IA Local / Programación (Ollama / Docker)
+        if (!hasDedicatedGpu) {
+          workItems.push(
+            makeEntry(
+              "IA Local / Programación",
+              "Ollama / Docker",
+              "justo",
+              "Docker corre bien, pero modelos LLM locales requieren GPU dedicada.",
+              { action: "pick-gpu", label: "Elegir gráfica dedicada" }
+            )
+          );
+        } else if (gpuVram >= 16 && ramGb >= 32 && cpuScore >= 74) {
+          workItems.push(
+            makeEntry(
+              "IA Local / Programación",
+              "Ollama / Docker",
+              "optimo",
+              `Ideal para modelos locales 14B–32B (${gpuVram}GB VRAM) y Docker pesado.`
+            )
+          );
+        } else if ((gpuVram >= 12 && ramGb >= 16) || (gpuVram >= 8 && ramGb >= 32 && cpuScore >= 64)) {
+          workItems.push(
+            makeEntry(
+              "IA Local / Programación",
+              "Ollama / Docker",
+              "fluido",
+              `Corre modelos 7B–8B en Ollama y contenedores Docker sin problema.`
+            )
+          );
+        } else {
+          const upg =
+            ramGb < 32
+              ? { action: "upgrade-ram-32", label: "Subir a 32GB RAM" }
+              : { action: "upgrade-gpu-12gb", label: "Subir a GPU 16GB VRAM" };
+          workItems.push(
+            makeEntry(
+              "IA Local / Programación",
+              "Ollama / Docker",
+              "justo",
+              "Justo en RAM/VRAM para IA local; ideal subir a 32GB RAM o 16GB VRAM.",
+              upg
+            )
+          );
+        }
+
+        const activeList = state.perfCheckerTab === "work" ? workItems : gamingItems;
+        const optCount = activeList.filter((x) => x.level === "optimo").length;
+        const fluCount = activeList.filter((x) => x.level === "fluido").length;
+
+        let tierSummary = "Pendiente";
+        if (hasAnyHw) {
+          if (optCount >= Math.ceil(activeList.length * 0.65)) {
+            tierSummary = state.perfCheckerTab === "work" ? "Estación Pro" : gpuMetrics ? gpuMetrics.tier : "Ultra Fluido";
+          } else if (optCount + fluCount >= Math.ceil(activeList.length * 0.6)) {
+            tierSummary = state.perfCheckerTab === "work" ? "Flujo Fluido" : gpuMetrics ? gpuMetrics.tier : "Recomendado";
+          } else {
+            tierSummary = "Mejorable";
+          }
+        }
+
+        return {
+          hasAnyHw,
+          cpu,
+          gpu,
+          ram,
+          ramGb,
+          gpuVram,
+          isDdr5,
+          hasDedicatedGpu,
+          tierSummary,
+          gamingItems,
+          workItems
+        };
+      }
+
+      function applyPerfUpgrade(action) {
+        if (action === "upgrade-ram-32") {
+          const compatRam = getCompatibleItemsForCategory("RAM")
+            .filter((item) => parseCapacityGb(item.nombre) >= 32)
+            .sort((a, b) => a.precio_publico - b.precio_publico);
+
+          if (compatRam.length > 0) {
+            const best32 = compatRam[0];
+            state.activeBudget = null;
+            state.selected.RAM = best32;
+            showNotice(
+              `Memoria actualizada a ${best32.nombre} para mejorar la fluidez en multitarea, 4K e IA.`,
+              "success"
+            );
+            renderAll();
+            return;
+          }
+
+          state.activeStepIndex = STEPS.findIndex((s) => s.key === "RAM");
+          state.tierFilter = "todos";
+          state.brandFilter = "todas";
+          state.searchQuery = "";
+          document.getElementById("search-component").value = "";
+          renderAll();
+          document.getElementById("armador").scrollIntoView({ behavior: "smooth" });
+          showNotice("Selecciona un kit de 32GB de memoria RAM compatible para potenciar tu PC.", "info");
+          return;
+        }
+
+        if (action === "upgrade-gpu-12gb") {
+          const compatGpu = getCompatibleItemsForCategory("GPU")
+            .filter((item) => !item.es_incluido && parseCapacityGb(item.nombre) >= 12)
+            .sort((a, b) => a.precio_publico - b.precio_publico);
+
+          if (compatGpu.length > 0 && (!state.selected.GPU || state.selected.GPU.id !== compatGpu[0].id)) {
+            const bestGpu = compatGpu[0];
+            state.activeBudget = null;
+            state.selected.GPU = bestGpu;
+            showNotice(
+              `Gráfica actualizada a ${bestGpu.nombre} para render 3D, 1440p e IA local. Puedes cambiarla en el Paso 4.`,
+              "success"
+            );
+            renderAll();
+            return;
+          }
+          action = "pick-gpu";
+        }
+
+        if (action === "pick-gpu") {
+          state.activeStepIndex = STEPS.findIndex((s) => s.key === "GPU");
+          state.tierFilter = "todos";
+          state.brandFilter = "todas";
+          state.searchQuery = "";
+          document.getElementById("search-component").value = "";
+          renderAll();
+          document.getElementById("armador").scrollIntoView({ behavior: "smooth" });
+          showNotice("Elige una tarjeta gráfica dedicada para desbloquear máximo rendimiento en juegos y diseño.", "info");
+          return;
+        }
+
+        if (action === "pick-cpu") {
+          state.activeStepIndex = STEPS.findIndex((s) => s.key === "CPU");
+          state.tierFilter = "todos";
+          state.brandFilter = "todas";
+          state.searchQuery = "";
+          document.getElementById("search-component").value = "";
+          renderAll();
+          document.getElementById("armador").scrollIntoView({ behavior: "smooth" });
+          showNotice("Elige un procesador para iniciar el diagnóstico en vivo de tu equipo.", "info");
+        }
+      }
+
+      function renderCanYouRunItPanel() {
+        const fpsBody = document.getElementById("fps-estimator-body");
+        const fpsTierLabel = document.getElementById("fps-tier-label");
+        const hwStrip = document.getElementById("perf-hw-strip");
+        if (!fpsBody || !fpsTierLabel) return;
+
+        // Sincronizar estado visual de las 2 pestañas
+        document.querySelectorAll(".perf-mode-tab").forEach((tabBtn) => {
+          const isActive = tabBtn.dataset.perfTab === state.perfCheckerTab;
+          tabBtn.setAttribute("aria-selected", isActive ? "true" : "false");
+          tabBtn.className = `perf-mode-tab px-2 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer text-center leading-tight border ${
+            isActive
+              ? "bg-[#1E62D0] text-white border-[#22D3EE]/50 shadow-[0_4px_14px_-4px_rgba(30,98,208,0.85)]"
+              : "bg-transparent text-slate-400 hover:text-[#F8FAFC] border-transparent"
+          }`;
+        });
+
+        const report = evaluateCanYouRunIt();
+        fpsTierLabel.textContent = report.tierSummary;
+
+        // Indicador compacto del trío CPU · GPU · RAM
+        if (hwStrip) {
+          const cpuChip = report.cpu
+            ? `<span class="px-1.5 py-0.5 rounded bg-[#0B121E] border border-[#1E3A5F] text-slate-200 truncate max-w-[115px]" title="${escapeHtml(report.cpu.nombre)}">CPU ✓</span>`
+            : `<span class="px-1.5 py-0.5 rounded bg-[#0B121E]/60 border border-[#1E3A5F]/60 text-slate-500">CPU —</span>`;
+          const gpuChip = report.hasDedicatedGpu
+            ? `<span class="px-1.5 py-0.5 rounded bg-[#0B121E] border border-[#1E3A5F] text-[#22D3EE]" title="${escapeHtml(report.gpu.nombre)}">GPU ${report.gpuVram}GB</span>`
+            : `<span class="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300">GPU —</span>`;
+          const ramChip = report.ramGb > 0
+            ? `<span class="px-1.5 py-0.5 rounded bg-[#0B121E] border border-[#1E3A5F] ${report.ramGb >= 32 ? "text-emerald-300" : "text-slate-200"}">${report.ramGb}GB ${report.isDdr5 ? "DDR5" : "DDR4"}</span>`
+            : `<span class="px-1.5 py-0.5 rounded bg-[#0B121E]/60 border border-[#1E3A5F]/60 text-slate-500">RAM —</span>`;
+          hwStrip.innerHTML = `${cpuChip}${gpuChip}${ramChip}`;
+        }
+
+        if (!report.hasAnyHw) {
+          fpsBody.innerHTML = `
+            <div class="rounded-xl border border-[#1E3A5F]/75 bg-[#0B121E]/75 p-3.5 text-center space-y-2.5">
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Elige <strong class="text-[#F8FAFC]">Procesador</strong>, <strong class="text-[#F8FAFC]">Gráfica</strong> y <strong class="text-[#F8FAFC]">RAM</strong> para verificar en vivo qué juegos y programas corre tu PC.
+              </p>
+              <button
+                type="button"
+                data-perf-upgrade="pick-cpu"
+                class="perf-upgrade-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#162744] hover:bg-[#1E62D0] border border-[#22D3EE]/40 text-[11px] font-semibold text-[#F8FAFC] transition-colors cursor-pointer"
+              >
+                <span>Empezar con Procesador →</span>
+              </button>
+            </div>
+          `;
+        } else {
+          const items = state.perfCheckerTab === "work" ? report.workItems : report.gamingItems;
+          const badgeConfig = {
+            optimo: {
+              dot: "🟢",
+              short: "Óptimo / Ultra Fluido",
+              cls: "bg-emerald-500/12 text-emerald-300 border-emerald-500/35"
+            },
+            fluido: {
+              dot: "🔵",
+              short: "Fluido / Recomendado",
+              cls: "bg-sky-500/12 text-sky-300 border-sky-500/35"
+            },
+            justo: {
+              dot: "🟡",
+              short: "Básico / Justo",
+              cls: "bg-amber-500/12 text-amber-300 border-amber-500/35"
+            }
+          };
+
+          fpsBody.innerHTML = `
+            <div class="space-y-2">
+              ${items
+                .map((item) => {
+                  const cfg = badgeConfig[item.level] || badgeConfig.fluido;
+                  return `
+                    <div class="rounded-xl border border-[#1E3A5F]/75 bg-[#0B121E]/75 px-3 py-2.5 space-y-1.5">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <p class="text-xs font-semibold text-[#F8FAFC] leading-snug">${escapeHtml(item.title)}</p>
+                          <p class="text-[10px] text-slate-400">${escapeHtml(item.subtitle)}</p>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-md border text-[10px] font-semibold whitespace-nowrap shrink-0 ${cfg.cls}">
+                          ${cfg.dot} ${cfg.short}
+                        </span>
+                      </div>
+                      <p class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(item.detail)}</p>
+                      ${
+                        item.upgrade
+                          ? `<button
+                              type="button"
+                              data-perf-upgrade="${escapeHtml(item.upgrade.action)}"
+                              class="perf-upgrade-btn mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/12 hover:bg-[#1E62D0] border border-amber-400/40 hover:border-[#22D3EE]/60 text-[11px] font-semibold text-amber-200 hover:text-white transition-colors cursor-pointer"
+                            >
+                              <span>⚡ ${escapeHtml(item.upgrade.label)}</span>
+                            </button>`
+                          : ""
+                      }
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+            <p class="text-[10px] text-slate-500 mt-2.5 leading-relaxed">
+              Semáforo calculado en vivo según CPU, GPU y RAM seleccionados.
+            </p>
+          `;
+        }
+
+        fpsBody.querySelectorAll(".perf-upgrade-btn").forEach((btn) => {
+          btn.addEventListener("click", () => applyPerfUpgrade(btn.dataset.perfUpgrade));
+        });
       }
 
       function calculateCpuGpuBalance() {
@@ -4147,15 +4884,17 @@
               : "border-[#1E3A5F] bg-[#121B2E]/85 hover:border-[#22D3EE]/55";
 
             const mediaHtml = item.imagen_url
-              ? `<img
-                  src="${escapeHtml(item.imagen_url)}"
-                  alt="${escapeHtml(item.nombre)}"
-                  loading="lazy"
-                  decoding="async"
-                  referrerpolicy="no-referrer"
-                  class="w-full h-full object-contain rounded-md transition-transform duration-300 group-hover:scale-[1.04]"
-                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
-                />
+              ? `<div class="w-full h-full rounded-lg bg-slate-950/70 p-1.5 flex items-center justify-center overflow-hidden">
+                  <img
+                    src="${escapeHtml(item.imagen_url)}"
+                    alt="${escapeHtml(item.nombre)}"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    class="max-w-full max-h-full object-contain rounded-md brightness-[0.92] contrast-[1.06] transition-transform duration-300 group-hover:scale-[1.04]"
+                    onerror="this.parentElement.classList.add('hidden'); this.parentElement.nextElementSibling.classList.remove('hidden');"
+                  />
+                </div>
                 <div class="hidden w-full h-full flex items-center justify-center">${getCategorySvg(item.categoria)}</div>`
               : `<div class="w-full h-full flex items-center justify-center">${getCategorySvg(item.categoria)}</div>`;
 
@@ -4171,12 +4910,13 @@
 
             return `
               <article
-                class="group glass-card-interactive rounded-xl border p-4 flex flex-col justify-between gap-4 transition-all ${cardBorder}"
+                class="group glass-card-interactive min-w-0 rounded-xl border p-4 flex flex-col justify-between gap-4 transition-all ${cardBorder}"
               >
-                <div class="space-y-3">
-                  <div class="relative w-full h-36 rounded-lg bg-[#0F172A] border border-[#1E3A5F]/90 p-3 overflow-hidden flex items-center justify-center">
+                <div class="space-y-3 min-w-0">
+                  <div class="relative w-full h-36 bg-slate-900/90 border border-slate-700/50 rounded-xl p-2 overflow-hidden flex items-center justify-center shadow-[inset_0_0_22px_rgba(2,6,23,0.6)]">
                     ${badgeHtml}
                     ${mediaHtml}
+                    <div class="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-t from-slate-950/35 via-transparent to-slate-950/15"></div>
                   </div>
                   <div class="min-w-0">
                     <h4 class="font-display text-sm font-semibold text-[#F8FAFC] leading-snug">
@@ -4474,44 +5214,8 @@
           btn.addEventListener("click", () => removeComponent(btn.dataset.removeCat));
         });
 
-        // Estimador visual de FPS en 1080p
-        const fpsBody = document.getElementById("fps-estimator-body");
-        const fpsTierLabel = document.getElementById("fps-tier-label");
-        const fpsData = estimate1080pPerformance();
-
-        if (!fpsData) {
-          fpsTierLabel.textContent = "Pendiente";
-          fpsBody.innerHTML = `
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Selecciona <strong class="text-[#F8FAFC]">Procesador (CPU)</strong> y <strong class="text-[#F8FAFC]">Tarjeta Gráfica (GPU)</strong> para calcular el rendimiento estimado en 1080p.
-            </p>
-          `;
-        } else {
-          fpsTierLabel.textContent = fpsData.tier;
-          fpsBody.innerHTML = `
-            <div class="space-y-3">
-              ${fpsData.games
-                .map((g) => {
-                  const pct = Math.min(100, Math.max(12, Math.round((g.value / g.max) * 100)));
-                  return `
-                    <div>
-                      <div class="flex items-center justify-between text-xs mb-1">
-                        <span class="text-slate-300">${escapeHtml(g.label)}</span>
-                        <span class="font-mono-num font-semibold text-[#F8FAFC]">${g.value} ${g.unit}</span>
-                      </div>
-                      <div class="w-full h-1.5 bg-[#0B121E] border border-[#1E3A5F]/50 rounded-full overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-[#1E62D0] to-[#22D3EE] rounded-full transition-all duration-300" style="width: ${pct}%"></div>
-                      </div>
-                    </div>
-                  `;
-                })
-                .join("")}
-            </div>
-            <p class="text-[11px] text-slate-500 mt-3">
-              Referencia aproximada en 1080p según combinación CPU + GPU.
-            </p>
-          `;
-        }
+        // Verificador de Rendimiento en Vivo tipo "Can You RUN It" (Gaming vs Trabajo / Diseño / IA)
+        renderCanYouRunItPanel();
 
         // Selector de entrega y fecha estimada en calendario
         renderDeliveryControls();
@@ -5168,6 +5872,14 @@
             renderServiceCards();
             renderSummaryPanel();
             renderAdminProfitCalculator();
+          });
+        });
+
+        // Selector rápido de uso principal en Verificador de Rendimiento ("Can You RUN It")
+        document.querySelectorAll(".perf-mode-tab").forEach((tabBtn) => {
+          tabBtn.addEventListener("click", () => {
+            state.perfCheckerTab = tabBtn.dataset.perfTab === "work" ? "work" : "gaming";
+            renderCanYouRunItPanel();
           });
         });
 

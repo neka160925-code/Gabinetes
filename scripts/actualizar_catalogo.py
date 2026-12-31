@@ -105,7 +105,12 @@ CATEGORY_NEGATIVE_TOKENS: dict[str, tuple[str, ...]] = {
     "CPU": ("computadora", "pc gamer", "pc armada", "laptop", "notebook", "mini pc", "all in one"),
     "Tarjeta Madre": ("computadora", "pc gamer", "laptop", "funda", "cable"),
     "RAM": ("computadora", "pc gamer", "laptop", "so-dimm", "sodimm", "usb"),
-    "GPU": ("computadora", "pc gamer", "laptop", "notebook", "soporte", "riser", "cable"),
+    "GPU": (
+        "computadora", "pc gamer", "laptop", "notebook", "soporte", "riser", "cable",
+        "procesador", "ryzen", "cpu", "threadripper", "athlon", "core i", "core ultra",
+        "pentium", "celeron", "tarjeta madre", "motherboard", "b550", "b650", "b760",
+        "x670", "memoria ram", "socket am4", "socket am5", "lga1700",
+    ),
     "Almacenamiento": ("computadora", "laptop", "adaptador", "carcasa", "enclosure", "case externo"),
     "Fuente": ("computadora", "regulador", "no-break", "ups", "cable", "eliminador", "cargador"),
     "Gabinete": ("computadora", "pc gamer", "armada", "ventilador", "kit de ventiladores"),
@@ -529,6 +534,8 @@ def build_clean_search_queries(item: dict[str, Any]) -> list[str]:
     if base_no_parens:
         clean_primary = re.sub(r"\s+/\s+", " ", base_no_parens)
         clean_primary = re.sub(r"\s+", " ", clean_primary).strip()
+        if categoria == "GPU" and not clean_primary.lower().startswith("tarjeta de video"):
+            queries.append(f"Tarjeta de video {clean_primary}")
         queries.append(clean_primary)
 
     if paren_match:
@@ -571,10 +578,16 @@ def _score_candidate_title(
     cand_tokens = tokenize_text(candidate_title)
     target_tokens = tokenize_text(target_name)
 
-    # Penalizar fuertemente resultados de otra categoría (ej. PC armada o accesorio)
+    # Penalizar fuertemente resultados de otra categoría (ej. PC armada, procesador o accesorio)
     negatives = CATEGORY_NEGATIVE_TOKENS.get(categoria, ())
     if any(neg in cand_norm for neg in negatives):
         return -100.0
+
+    # Para GPU exigir indicador explícito de tarjeta gráfica (evitar APUs con "Radeon Graphics")
+    if categoria == "GPU":
+        gpu_markers = ("tarjeta de video", "grafica", "geforce", "rtx", "gtx", "radeon rx", "rx ", "gddr", "video card", "gpu")
+        if not any(marker in cand_norm for marker in gpu_markers):
+            return -100.0
 
     score = 0.0
 
@@ -647,6 +660,22 @@ def search_image_cyberpuerta(
                 img = img.replace("/img/product/S/", "/img/product/XL/").replace("/img/product/M/", "/img/product/XL/")
                 score = _score_candidate_title(title, target_name, categoria, marca)
                 candidates.append((score, img))
+
+    # Respaldo sobre tarjetas HTML de Cyberpuerta si no devolvió JSON-LD ItemList
+    if not candidates:
+        for card in soup.select(".emproduct, .productData, li.cell")[:12]:
+            img_tag = card.select_one("img[src*='/img/product/'], img[data-src*='/img/product/']")
+            if not img_tag:
+                continue
+            raw_img = img_tag.get("data-src") or img_tag.get("src")
+            img = _normalize_image_url(raw_img, search_url)
+            if not img:
+                continue
+            img = img.replace("/img/product/S/", "/img/product/XL/").replace("/img/product/M/", "/img/product/XL/")
+            title_el = card.select_one(".emproduct_right_title, a[title]")
+            title = str((title_el.get("title") if title_el else "") or img_tag.get("alt") or card.get_text(" ", strip=True))[:180]
+            score = _score_candidate_title(title, target_name, categoria, marca)
+            candidates.append((score, img))
 
     if not candidates:
         return None
