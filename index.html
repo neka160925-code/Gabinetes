@@ -2457,6 +2457,13 @@
             <h3 id="admin-panel-title" class="font-display text-lg font-bold text-[#F8FAFC] mt-0.5">
               Control de Comisiones y Ganancia Neta
             </h3>
+            <p
+              id="admin-catalog-auto-stamp"
+              class="mt-1 inline-flex items-center gap-1.5 text-[11px] font-mono-num text-slate-400"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400/90 shrink-0"></span>
+              <span>Catálogo automático (DDTech / Cyberpuerta): verificando fecha...</span>
+            </p>
           </div>
           <button
             type="button"
@@ -2658,11 +2665,11 @@
                 data-empty="true"
                 class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 hover:border-amber-300 transition-colors opacity-60"
               >
-                🛒 Amazon MX ↗
+                🛒 Buscar oferta en Amazon MX ↗
               </a>
               <a
                 id="btn-admin-special-ddtech"
-                href="https://ddtech.mx/productos/buscar/Ryzen%205%205600X"
+                href="https://ddtech.mx/buscar/ryzen+5+5600x"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-empty="true"
@@ -2684,6 +2691,67 @@
             <p id="admin-special-part-hint" class="text-[11px] text-slate-400">
               Escribe un modelo arriba (ej. <span class="font-mono-num text-slate-300">Ryzen 5 5600X</span>) para buscar directo en las 3 tiendas.
             </p>
+          </div>
+
+          <!-- 1D. Sincronización masiva con Google Sheets (CSV) -->
+          <div id="admin-sheets-sync-section" class="rounded-xl bg-[#0B121E]/90 border border-emerald-500/35 p-4 space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div>
+                <p class="font-display text-sm font-bold text-emerald-300 flex items-center gap-1.5">
+                  <span>📊</span>
+                  <span>Sincronización con Google Sheets (CSV)</span>
+                </p>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  Exporta tu catálogo actual, edita costos, envíos de proveedor o stock en Google Sheets y sincroniza al instante.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="btn-admin-export-csv"
+                class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-emerald-200 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 hover:border-emerald-300 transition-colors cursor-pointer"
+              >
+                📥 Exportar Catálogo Actual a CSV (Para Google Sheets)
+              </button>
+            </div>
+
+            <div class="space-y-2">
+              <label for="admin-sheets-csv-url" class="block text-xs font-semibold text-[#F8FAFC]">
+                📊 Enlace CSV de Google Sheets
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="admin-sheets-csv-url"
+                  type="url"
+                  autocomplete="off"
+                  placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
+                  class="flex-1 min-w-0 bg-[#111B2E] border border-[#1E3A5F] focus:border-emerald-400 focus:outline-none rounded-xl px-3.5 py-2.5 text-xs text-[#F8FAFC] placeholder:text-slate-500 font-mono-num"
+                />
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    id="btn-admin-sync-sheets"
+                    class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#0B121E] bg-emerald-400 hover:bg-emerald-300 transition-colors cursor-pointer"
+                  >
+                    🔄 Sincronizar Precios Ahora
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-admin-clear-sheets-url"
+                    title="Borrar enlace guardado en este navegador"
+                    class="px-2.5 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-[#111B2E] hover:bg-[#1E293B] border border-[#1E3A5F] transition-colors cursor-pointer"
+                  >
+                    Limpiar
+                  </button>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                En Google Sheets ve a <strong class="text-slate-200">Archivo → Compartir → Publicar en la web → Valores separados por comas (.csv)</strong> y pega el enlace aquí. También puedes fijarlo en <span class="font-mono-num text-emerald-300/90">GOOGLE_SHEETS_CSV_URL</span> en el código para que aplique en todos los dispositivos.
+              </p>
+              <div
+                id="admin-sheets-sync-status"
+                class="hidden rounded-xl border px-3 py-2 text-xs leading-relaxed"
+              ></div>
+            </div>
           </div>
 
           <!-- 2. Comisión Global (0% a 25%) -->
@@ -3348,6 +3416,10 @@
       const CATALOG_VERSION = "2026_12_31";
       const CATALOG_VERSION_STORAGE_KEY = "sgl_catalog_version";
       const SUPPLIER_LOGISTICS_FEE_MXN = 138;
+      // Enlace público publicado como CSV desde Google Sheets (output=csv).
+      // Si lo configuras aquí, todos los dispositivos sincronizarán precios, envío de proveedor y stock al abrir la página.
+      const GOOGLE_SHEETS_CSV_URL = "";
+      const GOOGLE_SHEETS_STORAGE_KEY = "soportegl_google_sheets_csv_url_v1";
       const ADMIN_PIN = "2580";
       const ADMIN_VALID_PINS = ["2580", "1609"];
       const ADMIN_STORAGE_KEY = "soportegl_admin_margins_v1";
@@ -3359,7 +3431,7 @@
             const keysToClear = [];
             for (let i = 0; i < localStorage.length; i++) {
               const key = localStorage.key(i);
-              if (!key || key === CATALOG_VERSION_STORAGE_KEY) continue;
+              if (!key || key === CATALOG_VERSION_STORAGE_KEY || key === GOOGLE_SHEETS_STORAGE_KEY) continue;
               if (
                 key === "soportegl_cost_overrides_v1" ||
                 key === "sgl_price_overrides" ||
@@ -3436,6 +3508,8 @@
       const state = {
         catalog: [],
         catalogSource: "respaldo",
+        catalogLastUpdatedIso: "",
+        catalogLastUpdatedLabel: "",
         activeStepIndex: 0,
         viewMode: "simple",
         autoAdvance: true,
@@ -3672,7 +3746,7 @@
         if (!categoria || !nombre) return null;
 
         const esIncluido = Boolean(raw.es_incluido);
-        const baseCandidate = raw.precio_base ?? raw.precio_proveedor ?? raw.precio_respaldo ?? "0";
+        const baseCandidate = raw.precio_costo ?? raw.precio_base ?? raw.precio_proveedor ?? raw.precio_respaldo ?? "0";
         const precioProveedor = Math.max(0, parseFloat(String(baseCandidate).replace(/[^0-9.-]/g, "")) || 0);
         const margenPorcentaje = parseFloat(String(raw.margen_porcentaje ?? "0").replace(/[^0-9.-]/g, "")) || 0;
         const watts = Math.max(0, Math.round(parseFloat(String(raw.watts ?? "0").replace(/[^0-9.-]/g, "")) || 0));
@@ -3688,6 +3762,14 @@
             ? Math.round(precioFinalRaw)
             : Math.round(precioProveedor * (1 + margenPorcentaje / 100));
 
+        const rawStock = raw.en_stock;
+        const enStock =
+          rawStock === false ||
+          rawStock === 0 ||
+          (typeof rawStock === "string" && ["false", "no", "0", "agotado", "sin stock"].includes(rawStock.trim().toLowerCase()))
+            ? false
+            : true;
+
         const rawStore = raw.url_compra || raw.url_tienda || raw.url_afiliado || raw.enlace_afiliado || "";
         const rawDias = parseInt(String(raw.dias_envio_proveedor ?? raw.dias_entrega ?? ""), 10);
         const diasEnvioProveedor = Number.isFinite(rawDias) && rawDias > 0 ? rawDias : 3;
@@ -3702,16 +3784,23 @@
           marca: inferBrand(nombre, raw.marca),
           gama: inferTier(categoria, precioPublico, raw.gama),
           es_incluido: esIncluido,
+          en_stock: enStock,
+          envio_proveedor_override:
+            raw.envio_proveedor !== undefined && raw.envio_proveedor !== null && raw.envio_proveedor !== "" && Number.isFinite(Number(raw.envio_proveedor))
+              ? Math.max(0, Math.round(Number(raw.envio_proveedor)))
+              : null,
           socket: String(raw.socket ?? "N/A").trim().toUpperCase(),
           ram_tipo: String(raw.ram_tipo ?? "N/A").trim().toUpperCase(),
           watts,
           dias_envio_proveedor: diasEnvioProveedor,
           proveedor: raw.proveedor ? String(raw.proveedor).trim() : "",
+          precio_costo: precioProveedor,
           precio_proveedor: precioProveedor,
           default_margen_porcentaje: margenPorcentaje,
           margen_porcentaje: margenPorcentaje,
           precio_publico: precioPublico,
           url_tienda: sanitizeUrl(rawStore),
+          url_proveedor: sanitizeUrl(raw.url_proveedor || ""),
           imagen_url: sanitizeUrl(raw.imagen_url)
         };
       }
@@ -3731,6 +3820,9 @@
 
       function getInternalSupplierShippingCost(item, storeNameOverride) {
         if (!item || (item.es_incluido && item.precio_proveedor === 0)) return 0;
+        if (!storeNameOverride && item.envio_proveedor_override !== null && item.envio_proveedor_override !== undefined && Number.isFinite(Number(item.envio_proveedor_override))) {
+          return Math.max(0, Math.round(Number(item.envio_proveedor_override)));
+        }
         const store = String(
           storeNameOverride || item.proveedor || detectStoreName(item.url_tienda) || ""
         ).toLowerCase();
@@ -3965,15 +4057,15 @@
       async function loadCatalog() {
         const caption = document.getElementById("catalog-source-caption");
 
-        // 1) Carga automática desde ./catalogo.json actualizado diariamente por GitHub Actions (con timeout móvil de 6s)
+        // 1) Carga dinámica en tiempo real desde ./catalogo.json?t=${Date.now()} (sin caché) actualizado por GitHub Actions
         let fetchTimer = null;
         try {
           const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
           if (controller) {
             fetchTimer = setTimeout(() => controller.abort(), 6000);
           }
-          const versionedCatalogUrl = `${CATALOGO_JSON_URL}${CATALOGO_JSON_URL.includes("?") ? "&" : "?"}v=${encodeURIComponent(CATALOG_VERSION)}`;
-          const response = await fetch(versionedCatalogUrl, {
+          const liveCatalogUrl = `./catalogo.json?t=${Date.now()}`;
+          const response = await fetch(liveCatalogUrl, {
             cache: "no-store",
             signal: controller ? controller.signal : undefined
           });
@@ -3987,13 +4079,21 @@
             state.catalog = parsedJson;
             recalculateCatalogPrices();
             state.catalogSource = "catalogo-json";
+            const disponiblesCount = parsedJson.filter((p) => p.en_stock !== false).length;
+            const exactStamp = formatCatalogAutoUpdateTimestamp(data?.actualizado_iso, data?.fecha_actualizacion);
+            state.catalogLastUpdatedIso = String(data?.actualizado_iso || "");
+            state.catalogLastUpdatedLabel = exactStamp;
             const fechaActualizacion =
               data?.fecha_actualizacion ||
               (data?.actualizado_iso ? new Date(data.actualizado_iso).toLocaleDateString("es-MX") : "");
             if (caption) {
-              caption.textContent = `Catálogo actualizado automáticamente (${parsedJson.length} componentes en MXN).`;
+              caption.textContent = `Catálogo actualizado automáticamente (${disponiblesCount} componentes disponibles en MXN).`;
             }
             setFooterUpdatedDate(fechaActualizacion);
+            renderAdminCatalogAutoStamp();
+            if (getActiveGoogleSheetsCsvUrl()) {
+              await syncCatalogFromGoogleSheets({ silent: true, skipRender: true });
+            }
             applySurtidoFromUrl();
             renderAll();
             return;
@@ -4007,10 +4107,16 @@
         state.catalog = CATALOGO_RESPALDO.map((item, idx) => normalizeCatalogItem(item, idx)).filter(Boolean);
         recalculateCatalogPrices();
         state.catalogSource = "respaldo";
+        state.catalogLastUpdatedIso = "";
+        state.catalogLastUpdatedLabel = "Respaldo embebido (sin conexión a catalogo.json)";
         if (caption) {
           caption.textContent = `Catálogo integrado de respaldo (${state.catalog.length} componentes verificados en MXN).`;
         }
         setFooterUpdatedDate("");
+        renderAdminCatalogAutoStamp();
+        if (getActiveGoogleSheetsCsvUrl()) {
+          await syncCatalogFromGoogleSheets({ silent: true, skipRender: true });
+        }
         applySurtidoFromUrl();
         renderAll();
       }
@@ -4027,7 +4133,7 @@
       }
 
       function getCompatibleItemsForCategory(category) {
-        const all = state.catalog.filter((item) => item.categoria === category);
+        const all = state.catalog.filter((item) => item.categoria === category && item.en_stock !== false);
         const cpu = state.selected.CPU;
         const mobo = state.selected["Tarjeta Madre"];
 
@@ -7594,7 +7700,9 @@
         };
 
         // Aplicar filtros de Gama, Marca, Búsqueda (en categoría actual o en todo el catálogo) y Ordenamiento
-        let items = isGlobalSearch ? state.catalog.filter(matchesComponentQuery) : [...baseItems];
+        let items = isGlobalSearch
+          ? state.catalog.filter((i) => i.en_stock !== false && matchesComponentQuery(i))
+          : [...baseItems];
 
         if (!isGlobalSearch) {
           if (state.tierFilter !== "todos") {
@@ -7647,7 +7755,9 @@
         });
 
         if (items.length === 0) {
-          const catalogHitsCount = !isGlobalSearch && query ? state.catalog.filter(matchesComponentQuery).length : 0;
+          const catalogHitsCount = !isGlobalSearch && query
+            ? state.catalog.filter((i) => i.en_stock !== false && matchesComponentQuery(i)).length
+            : 0;
           grid.innerHTML = `
             <div class="md:col-span-2 xl:col-span-3 py-10 px-6 text-center rounded-xl border border-dashed border-[#1E3A5F] bg-[#0B121E]/80">
               <p class="font-display text-sm font-semibold text-[#F8FAFC]">No encontramos componentes con esta combinación de filtros</p>
@@ -8536,6 +8646,9 @@
           .map((item) => {
             const isIncludedStock = item.es_incluido && item.precio_proveedor === 0 && !item.url_tienda;
             const nombreLimpio = buildCleanStoreSearchQuery(item);
+            const amazonDealUrl = `https://www.amazon.com.mx/s?k=%22${encodeURIComponent(nombreLimpio)}%22`;
+            const ddtechDealUrl = buildDdtechSearchUrl(nombreLimpio);
+            const cyberpuertaDealUrl = `https://www.cyberpuerta.mx/index.php?cl=search&searchparam=${encodeURIComponent(nombreLimpio)}`;
             const storeUrl = cleanStoreVerificationUrl(item.url_tienda, nombreLimpio);
             const storeName = item.proveedor || detectStoreName(storeUrl);
             const internalShipping = getInternalSupplierShippingCost(item, storeName);
@@ -8544,15 +8657,35 @@
 
             const actionHtml = isIncludedStock
               ? `<span class="px-3.5 py-2 rounded-lg bg-[#0B121E] border border-[#1E3A5F] text-slate-400 text-xs font-medium whitespace-nowrap shrink-0">Incluido en caja del CPU</span>`
-              : `<a
-                  href="${escapeHtml(storeUrl)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-3.5 py-2 rounded-lg bg-[#1E62D0] hover:bg-[#2570EA] border border-[#22D3EE]/35 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
-                  title="Abrir ${escapeHtml(storeName)}"
-                >
-                  🛒 Comprar en ${escapeHtml(storeName)} ↗
-                </a>`;
+              : `<div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <a
+                    href="${escapeHtml(amazonDealUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 hover:text-amber-100 text-xs font-semibold transition-colors whitespace-nowrap"
+                    title="Cazar oferta en Amazon MX para &quot;${escapeHtml(nombreLimpio)}&quot;"
+                  >
+                    🛒 Buscar oferta en Amazon MX ↗
+                  </a>
+                  <a
+                    href="${escapeHtml(ddtechDealUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-2.5 py-1.5 rounded-lg bg-[#0B121E] hover:bg-[#162744] border border-cyan-400/40 text-cyan-200 hover:text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                    title="Ver en DDTech: ${escapeHtml(nombreLimpio)}"
+                  >
+                    ⚡ DDTech ↗
+                  </a>
+                  <a
+                    href="${escapeHtml(cyberpuertaDealUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-2.5 py-1.5 rounded-lg bg-[#0B121E] hover:bg-[#162744] border border-sky-400/40 text-sky-200 hover:text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                    title="Ver en Cyberpuerta: ${escapeHtml(nombreLimpio)}"
+                  >
+                    📦 Cyberpuerta ↗
+                  </a>
+                </div>`;
 
             return `
               <div class="px-5 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -9238,9 +9371,20 @@
         return stripped || String(item.nombre).replace(/"/g, "").trim();
       }
 
+      function buildDdtechSearchUrl(nombreLimpio) {
+        const slug = String(nombreLimpio || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, "")
+          .trim()
+          .replace(/\s+/g, "+");
+        return `https://ddtech.mx/buscar/${slug}`;
+      }
+
       function cleanStoreVerificationUrl(rawUrl, nombreLimpio) {
         const amazonUrl = `https://www.amazon.com.mx/s?k=%22${encodeURIComponent(nombreLimpio)}%22`;
-        const ddtechUrl = `https://ddtech.mx/productos/buscar/${encodeURIComponent(nombreLimpio)}`;
+        const ddtechUrl = buildDdtechSearchUrl(nombreLimpio);
         const cyberpuertaUrl = `https://www.cyberpuerta.mx/index.php?cl=search&searchparam=${encodeURIComponent(nombreLimpio)}`;
         if (!rawUrl) return amazonUrl;
         try {
@@ -9297,7 +9441,7 @@
         const nombreLimpio = buildCleanStoreSearchQuery(item);
         const cleanSearchTerm = nombreLimpio;
         const amazonUrl = `https://www.amazon.com.mx/s?k=%22${encodeURIComponent(nombreLimpio)}%22`;
-        const ddtechUrl = `https://ddtech.mx/productos/buscar/${encodeURIComponent(nombreLimpio)}`;
+        const ddtechUrl = buildDdtechSearchUrl(nombreLimpio);
         const cyberpuertaUrl = `https://www.cyberpuerta.mx/index.php?cl=search&searchparam=${encodeURIComponent(nombreLimpio)}`;
         const primaryUrl = cleanStoreVerificationUrl(item.url_tienda, nombreLimpio);
 
@@ -9443,7 +9587,8 @@
             .map((item) => {
               const selectedAttr = item.id === state.adminLogisticsItemId ? "selected" : "";
               const realTotal = getEffectiveSupplierTotalCost(item);
-              return `<option value="${escapeHtml(item.id)}" ${selectedAttr}>${escapeHtml(item.nombre)} · Costo real ${formatMXN(realTotal)}</option>`;
+              const stockTag = item.en_stock === false ? " [AGOTADO]" : "";
+              return `<option value="${escapeHtml(item.id)}" ${selectedAttr}>${escapeHtml(item.nombre)}${stockTag} · Costo real ${formatMXN(realTotal)}</option>`;
             })
             .join("");
           return `<optgroup label="${escapeHtml(step.title)} (${catItems.length})">${options}</optgroup>`;
@@ -9600,22 +9745,21 @@
               </p>
             </div>
 
-            <!-- Botón directo Verificar envío real en tienda + accesos rápidos (búsqueda limpia sin paréntesis) -->
+            <!-- Botón cazador de ofertas Amazon MX + verificación en DDTech y Cyberpuerta (búsqueda limpia sin paréntesis) -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
               <a
-                href="${escapeHtml(info.primaryUrl)}"
+                href="${escapeHtml(info.amazonUrl)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                title="Buscar &quot;${escapeHtml(info.cleanSearchTerm)}&quot; en ${escapeHtml(info.storeName)}"
-                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E62D0] hover:bg-[#2570EA] border border-[#22D3EE]/50 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                title="Cazar oferta en Amazon MX para &quot;${escapeHtml(info.cleanSearchTerm)}&quot; (búsqueda exacta entre comillas)"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/55 text-amber-200 hover:text-amber-100 text-xs font-semibold transition-colors whitespace-nowrap"
               >
-                <span>🌐 Verificar envío real en tienda (${escapeHtml(info.storeName)})</span>
+                <span>🛒 Buscar oferta en Amazon MX ↗</span>
               </a>
               <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                <span class="text-slate-500">Comparar en:</span>
-                <a href="${escapeHtml(info.amazonUrl)}" target="_blank" rel="noopener noreferrer" title="Buscar &quot;${escapeHtml(info.cleanSearchTerm)}&quot; en Amazon MX" class="px-2 py-1 rounded-md bg-[#0B121E] hover:bg-[#162744] border border-[#1E3A5F] text-slate-300 hover:text-[#22D3EE] transition-colors">Amazon MX</a>
-                <a href="${escapeHtml(info.ddtechUrl)}" target="_blank" rel="noopener noreferrer" title="Buscar &quot;${escapeHtml(info.cleanSearchTerm)}&quot; en DDTech" class="px-2 py-1 rounded-md bg-[#0B121E] hover:bg-[#162744] border border-[#1E3A5F] text-slate-300 hover:text-[#22D3EE] transition-colors">DDTech</a>
-                <a href="${escapeHtml(info.cyberpuertaUrl)}" target="_blank" rel="noopener noreferrer" title="Buscar &quot;${escapeHtml(info.cleanSearchTerm)}&quot; en Cyberpuerta" class="px-2 py-1 rounded-md bg-[#0B121E] hover:bg-[#162744] border border-[#1E3A5F] text-slate-300 hover:text-[#22D3EE] transition-colors">Cyberpuerta</a>
+                <span class="text-slate-500">Proveedores base:</span>
+                <a href="${escapeHtml(info.ddtechUrl)}" target="_blank" rel="noopener noreferrer" title="Verificar envío y precio en DDTech: ${escapeHtml(info.cleanSearchTerm)}" class="px-2.5 py-1.5 rounded-lg bg-[#0B121E] hover:bg-[#162744] border border-cyan-400/40 text-cyan-200 hover:text-white font-semibold transition-colors">⚡ DDTech ↗</a>
+                <a href="${escapeHtml(info.cyberpuertaUrl)}" target="_blank" rel="noopener noreferrer" title="Verificar envío y precio en Cyberpuerta: ${escapeHtml(info.cleanSearchTerm)}" class="px-2.5 py-1.5 rounded-lg bg-[#0B121E] hover:bg-[#162744] border border-sky-400/40 text-sky-200 hover:text-white font-semibold transition-colors">📦 Cyberpuerta ↗</a>
               </div>
             </div>
           </div>
@@ -9657,11 +9801,414 @@
         }
       }
 
+      // =========================================================================
+      // 13C. EXPORTACIÓN E IMPORTACIÓN CSV CON GOOGLE SHEETS (PANEL ADMIN)
+      // =========================================================================
+      let lastSheetsSyncFeedback = null;
+
+      function getSavedGoogleSheetsCsvUrl() {
+        try {
+          return String(localStorage.getItem(GOOGLE_SHEETS_STORAGE_KEY) || "").trim();
+        } catch {
+          return "";
+        }
+      }
+
+      function saveGoogleSheetsCsvUrl(url) {
+        const clean = String(url || "").trim();
+        try {
+          if (clean) {
+            localStorage.setItem(GOOGLE_SHEETS_STORAGE_KEY, clean);
+          } else {
+            localStorage.removeItem(GOOGLE_SHEETS_STORAGE_KEY);
+          }
+        } catch {
+          // Ignorar si el navegador restringe localStorage
+        }
+      }
+
+      function getActiveGoogleSheetsCsvUrl() {
+        const localUrl = getSavedGoogleSheetsCsvUrl();
+        if (localUrl) return localUrl;
+        return String(GOOGLE_SHEETS_CSV_URL || "").trim();
+      }
+
+      function normalizeGoogleSheetsFetchUrl(rawUrl) {
+        let url = String(rawUrl || "").trim();
+        if (!url) return "";
+        // Si el administrador pega el enlace /pubhtml de "Publicar en la web", convertir automáticamente a output=csv
+        if (/docs\.google\.com\/spreadsheets\/.*\/pubhtml/i.test(url) && !/output=csv/i.test(url)) {
+          url = url.replace(/\/pubhtml(\?.*)?$/i, "/pub?output=csv");
+        }
+        return url;
+      }
+
+      function setSheetsSyncStatus(type, message) {
+        lastSheetsSyncFeedback = message ? { type, message } : null;
+        const box = document.getElementById("admin-sheets-sync-status");
+        if (!box) return;
+        if (!message) {
+          box.classList.add("hidden");
+          box.textContent = "";
+          return;
+        }
+        const styleMap = {
+          success: "bg-emerald-500/15 border-emerald-400/45 text-emerald-200",
+          info: "bg-cyan-500/15 border-cyan-400/45 text-cyan-200",
+          warn: "bg-amber-500/15 border-amber-400/45 text-amber-200",
+          error: "bg-rose-500/15 border-rose-400/45 text-rose-200"
+        };
+        box.className = `rounded-xl border px-3 py-2 text-xs leading-relaxed ${styleMap[type] || styleMap.info}`;
+        box.textContent = message;
+      }
+
+      function escapeCsvCell(value) {
+        const str = String(value ?? "");
+        if (/[",\r\n]/.test(str)) {
+          return `"${str.replace(/"/g, '""')}"`;
+        }
+        return str;
+      }
+
+      function exportCatalogToCsv() {
+        const header = ["id", "categoria", "nombre", "costo", "envio_proveedor", "en_stock"];
+        const rows = state.catalog.map((item) => {
+          const costo = Math.max(0, Math.round(Number(item.precio_proveedor) || 0));
+          const envio = getInternalSupplierShippingCost(item);
+          const stockLabel = item.en_stock === false ? "NO" : "SI";
+          return [
+            item.id,
+            item.categoria,
+            item.nombre,
+            costo,
+            envio,
+            stockLabel
+          ]
+            .map(escapeCsvCell)
+            .join(",");
+        });
+
+        const csvContent = "\uFEFF" + [header.join(","), ...rows].join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = "Catalogo_SoporteGL.csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+
+        setSheetsSyncStatus(
+          "success",
+          `📥 Archivo Catalogo_SoporteGL.csv descargado con ${state.catalog.length} piezas (codificación UTF-8 lista para Google Sheets y Excel).`
+        );
+      }
+
+      function parseCsvRows(csvText) {
+        const cleanText = String(csvText || "").replace(/^\uFEFF/, "");
+        if (!cleanText.trim()) return [];
+
+        // Detectar separador (coma estándar o punto y coma si viene exportado desde Excel en español)
+        const firstLine = cleanText.split(/\r?\n/, 1)[0] || "";
+        const commaCount = (firstLine.match(/,/g) || []).length;
+        const semiCount = (firstLine.match(/;/g) || []).length;
+        const delimiter = semiCount > commaCount && commaCount === 0 ? ";" : ",";
+
+        const rows = [];
+        let row = [];
+        let field = "";
+        let inQuotes = false;
+
+        for (let i = 0; i < cleanText.length; i++) {
+          const ch = cleanText[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (cleanText[i + 1] === '"') {
+                field += '"';
+                i++;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              field += ch;
+            }
+          } else if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === delimiter) {
+            row.push(field);
+            field = "";
+          } else if (ch === "\r") {
+            if (cleanText[i + 1] === "\n") i++;
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+          } else if (ch === "\n") {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+        if (field.length > 0 || row.length > 0) {
+          row.push(field);
+          rows.push(row);
+        }
+
+        return rows.filter((r) => r.some((cell) => String(cell || "").trim() !== ""));
+      }
+
+      function parseSheetNumber(raw) {
+        const cleaned = String(raw ?? "")
+          .trim()
+          .replace(/[$\s]/g, "")
+          .replace(/,/g, "");
+        if (!cleaned) return null;
+        const num = Number(cleaned);
+        if (!Number.isFinite(num) || num < 0) return null;
+        return Math.round(num);
+      }
+
+      function parseSheetStockFlag(raw) {
+        const norm = normalizePerfText(String(raw ?? ""));
+        if (!norm) return null;
+        if (["no", "false", "0", "agotado", "sin stock", "n", "inactivo", "off"].includes(norm)) {
+          return false;
+        }
+        if (["si", "true", "1", "yes", "s", "disponible", "en stock", "activo", "on"].includes(norm)) {
+          return true;
+        }
+        return null;
+      }
+
+      async function syncCatalogFromGoogleSheets(options = {}) {
+        const { urlOverride = null, silent = false, skipRender = false } = options;
+        const rawUrl = urlOverride !== null ? String(urlOverride).trim() : getActiveGoogleSheetsCsvUrl();
+        const resolvedUrl = normalizeGoogleSheetsFetchUrl(rawUrl);
+
+        if (!resolvedUrl) {
+          if (!silent) {
+            setSheetsSyncStatus("warn", "Pega primero el enlace CSV publicado de Google Sheets (con output=csv) para sincronizar.");
+          }
+          return { ok: false, updated: 0 };
+        }
+
+        if (!/^https?:\/\//i.test(resolvedUrl)) {
+          if (!silent) {
+            setSheetsSyncStatus("error", "El enlace debe iniciar con https:// (usa el enlace público output=csv de Google Sheets).");
+          }
+          return { ok: false, updated: 0 };
+        }
+
+        const syncBtn = document.getElementById("btn-admin-sync-sheets");
+        const prevBtnText = syncBtn ? syncBtn.textContent : "";
+        if (syncBtn && !silent) {
+          syncBtn.disabled = true;
+          syncBtn.textContent = "⏳ Sincronizando...";
+          setSheetsSyncStatus("info", "Descargando precios y stock desde Google Sheets...");
+        }
+
+        let fetchTimer = null;
+        try {
+          const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+          if (controller) {
+            fetchTimer = setTimeout(() => controller.abort(), 9000);
+          }
+          const cacheBustedUrl = `${resolvedUrl}${resolvedUrl.includes("?") ? "&" : "?"}_sgl_ts=${Date.now()}`;
+          const response = await fetch(cacheBustedUrl, {
+            cache: "no-store",
+            signal: controller ? controller.signal : undefined
+          });
+          if (fetchTimer) clearTimeout(fetchTimer);
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const csvText = await response.text();
+          if (/^\s*<!doctype html|^\s*<html/i.test(csvText)) {
+            throw new Error("El enlace devolvió HTML en lugar de CSV. Verifica que termine en output=csv y esté publicado en la web.");
+          }
+
+          const rows = parseCsvRows(csvText);
+          if (rows.length < 2) {
+            throw new Error("El CSV no contiene filas de productos para sincronizar.");
+          }
+
+          const headers = rows[0].map((h) => normalizePerfText(h).replace(/\s+/g, "_"));
+          const findCol = (aliases) => headers.findIndex((h) => aliases.includes(h));
+
+          const idCol = findCol(["id", "sku", "codigo"]);
+          const nombreCol = findCol(["nombre", "producto", "modelo", "componente"]);
+          const costoCol = findCol(["costo", "precio_proveedor", "precio_base", "costo_base"]);
+          const envioCol = findCol(["envio_proveedor", "envio", "flete", "costo_envio", "envio_interno"]);
+          const stockCol = findCol(["en_stock", "stock", "disponible", "disponibilidad"]);
+
+          if (idCol === -1 && nombreCol === -1) {
+            throw new Error("El CSV debe incluir al menos la columna 'id' o 'nombre'.");
+          }
+
+          const catalogById = new Map();
+          const catalogByName = new Map();
+          state.catalog.forEach((item) => {
+            catalogById.set(String(item.id || "").trim().toLowerCase(), item);
+            catalogByName.set(normalizePerfText(item.nombre), item);
+          });
+
+          let updatedCount = 0;
+          let outOfStockCount = 0;
+
+          for (let i = 1; i < rows.length; i++) {
+            const cols = rows[i];
+            const rowId = idCol >= 0 ? String(cols[idCol] ?? "").trim().toLowerCase() : "";
+            const rowName = nombreCol >= 0 ? normalizePerfText(String(cols[nombreCol] ?? "")) : "";
+
+            const item = (rowId && catalogById.get(rowId)) || (rowName && catalogByName.get(rowName)) || null;
+            if (!item) continue;
+
+            let touched = false;
+
+            if (costoCol >= 0) {
+              const parsedCost = parseSheetNumber(cols[costoCol]);
+              if (parsedCost !== null) {
+                item.precio_proveedor = parsedCost;
+                touched = true;
+              }
+            }
+
+            if (envioCol >= 0) {
+              const rawEnvio = String(cols[envioCol] ?? "").trim();
+              if (rawEnvio === "") {
+                item.envio_proveedor_override = null;
+              } else {
+                const parsedEnvio = parseSheetNumber(rawEnvio);
+                if (parsedEnvio !== null) {
+                  item.envio_proveedor_override = parsedEnvio;
+                  touched = true;
+                }
+              }
+            }
+
+            if (stockCol >= 0) {
+              const parsedStock = parseSheetStockFlag(cols[stockCol]);
+              if (parsedStock !== null) {
+                item.en_stock = parsedStock;
+                touched = true;
+              }
+            }
+
+            if (touched) updatedCount++;
+          }
+
+          recalculateCatalogPrices();
+
+          // Sincronizar piezas actualmente seleccionadas en el carrito (y retirar si pasaron a agotado)
+          Object.keys(state.selected).forEach((cat) => {
+            const sel = state.selected[cat];
+            if (!sel) return;
+            const updatedItem = state.catalog.find((c) => c.id === sel.id);
+            if (!updatedItem || updatedItem.en_stock === false) {
+              state.selected[cat] = null;
+            } else {
+              state.selected[cat] = { ...updatedItem };
+            }
+          });
+
+          outOfStockCount = state.catalog.filter((i) => i.en_stock === false).length;
+
+          const nowLabel = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+          const summaryMsg = `✅ Sincronizado (${nowLabel}): ${updatedCount} piezas actualizadas desde Google Sheets${
+            outOfStockCount > 0 ? ` · ${outOfStockCount} marcadas sin stock` : ""
+          }. Precios al público recalculados con la comisión vigente.`;
+          setSheetsSyncStatus("success", summaryMsg);
+
+          if (!skipRender) {
+            renderAll();
+            renderAdminLogisticsSelector();
+            renderAdminProfitCalculator(true);
+            if (state.surtidoItems && state.surtidoItems.length > 0) {
+              renderWorkshopSurtidoPanel();
+            }
+          }
+
+          return { ok: true, updated: updatedCount, outOfStock: outOfStockCount };
+        } catch (err) {
+          if (fetchTimer) clearTimeout(fetchTimer);
+          const detail = err?.name === "AbortError"
+            ? "Tiempo de espera agotado al conectar con Google Sheets."
+            : err?.message || "Error al leer el archivo CSV.";
+          if (!silent) {
+            setSheetsSyncStatus("error", `No se pudo sincronizar Google Sheets: ${detail}`);
+          } else {
+            console.warn("Sincronización automática con Google Sheets omitida:", detail);
+            setSheetsSyncStatus("warn", `Sincronización automática pendiente: ${detail}`);
+          }
+          return { ok: false, updated: 0, error: detail };
+        } finally {
+          if (syncBtn && !silent) {
+            syncBtn.disabled = false;
+            syncBtn.textContent = prevBtnText || "🔄 Sincronizar Precios Ahora";
+          }
+        }
+      }
+
+      function syncAdminSheetsControlsUI() {
+        const urlInput = document.getElementById("admin-sheets-csv-url");
+        if (urlInput) {
+          urlInput.value = getActiveGoogleSheetsCsvUrl();
+        }
+        if (lastSheetsSyncFeedback) {
+          setSheetsSyncStatus(lastSheetsSyncFeedback.type, lastSheetsSyncFeedback.message);
+        }
+      }
+
+      function formatCatalogAutoUpdateTimestamp(isoString, fallbackLabel) {
+        if (isoString) {
+          const parsed = new Date(isoString);
+          if (!Number.isNaN(parsed.getTime())) {
+            try {
+              const datePart = parsed.toLocaleDateString("es-MX", {
+                timeZone: "America/Mexico_City",
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+              });
+              const timePart = parsed.toLocaleTimeString("es-MX", {
+                timeZone: "America/Mexico_City",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false
+              });
+              return `${datePart} · ${timePart} hrs (CDMX)`;
+            } catch {
+              return parsed.toLocaleString("es-MX");
+            }
+          }
+        }
+        return String(fallbackLabel || "").trim() || "Sin registro reciente";
+      }
+
+      function renderAdminCatalogAutoStamp() {
+        const stampEl = document.getElementById("admin-catalog-auto-stamp");
+        if (!stampEl) return;
+        const label = state.catalogLastUpdatedLabel || "Pendiente de carga";
+        const isLive = state.catalogSource === "catalogo-json";
+        const dotCls = isLive ? "bg-emerald-400" : "bg-amber-400";
+        stampEl.innerHTML = `
+          <span class="w-1.5 h-1.5 rounded-full ${dotCls} shrink-0"></span>
+          <span>Última actualización automática (catalogo.json): <strong class="text-slate-200 font-semibold">${escapeHtml(label)}</strong></span>
+        `;
+      }
+
       function openAdminCommissionPanel() {
         const panel = document.getElementById("admin-commission-panel");
         if (!panel) return;
+        renderAdminCatalogAutoStamp();
         renderAdminCommissionControls();
         renderAdminLogisticsSelector();
+        syncAdminSheetsControlsUI();
         panel.style.display = "";
         panel.classList.remove("hidden");
       }
@@ -9819,7 +10366,7 @@
           const term = hasText ? texto : "Ryzen 5 5600X";
 
           const amazonUrl = `https://www.amazon.com.mx/s?k=%22${encodeURIComponent(term)}%22`;
-          const ddtechUrl = `https://ddtech.mx/productos/buscar/${encodeURIComponent(term)}`;
+          const ddtechUrl = buildDdtechSearchUrl(term);
           const cyberpuertaUrl = `https://www.cyberpuerta.mx/index.php?cl=search&searchparam=${encodeURIComponent(term)}`;
 
           if (adminSpecialClear) {
@@ -9869,6 +10416,52 @@
             }
           });
         });
+
+        // Exportación CSV y sincronización con Google Sheets (Panel Secreto Admin)
+        const btnAdminExportCsv = document.getElementById("btn-admin-export-csv");
+        const adminSheetsUrlInput = document.getElementById("admin-sheets-csv-url");
+        const btnAdminSyncSheets = document.getElementById("btn-admin-sync-sheets");
+        const btnAdminClearSheetsUrl = document.getElementById("btn-admin-clear-sheets-url");
+
+        if (btnAdminExportCsv) {
+          btnAdminExportCsv.addEventListener("click", () => {
+            exportCatalogToCsv();
+          });
+        }
+        if (adminSheetsUrlInput) {
+          adminSheetsUrlInput.value = getActiveGoogleSheetsCsvUrl();
+          adminSheetsUrlInput.addEventListener("change", () => {
+            saveGoogleSheetsCsvUrl(adminSheetsUrlInput.value);
+          });
+          adminSheetsUrlInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              saveGoogleSheetsCsvUrl(adminSheetsUrlInput.value);
+              syncCatalogFromGoogleSheets({ urlOverride: adminSheetsUrlInput.value, silent: false });
+            }
+          });
+        }
+        if (btnAdminSyncSheets) {
+          btnAdminSyncSheets.addEventListener("click", () => {
+            const urlVal = adminSheetsUrlInput ? adminSheetsUrlInput.value.trim() : getActiveGoogleSheetsCsvUrl();
+            saveGoogleSheetsCsvUrl(urlVal);
+            syncCatalogFromGoogleSheets({ urlOverride: urlVal, silent: false });
+          });
+        }
+        if (btnAdminClearSheetsUrl) {
+          btnAdminClearSheetsUrl.addEventListener("click", () => {
+            saveGoogleSheetsCsvUrl("");
+            if (adminSheetsUrlInput) {
+              adminSheetsUrlInput.value = String(GOOGLE_SHEETS_CSV_URL || "").trim();
+            }
+            setSheetsSyncStatus(
+              "info",
+              GOOGLE_SHEETS_CSV_URL
+                ? "Enlace local borrado. Se usará el enlace configurado en GOOGLE_SHEETS_CSV_URL."
+                : "Enlace de Google Sheets limpiado de este navegador."
+            );
+          });
+        }
 
         const globalToggle = document.getElementById("admin-use-global-toggle");
         const globalRange = document.getElementById("admin-global-range");

@@ -1,23 +1,28 @@
 #!/usr/bin/env python3
 """
-Robot de actualización automática diaria del catálogo de PCs (MXN).
+Robot de actualización automática diaria de precios y stock para SoporteGL (MXN).
 
-Lee `productos_fuente.json`, intenta extraer el precio vigente en MXN y la
-fotografía real del producto desde `url_tienda` (og:price:amount, JSON-LD,
-etiquetas HTML y og:image).
-
-Si `url_tienda` es una URL de búsqueda o no devuelve fotografía válida, busca
-automáticamente la foto real del hardware por su nombre exacto en buscadores
-públicos de hardware y APIs abiertas (Cyberpuerta, DDTech, Wikimedia Commons,
-Openverse), conservando además en caché las URLs válidas ya guardadas en
-`catalogo.json` para no repetir consultas innecesarias.
-
-Si la tienda bloquea, no devuelve precio válido o el producto aparece agotado,
-aplica automáticamente `precio_respaldo` para nunca generar precios en cero.
+Flujo:
+1. Lee cada producto desde `catalogo.json` (si no existe, inicializa desde
+   `productos_fuente.json`).
+2. Consulta la URL de proveedor del componente (DDTech / Cyberpuerta) con
+   encabezados reales de navegador (`User-Agent`, `Accept-Language: es-MX`, etc.).
+   - Si el producto tiene una URL directa de ficha (`url_proveedor`, `url_ddtech`,
+     `url_cyberpuerta` o `url_tienda` de ficha directa), consulta esa página primero.
+   - Si no tiene ficha directa o no devolvió datos, busca el modelo exacto
+     (limpiando paréntesis técnicos) en Cyberpuerta y DDTech México, validando
+     coincidencia de modelo/categoría y rango razonable de precio.
+3. Extrae el precio vigente en MXN (`precio_costo` y `precio_base`) y la
+   disponibilidad (`en_stock: true/false`).
+4. Si alguna tienda no responde temporalmente, bloquea la consulta o no hay
+   coincidencia confiable, conserva intactos el precio y stock anteriores para
+   nunca corromper el catálogo ni dejar precios en cero.
+5. Guarda los cambios actualizados en `catalogo.json`.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import re
@@ -26,39 +31,51 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
-from urllib.parse import quote_plus, urljoin, urlparse
+from urllib.parse import quote, quote_plus, urljoin, urlparse
 from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+CATALOGO_PATH = ROOT_DIR / "catalogo.json"
 FUENTE_PATH = ROOT_DIR / "productos_fuente.json"
-SALIDA_PATH = ROOT_DIR / "catalogo.json"
 
-REQUEST_TIMEOUT_SEC = 15
-DELAY_BETWEEN_REQUESTS_SEC = 0.6
+REQUEST_TIMEOUT_SEC = 16
+DELAY_BETWEEN_REQUESTS_SEC = 0.75
 
+# Encabezados reales de navegador Chrome en Windows (México)
 BROWSER_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/131.0.0.0 Safari/537.36"
+        "Chrome/132.0.0.0 Safari/537.36"
     ),
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
-    "Accept-Language": "es-MX,es;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Accept": (
+        "text/html,application/xhtml+xml,application/xml;q=0.9,"
+        "image/avif,image/webp,image/apng,*/*;q=0.8"
+    ),
+    "Accept-Language": "es-MX,es-419;q=0.9,es;q=0.8,en-US;q=0.7,en;q=0.6",
+    "Accept-Encoding": "gzip, deflate, br",
     "Cache-Control": "no-cache",
+    "Pragma": "no-cache",
     "DNT": "1",
+    "Sec-CH-UA": '"Not A(Brand";v="8", "Chromium";v="132", "Google Chrome";v="132"',
+    "Sec-CH-UA-Mobile": "?0",
+    "Sec-CH-UA-Platform": '"Windows"',
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "none",
+    "Sec-Fetch-User": "?1",
     "Upgrade-Insecure-Requests": "1",
-}
-
-API_BOT_HEADERS = {
-    "User-Agent": "SoporteGLCatalogBot/1.0 (+https://github.com/soportegl; contacto@soportegl.mx)",
-    "Accept": "application/json",
 }
 
 MIN_VALID_PRICE_MXN = 150.0
 MAX_VALID_PRICE_MXN = 250000.0
+
+# Banda de seguridad relativa al precio anterior para evitar precios erróneos de accesorios
+MIN_PRICE_RATIO = 0.45
+MAX_PRICE_RATIO = 2.25
 
 INVALID_IMAGE_TOKENS = (
     "placeholder",
@@ -71,8 +88,6 @@ INVALID_IMAGE_TOKENS = (
     "tiktok",
     "twitter",
     "discord",
-    "appstore",
-    "googleplay",
     "favicon",
     "sprite",
     "/brands/",
@@ -88,8 +103,8 @@ STOPWORDS_ES = {
 }
 
 CATEGORY_HINTS: dict[str, tuple[str, ...]] = {
-    "CPU": ("procesador", "ryzen", "core", "core ultra", "cpu", "intel", "amd", "am5", "lga1851"),
-    "Tarjeta Madre": ("tarjeta madre", "motherboard", "b550", "b650", "x870", "b760", "b860", "z890", "socket", "lga1851"),
+    "CPU": ("procesador", "ryzen", "core", "core ultra", "cpu", "intel", "amd", "am4", "am5", "lga1700", "lga1851"),
+    "Tarjeta Madre": ("tarjeta madre", "motherboard", "b550", "b650", "x870", "b760", "b860", "z890", "socket", "am4", "am5"),
     "RAM": ("memoria", "ram", "ddr4", "ddr5", "dimm", "kit"),
     "GPU": ("tarjeta de video", "grafica", "geforce", "radeon", "rtx", "rx"),
     "Almacenamiento": ("ssd", "nvme", "m.2", "estado solido", "pcie"),
@@ -102,7 +117,7 @@ CATEGORY_HINTS: dict[str, tuple[str, ...]] = {
 }
 
 CATEGORY_NEGATIVE_TOKENS: dict[str, tuple[str, ...]] = {
-    "CPU": ("computadora", "pc gamer", "pc armada", "laptop", "notebook", "mini pc", "all in one"),
+    "CPU": ("computadora", "pc gamer", "pc armada", "laptop", "notebook", "mini pc", "all in one", "disipador", "ventilador"),
     "Tarjeta Madre": ("computadora", "pc gamer", "laptop", "funda", "cable"),
     "RAM": ("computadora", "pc gamer", "laptop", "so-dimm", "sodimm", "usb"),
     "GPU": (
@@ -113,12 +128,37 @@ CATEGORY_NEGATIVE_TOKENS: dict[str, tuple[str, ...]] = {
     ),
     "Almacenamiento": ("computadora", "laptop", "adaptador", "carcasa", "enclosure", "case externo"),
     "Fuente": ("computadora", "regulador", "no-break", "ups", "cable", "eliminador", "cargador"),
-    "Gabinete": ("computadora", "pc gamer", "armada", "ventilador", "kit de ventiladores"),
+    "Gabinete": ("computadora", "pc gamer", "armada", "kit de ventiladores"),
     "Enfriamiento": ("pasta termica", "pad termico", "computadora", "laptop", "base enfriadora"),
     "Monitor": ("brazo", "soporte", "cable", "protector", "filtro", "computadora", "all in one"),
     "Teclado": ("keycaps", "teclas", "reposamunecas", "switch suelto", "funda", "sticker"),
     "Mouse": ("mousepad", "tapete", "pad", "skates", "grip", "bungee", "funda"),
 }
+
+OUT_OF_STOCK_PHRASES = (
+    "outofstock",
+    "soldout",
+    "discontinued",
+    "agotado",
+    "sin existencias",
+    "sin existencia",
+    "no disponible",
+    "sin stock",
+    "temporalmente agotado",
+    "currently unavailable",
+)
+
+IN_STOCK_PHRASES = (
+    "instock",
+    "en existencia",
+    "disponible",
+    "agregar al carrito",
+    "añadir al carrito",
+    "anadir al carrito",
+    "comprar ahora",
+    "piezas disponibles",
+    "en stock",
+)
 
 
 def strip_accents(text: str) -> str:
@@ -132,8 +172,15 @@ def tokenize_text(text: str) -> set[str]:
     return {t for t in raw_tokens if len(t) >= 2 and t not in STOPWORDS_ES}
 
 
+def clean_model_name(nombre: str) -> str:
+    """Elimina texto entre paréntesis para buscar el modelo exacto en tiendas."""
+    cleaned = re.sub(r"\s*\([^)]*\)", "", str(nombre or ""))
+    cleaned = re.sub(r"\s+/\s+", " ", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned
+
+
 def is_valid_image_url(raw_url: Any) -> bool:
-    """Valida que la URL sea una imagen http/https usable y no un ícono/logo."""
     if not raw_url:
         return False
     url = str(raw_url).strip()
@@ -151,7 +198,7 @@ def is_valid_image_url(raw_url: Any) -> bool:
 
 
 def parse_price_mxn(raw_value: Any) -> Optional[float]:
-    """Convierte cadenas de precio en MXN (ej. '$3,890.00' o '3890') a float válido."""
+    """Convierte cadenas de precio MXN (ej. '$3,890.00' o '3890') a float válido."""
     if raw_value is None:
         return None
     if isinstance(raw_value, (int, float)):
@@ -169,7 +216,6 @@ def parse_price_mxn(raw_value: Any) -> Optional[float]:
         return None
 
     num_str = match.group(1)
-
     if "," in num_str and "." in num_str:
         if num_str.rfind(",") > num_str.rfind("."):
             num_str = num_str.replace(".", "").replace(",", ".")
@@ -192,264 +238,28 @@ def parse_price_mxn(raw_value: Any) -> Optional[float]:
     return None
 
 
-def is_out_of_stock_availability(availability_value: Any) -> bool:
-    """Detecta disponibilidad agotada en esquemas JSON-LD / Schema.org."""
-    text = str(availability_value or "").lower()
-    return any(
-        token in text
-        for token in ("outofstock", "soldout", "discontinued", "agotado")
-    )
+def is_price_within_sanity_band(candidate_price: float, reference_price: float) -> bool:
+    """Evita sustituir precios por valores absurdos (ej. accesorios o errores de scraping)."""
+    if candidate_price < MIN_VALID_PRICE_MXN or candidate_price > MAX_VALID_PRICE_MXN:
+        return False
+    if reference_price <= 0:
+        return True
+    return (reference_price * MIN_PRICE_RATIO) <= candidate_price <= (reference_price * MAX_PRICE_RATIO)
 
 
-def extract_price_from_meta(soup: BeautifulSoup) -> Optional[float]:
-    """1) Intenta leer og:price:amount, product:price:amount o meta[itemprop='price']."""
-    meta_selectors = [
-        ("meta", {"property": "og:price:amount"}),
-        ("meta", {"property": "product:price:amount"}),
-        ("meta", {"name": "og:price:amount"}),
-        ("meta", {"name": "product:price:amount"}),
-        ("meta", {"itemprop": "price"}),
-        ("meta", {"name": "twitter:data1"}),
-    ]
-
-    for tag_name, attrs in meta_selectors:
-        tag = soup.find(tag_name, attrs=attrs)
-        if tag and tag.get("content"):
-            price = parse_price_mxn(tag.get("content"))
-            if price:
-                return price
-    return None
-
-
-def _extract_from_offer_obj(offer: Any) -> Optional[float]:
-    if isinstance(offer, list):
-        for entry in offer:
-            price = _extract_from_offer_obj(entry)
-            if price:
-                return price
+def detect_availability_from_value(value: Any) -> Optional[bool]:
+    """Devuelve True si hay stock, False si está agotado o None si no es concluyente."""
+    if value is None:
         return None
-
-    if not isinstance(offer, dict):
-        return None
-
-    if is_out_of_stock_availability(offer.get("availability")):
-        return None
-
-    for key in ("price", "lowPrice", "highPrice"):
-        if key in offer:
-            price = parse_price_mxn(offer.get(key))
-            if price:
-                return price
-
-    price_spec = offer.get("priceSpecification")
-    if isinstance(price_spec, dict):
-        return parse_price_mxn(price_spec.get("price"))
-    if isinstance(price_spec, list):
-        for spec in price_spec:
-            if isinstance(spec, dict):
-                price = parse_price_mxn(spec.get("price"))
-                if price:
-                    return price
-    return None
-
-
-def _walk_jsonld(node: Any) -> Optional[float]:
-    if isinstance(node, list):
-        for item in node:
-            price = _walk_jsonld(item)
-            if price:
-                return price
-        return None
-
-    if not isinstance(node, dict):
-        return None
-
-    if "offers" in node:
-        price = _extract_from_offer_obj(node.get("offers"))
-        if price:
-            return price
-
-    if node.get("@type") in ("Offer", "AggregateOffer"):
-        price = _extract_from_offer_obj(node)
-        if price:
-            return price
-
-    if "@graph" in node:
-        price = _walk_jsonld(node.get("@graph"))
-        if price:
-            return price
-
-    return None
-
-
-def extract_price_from_jsonld(soup: BeautifulSoup) -> Optional[float]:
-    """2) Intenta leer JSON-LD offers.price."""
-    scripts = soup.find_all("script", attrs={"type": re.compile(r"ld\+json", re.I)})
-    for script in scripts:
-        raw = script.string or script.get_text()
-        if not raw or not raw.strip():
-            continue
-        try:
-            data = json.loads(raw)
-        except json.JSONDecodeError:
-            continue
-        price = _walk_jsonld(data)
-        if price:
-            return price
-    return None
-
-
-def extract_price_from_html_tags(soup: BeautifulSoup) -> Optional[float]:
-    """3) Intenta leer etiquetas HTML estándar de precio en tiendas MX."""
-    page_availability = soup.select_one("#availability")
-    if page_availability:
-        avail_text = page_availability.get_text(" ", strip=True).lower()
-        if any(phrase in avail_text for phrase in ("no disponible", "agotado", "currently unavailable")):
-            return None
-
-    css_selectors = [
-        "[itemprop='price']",
-        "#corePrice_feature_div .a-price .a-offscreen",
-        "#corePriceDisplay_desktop_feature_div .a-price .a-offscreen",
-        ".andes-money-amount__fraction",
-        ".price-current",
-        ".product-price",
-        ".woocommerce-Price-amount",
-        "[data-price]",
-    ]
-
-    for selector in css_selectors:
-        element = soup.select_one(selector)
-        if not element:
-            continue
-        candidate = (
-            element.get("content")
-            or element.get("data-price")
-            or element.get_text(" ", strip=True)
-        )
-        price = parse_price_mxn(candidate)
-        if price:
-            return price
-    return None
-
-
-def _normalize_image_url(raw_url: Any, base_url: str) -> Optional[str]:
-    """Normaliza y valida una URL de imagen http/https."""
-    if not raw_url:
-        return None
-    candidate = str(raw_url).strip()
-    if not candidate or candidate.lower().startswith("data:"):
-        return None
-    resolved = urljoin(base_url, candidate)
-    if is_valid_image_url(resolved):
-        return resolved
-    return None
-
-
-def extract_image_from_meta(soup: BeautifulSoup, base_url: str) -> Optional[str]:
-    """1) Intenta extraer la imagen principal desde og:image / twitter:image."""
-    meta_selectors = [
-        ("meta", {"property": "og:image:secure_url"}),
-        ("meta", {"property": "og:image"}),
-        ("meta", {"name": "og:image"}),
-        ("meta", {"name": "twitter:image"}),
-        ("meta", {"property": "twitter:image"}),
-        ("link", {"rel": "image_src"}),
-    ]
-    for tag_name, attrs in meta_selectors:
-        tag = soup.find(tag_name, attrs=attrs)
-        if not tag:
-            continue
-        raw = tag.get("content") or tag.get("href")
-        img = _normalize_image_url(raw, base_url)
-        if img:
-            return img
-    return None
-
-
-def _extract_image_value(image_field: Any, base_url: str) -> Optional[str]:
-    if isinstance(image_field, str):
-        return _normalize_image_url(image_field, base_url)
-    if isinstance(image_field, list):
-        for entry in image_field:
-            img = _extract_image_value(entry, base_url)
-            if img:
-                return img
-        return None
-    if isinstance(image_field, dict):
-        for key in ("url", "contentUrl", "@id"):
-            if key in image_field:
-                img = _normalize_image_url(image_field.get(key), base_url)
-                if img:
-                    return img
-    return None
-
-
-def _walk_jsonld_image(node: Any, base_url: str) -> Optional[str]:
-    if isinstance(node, list):
-        for item in node:
-            img = _walk_jsonld_image(item, base_url)
-            if img:
-                return img
-        return None
-
-    if not isinstance(node, dict):
-        return None
-
-    if "image" in node:
-        img = _extract_image_value(node.get("image"), base_url)
-        if img:
-            return img
-
-    if "@graph" in node:
-        img = _walk_jsonld_image(node.get("@graph"), base_url)
-        if img:
-            return img
-
-    return None
-
-
-def extract_image_from_jsonld(soup: BeautifulSoup, base_url: str) -> Optional[str]:
-    """2) Intenta extraer la propiedad image dentro de bloques JSON-LD."""
-    scripts = soup.find_all("script", attrs={"type": re.compile(r"ld\+json", re.I)})
-    for script in scripts:
-        raw = script.string or script.get_text()
-        if not raw or not raw.strip():
-            continue
-        try:
-            data = json.loads(raw)
-        except json.JSONDecodeError:
-            continue
-        img = _walk_jsonld_image(data, base_url)
-        if img:
-            return img
-    return None
-
-
-def extract_image_from_product_dom(soup: BeautifulSoup, base_url: str) -> Optional[str]:
-    """3) Intenta extraer la imagen principal de producto en etiquetas <img> estándar."""
-    img_selectors = [
-        "#landingImage",
-        "#imgBlkFront",
-        "img[itemprop='image']",
-        ".product-gallery img",
-        ".product-image img",
-        ".woocommerce-product-gallery__image img",
-        "main img[src*='product']",
-    ]
-    for selector in img_selectors:
-        el = soup.select_one(selector)
-        if not el:
-            continue
-        raw = el.get("data-old-hires") or el.get("data-src") or el.get("src")
-        img = _normalize_image_url(raw, base_url)
-        if img:
-            return img
+    norm = strip_accents(str(value)).lower()
+    if any(tok in norm for tok in OUT_OF_STOCK_PHRASES):
+        return False
+    if any(tok in norm for tok in IN_STOCK_PHRASES):
+        return True
     return None
 
 
 def is_search_url(url: str) -> bool:
-    """Determina si url_tienda es una página de resultados de búsqueda y no ficha directa."""
     parsed = urlparse(url)
     path_lower = parsed.path.rstrip("/").lower()
     query_lower = parsed.query.lower()
@@ -462,167 +272,293 @@ def is_search_url(url: str) -> bool:
     return False
 
 
-def fetch_store_metadata(
-    session: requests.Session,
-    url_tienda: str,
-    need_image: bool = True,
-) -> tuple[Optional[float], Optional[str]]:
-    """Descarga url_tienda si es una ficha directa y extrae (precio_mxn, imagen_url)."""
-    url = str(url_tienda or "").strip()
-    if not url:
+def is_amazon_url(url: str) -> bool:
+    """Devuelve True si la URL pertenece a Amazon (se salta en el robot para evitar captchas)."""
+    host = urlparse(str(url or "")).netloc.lower()
+    return "amazon." in host or "amzn." in host
+
+
+def is_supported_auto_supplier_url(url: str) -> bool:
+    """Solo DDTech y Cyberpuerta se consultan de forma automática en GitHub Actions."""
+    host = urlparse(str(url or "")).netloc.lower()
+    return "cyberpuerta.mx" in host or "ddtech.mx" in host
+
+
+def detect_supplier_name(url: str) -> str:
+    host = urlparse(str(url or "")).netloc.lower()
+    if "cyberpuerta" in host:
+        return "Cyberpuerta"
+    if "ddtech" in host:
+        return "DDTech"
+    return "Proveedor"
+
+
+# =============================================================================
+# EXTRACTORES DE PRECIO Y STOCK DESDE FICHA DIRECTA (DDTech / Cyberpuerta / Web)
+# =============================================================================
+def _extract_offer_price_and_stock(offer: Any) -> tuple[Optional[float], Optional[bool]]:
+    if isinstance(offer, list):
+        best_price: Optional[float] = None
+        best_stock: Optional[bool] = None
+        for entry in offer:
+            p, s = _extract_offer_price_and_stock(entry)
+            if p is not None and best_price is None:
+                best_price = p
+            if s is not None and best_stock is None:
+                best_stock = s
+            if best_price is not None and best_stock is not None:
+                break
+        return best_price, best_stock
+
+    if not isinstance(offer, dict):
         return None, None
 
-    parsed = urlparse(url)
+    stock_state = detect_availability_from_value(offer.get("availability"))
+
+    price: Optional[float] = None
+    for key in ("price", "lowPrice", "highPrice"):
+        if key in offer:
+            price = parse_price_mxn(offer.get(key))
+            if price:
+                break
+
+    if price is None:
+        price_spec = offer.get("priceSpecification")
+        if isinstance(price_spec, dict):
+            price = parse_price_mxn(price_spec.get("price"))
+        elif isinstance(price_spec, list):
+            for spec in price_spec:
+                if isinstance(spec, dict):
+                    price = parse_price_mxn(spec.get("price"))
+                    if price:
+                        break
+
+    return price, stock_state
+
+
+def _walk_jsonld_price_and_stock(node: Any) -> tuple[Optional[float], Optional[bool]]:
+    if isinstance(node, list):
+        for item in node:
+            p, s = _walk_jsonld_price_and_stock(item)
+            if p is not None or s is not None:
+                return p, s
+        return None, None
+
+    if not isinstance(node, dict):
+        return None, None
+
+    if "offers" in node:
+        p, s = _extract_offer_price_and_stock(node.get("offers"))
+        if p is not None or s is not None:
+            return p, s
+
+    if node.get("@type") in ("Offer", "AggregateOffer"):
+        p, s = _extract_offer_price_and_stock(node)
+        if p is not None or s is not None:
+            return p, s
+
+    if "@graph" in node:
+        return _walk_jsonld_price_and_stock(node.get("@graph"))
+
+    return None, None
+
+
+def extract_direct_page_price_and_stock(
+    soup: BeautifulSoup,
+    url: str,
+) -> tuple[Optional[float], Optional[bool]]:
+    """Extrae (precio_mxn, en_stock) de una página de ficha directa de DDTech/Cyberpuerta."""
+    price: Optional[float] = None
+    in_stock: Optional[bool] = None
+
+    # 1) JSON-LD (fuente más limpia en Cyberpuerta y DDTech)
+    for script in soup.find_all("script", attrs={"type": re.compile(r"ld\+json", re.I)}):
+        raw = script.string or script.get_text()
+        if not raw or not raw.strip():
+            continue
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        p, s = _walk_jsonld_price_and_stock(data)
+        if p is not None and price is None:
+            price = p
+        if s is not None and in_stock is None:
+            in_stock = s
+        if price is not None and in_stock is not None:
+            break
+
+    # 2) Meta tags OpenGraph / Schema.org
+    if price is None:
+        meta_price_selectors = [
+            ("meta", {"property": "og:price:amount"}),
+            ("meta", {"property": "product:price:amount"}),
+            ("meta", {"name": "og:price:amount"}),
+            ("meta", {"name": "product:price:amount"}),
+            ("meta", {"itemprop": "price"}),
+        ]
+        for tag_name, attrs in meta_price_selectors:
+            tag = soup.find(tag_name, attrs=attrs)
+            if tag and tag.get("content"):
+                p = parse_price_mxn(tag.get("content"))
+                if p:
+                    price = p
+                    break
+
+    if in_stock is None:
+        meta_avail = (
+            soup.find("meta", attrs={"property": "product:availability"})
+            or soup.find("meta", attrs={"property": "og:availability"})
+            or soup.find("link", attrs={"itemprop": "availability"})
+            or soup.find("meta", attrs={"itemprop": "availability"})
+        )
+        if meta_avail:
+            raw_avail = meta_avail.get("content") or meta_avail.get("href")
+            in_stock = detect_availability_from_value(raw_avail)
+
+    # 3) Selectores HTML específicos de Cyberpuerta, DDTech y tiendas MX
+    if price is None:
+        css_selectors = [
+            ".priceText",
+            ".emproduct_right_price_left .price",
+            ".mainPrice",
+            ".product-price .price",
+            ".price-box .price",
+            "[itemprop='price']",
+            ".price-current",
+            ".product-price",
+            ".woocommerce-Price-amount",
+            "[data-price]",
+        ]
+        for selector in css_selectors:
+            el = soup.select_one(selector)
+            if not el:
+                continue
+            candidate = el.get("content") or el.get("data-price") or el.get_text(" ", strip=True)
+            p = parse_price_mxn(candidate)
+            if p:
+                price = p
+                break
+
+    # 4) Detección de stock en DOM de ficha
+    if in_stock is None:
+        stock_selectors = [
+            ".emstock",
+            ".stockFlag",
+            ".product-stock",
+            ".stock-status",
+            ".availability",
+            "#availability",
+            ".btn-add-to-cart",
+            "#toBasket",
+            "button[type='submit']",
+        ]
+        for sel in stock_selectors:
+            el = soup.select_one(sel)
+            if not el:
+                continue
+            text = el.get_text(" ", strip=True)
+            detected = detect_availability_from_value(text)
+            if detected is not None:
+                in_stock = detected
+                break
+
+    # Si tenemos precio válido y el proveedor es DDTech/Cyberpuerta pero no hubo marca explícita de agotado
+    if price is not None and in_stock is None:
+        body_snippet = strip_accents(soup.get_text(" ", strip=True)[:4000]).lower()
+        if any(phrase in body_snippet for phrase in ("producto agotado", "sin existencias", "actualmente agotado")):
+            in_stock = False
+        else:
+            in_stock = True
+
+    return price, in_stock
+
+
+def fetch_direct_supplier_url(
+    session: requests.Session,
+    url: str,
+) -> tuple[Optional[float], Optional[bool]]:
+    """Consulta una URL directa de producto (DDTech / Cyberpuerta) con headers reales."""
+    clean_url = str(url or "").strip()
+    if not clean_url or is_search_url(clean_url):
+        return None, None
+    parsed = urlparse(clean_url)
     if parsed.scheme not in ("http", "https"):
         return None, None
 
-    # Las URLs de búsqueda no corresponden a una ficha individual de producto
-    if is_search_url(url):
-        return None, None
-
     try:
-        response = session.get(url, headers=BROWSER_HEADERS, timeout=REQUEST_TIMEOUT_SEC)
+        headers = dict(BROWSER_HEADERS)
+        headers["Referer"] = f"{parsed.scheme}://{parsed.netloc}/"
+        response = session.get(clean_url, headers=headers, timeout=REQUEST_TIMEOUT_SEC)
         if response.status_code != 200 or not response.text:
             return None, None
     except requests.RequestException:
         return None, None
 
     soup = BeautifulSoup(response.text, "html.parser")
-    final_url = response.url or url
-
-    extracted_price: Optional[float] = None
-    for extractor in (
-        extract_price_from_meta,
-        extract_price_from_jsonld,
-        extract_price_from_html_tags,
-    ):
-        extracted_price = extractor(soup)
-        if extracted_price is not None:
-            break
-
-    extracted_image: Optional[str] = None
-    if need_image:
-        extracted_image = (
-            extract_image_from_meta(soup, final_url)
-            or extract_image_from_jsonld(soup, final_url)
-            or extract_image_from_product_dom(soup, final_url)
-        )
-
-    return extracted_price, extracted_image
+    return extract_direct_page_price_and_stock(soup, response.url or clean_url)
 
 
 # =============================================================================
-# BUSCADOR AUTOMÁTICO DE FOTOGRAFÍAS REALES DE HARDWARE
+# PUNTUACIÓN Y BÚSQUEDA EN PROVEEDORES MX (CYBERPUERTA Y DDTECH)
 # =============================================================================
-def build_clean_search_queries(item: dict[str, Any]) -> list[str]:
-    """Construye consultas ordenadas desde el modelo exacto hacia una consulta limpia."""
-    nombre = str(item.get("nombre") or "").strip()
-    marca = str(item.get("marca") or "").strip()
-    categoria = str(item.get("categoria") or "").strip()
-    es_incluido = bool(item.get("es_incluido"))
-
-    if es_incluido and "wraith" in nombre.lower():
-        return ["AMD Wraith Stealth", "Disipador AMD Wraith"]
-
-    queries: list[str] = []
-
-    # Extraer pista entre paréntesis si trae modelo real (ej. "(ej. ASUS TUF / MSI G24)" o "(Logitech G305 / Attack Shark)")
-    paren_match = re.search(r"\(([^)]+)\)", nombre)
-    base_no_parens = re.sub(r"\s*\([^)]*\)", "", nombre).strip()
-
-    # Limpiar textos genéricos en paréntesis de especificaciones (ej. "6 Núcleos / 12 Hilos")
-    if base_no_parens:
-        clean_primary = re.sub(r"\s+/\s+", " ", base_no_parens)
-        clean_primary = re.sub(r"\s+", " ", clean_primary).strip()
-        if categoria == "GPU" and not clean_primary.lower().startswith("tarjeta de video"):
-            queries.append(f"Tarjeta de video {clean_primary}")
-        queries.append(clean_primary)
-
-    if paren_match:
-        inner = paren_match.group(1)
-        inner_clean = re.sub(r"^(?:ej\.?\s*)", "", inner, flags=re.I).strip()
-        if any(brand_hint in inner_clean.lower() for brand_hint in ("asus", "msi", "hyperx", "logitech", "razer", "wraith")):
-            first_example = re.split(r"[/,]", inner_clean)[0].strip()
-            if first_example:
-                prefix = categoria if categoria in ("Monitor", "Teclado", "Mouse") else ""
-                candidate_q = f"{prefix} {first_example}".strip()
-                if candidate_q not in queries:
-                    queries.insert(0, candidate_q)
-
-    # Segunda consulta compacta con marca + primeras palabras clave
-    words = base_no_parens.split()
-    if len(words) > 4:
-        compact = " ".join(words[:4])
-        if compact not in queries:
-            queries.append(compact)
-
-    # Tercera consulta con marca + categoría para periféricos o piezas genéricas
-    if marca and marca.lower() not in ("otras", "amd / intel"):
-        cat_word = categoria if categoria not in ("CPU", "GPU", "RAM") else ""
-        fallback_q = f"{cat_word} {marca} {' '.join(words[:3])}".strip()
-        fallback_q = re.sub(r"\s+", " ", fallback_q)
-        if fallback_q not in queries:
-            queries.append(fallback_q)
-
-    return [q for q in queries if q]
-
-
 def _score_candidate_title(
     candidate_title: str,
     target_name: str,
     categoria: str,
     marca: str,
 ) -> float:
-    """Puntúa qué tan bien coincide un resultado encontrado con el componente buscado."""
     cand_norm = strip_accents(candidate_title).lower()
     target_norm = strip_accents(target_name).lower()
     cand_tokens = tokenize_text(candidate_title)
     target_tokens = tokenize_text(target_name)
 
-    # Penalizar fuertemente resultados de otra categoría (ej. PC armada, procesador o accesorio)
     negatives = CATEGORY_NEGATIVE_TOKENS.get(categoria, ())
     if any(neg in cand_norm for neg in negatives):
         return -100.0
 
-    # Excluir explícitamente "Core Ultra" (caja negra / LGA1851) al buscar Intel Core i5-12400F, i5-14400F o Core i3/i5/i7/i9 clásicos
+    # Evitar cruzar Core Ultra (LGA1851) con Core i3/i5/i7/i9 clásicos
     if categoria == "CPU" and "ultra" not in target_norm:
-        if (
-            "i5-12400f" in target_norm
-            or "i5-14400f" in target_norm
-            or "12400f" in target_norm
-            or "14400f" in target_norm
-            or re.search(r"\bcore\s+i[3579]\b", target_norm)
-        ):
-            if "core ultra" in cand_norm or "ultra " in cand_norm or "lga1851" in cand_norm or "lga 1851" in cand_norm:
+        if re.search(r"\bcore\s+i[3579]\b", target_norm) or "12400" in target_norm or "14400" in target_norm:
+            if "core ultra" in cand_norm or "lga1851" in cand_norm or "lga 1851" in cand_norm:
                 return -100.0
-        if "12400" in target_norm and "12400" not in cand_norm:
-            return -100.0
-        if "14400" in target_norm and "14400" not in cand_norm:
-            return -100.0
 
-    # Para GPU exigir indicador explícito de tarjeta gráfica (evitar APUs con "Radeon Graphics")
+    # Exigir coincidencia exacta de números de modelo clave (ej. 5600x vs 5600, 5060 vs 5070)
+    model_numbers = [
+        tok for tok in target_tokens
+        if any(ch.isdigit() for ch in tok) and len(tok) >= 3
+    ]
+    matched_model_nums = 0
+    for mtok in model_numbers:
+        if mtok in cand_tokens or re.search(rf"\b{re.escape(mtok)}\b", cand_norm):
+            matched_model_nums += 1
+
+    if model_numbers and matched_model_nums == 0:
+        return -50.0
+
     if categoria == "GPU":
-        gpu_markers = ("tarjeta de video", "grafica", "geforce", "rtx", "gtx", "radeon rx", "rx ", "gddr", "video card", "gpu")
+        gpu_markers = ("tarjeta de video", "grafica", "geforce", "rtx", "gtx", "radeon rx", "rx ", "gddr", "video", "gpu")
         if not any(marker in cand_norm for marker in gpu_markers):
             return -100.0
 
     score = 0.0
-
-    # Coincidencia de tokens del nombre objetivo (los alfanuméricos tipo "7600x", "b650m", "rm750e" pesan mucho más)
     for tok in target_tokens:
         has_digits = any(ch.isdigit() for ch in tok)
-        weight = 5.0 if has_digits else 2.0
+        weight = 6.0 if has_digits else 2.0
         if tok in cand_tokens:
             score += weight
-        elif has_digits and tok in cand_norm:
-            score += weight * 0.7
+        elif has_digits and re.search(rf"\b{re.escape(tok)}\b", cand_norm):
+            score += weight * 0.85
 
-    # Bonus por marca
+    # Penalizar si el modelo buscado NO termina en X/TI/XT/SUPER pero el candidato sí (o viceversa)
+    for suffix in ("5600x", "5700x", "7600x", "7700x", "9600x", "9700x", "9800x3d", "7800x3d"):
+        if suffix in target_norm and suffix not in cand_norm:
+            return -60.0
+
     marca_clean = strip_accents(marca).lower().strip()
-    if marca_clean and marca_clean not in ("otras", "amd / intel") and marca_clean in cand_norm:
+    if marca_clean and marca_clean not in ("otras", "amd / intel", "incluido") and marca_clean in cand_norm:
         score += 3.0
 
-    # Bonus por pistas de categoría
     hints = CATEGORY_HINTS.get(categoria, ())
     if any(h in cand_norm for h in hints):
         score += 2.5
@@ -630,25 +566,29 @@ def _score_candidate_title(
     return score
 
 
-def search_image_cyberpuerta(
+def search_price_and_stock_cyberpuerta(
     session: requests.Session,
     query: str,
     target_name: str,
     categoria: str,
     marca: str,
-) -> Optional[str]:
-    """Busca la fotografía real de hardware en el buscador público de Cyberpuerta (JSON-LD ItemList)."""
+    reference_price: float,
+) -> Optional[dict[str, Any]]:
+    """Consulta Cyberpuerta MX y extrae mejor coincidencia de precio MXN + existencias."""
     search_url = f"https://www.cyberpuerta.mx/index.php?cl=search&searchparam={quote_plus(query)}"
     try:
-        resp = session.get(search_url, headers=BROWSER_HEADERS, timeout=REQUEST_TIMEOUT_SEC)
+        headers = dict(BROWSER_HEADERS)
+        headers["Referer"] = "https://www.cyberpuerta.mx/"
+        resp = session.get(search_url, headers=headers, timeout=REQUEST_TIMEOUT_SEC)
         if resp.status_code != 200 or not resp.text:
             return None
     except requests.RequestException:
         return None
 
     soup = BeautifulSoup(resp.text, "html.parser")
-    candidates: list[tuple[float, str]] = []
+    candidates: list[tuple[float, dict[str, Any]]] = []
 
+    # 1) JSON-LD ItemList de resultados en Cyberpuerta
     for script in soup.find_all("script", attrs={"type": re.compile(r"ld\+json", re.I)}):
         raw = script.string or script.get_text()
         if not raw or "itemListElement" not in raw:
@@ -670,396 +610,369 @@ def search_image_cyberpuerta(
                     continue
                 prod = entry.get("item") if isinstance(entry.get("item"), dict) else entry
                 title = str(prod.get("name") or "").strip()
-                img = _extract_image_value(prod.get("image"), search_url)
-                if not img:
+                price, stock_state = _extract_offer_price_and_stock(prod.get("offers"))
+                if price is None or not is_price_within_sanity_band(price, reference_price):
                     continue
-                # Preferir resolución XL en lugar de S/M si existe
-                img = img.replace("/img/product/S/", "/img/product/XL/").replace("/img/product/M/", "/img/product/XL/")
                 score = _score_candidate_title(title, target_name, categoria, marca)
-                candidates.append((score, img))
+                if score < 6.0:
+                    continue
+                prod_url = str(prod.get("url") or "").strip()
+                if prod_url:
+                    prod_url = urljoin(search_url, prod_url)
+                candidates.append(
+                    (
+                        score,
+                        {
+                            "precio": price,
+                            "en_stock": True if stock_state is None else stock_state,
+                            "proveedor": "Cyberpuerta",
+                            "url_proveedor": prod_url,
+                        },
+                    )
+                )
 
-    # Respaldo sobre tarjetas HTML de Cyberpuerta si no devolvió JSON-LD ItemList
+    # 2) Tarjetas HTML de respaldo en Cyberpuerta
     if not candidates:
         for card in soup.select(".emproduct, .productData, li.cell")[:12]:
-            img_tag = card.select_one("img[src*='/img/product/'], img[data-src*='/img/product/']")
-            if not img_tag:
-                continue
-            raw_img = img_tag.get("data-src") or img_tag.get("src")
-            img = _normalize_image_url(raw_img, search_url)
-            if not img:
-                continue
-            img = img.replace("/img/product/S/", "/img/product/XL/").replace("/img/product/M/", "/img/product/XL/")
             title_el = card.select_one(".emproduct_right_title, a[title]")
-            title = str((title_el.get("title") if title_el else "") or img_tag.get("alt") or card.get_text(" ", strip=True))[:180]
+            if not title_el:
+                continue
+            title = str(title_el.get("title") or title_el.get_text(" ", strip=True)).strip()
+            price_el = card.select_one(".price, .emproduct_right_price_left .price, [itemprop='price']")
+            if not price_el:
+                continue
+            price = parse_price_mxn(price_el.get("content") or price_el.get_text(" ", strip=True))
+            if price is None or not is_price_within_sanity_band(price, reference_price):
+                continue
             score = _score_candidate_title(title, target_name, categoria, marca)
-            candidates.append((score, img))
+            if score < 6.0:
+                continue
+
+            card_text = card.get_text(" ", strip=True)
+            stock_state = detect_availability_from_value(card_text)
+            href = title_el.get("href") or ""
+            prod_url = urljoin(search_url, str(href)) if href else ""
+            candidates.append(
+                (
+                    score,
+                    {
+                        "precio": price,
+                        "en_stock": True if stock_state is None else stock_state,
+                        "proveedor": "Cyberpuerta",
+                        "url_proveedor": prod_url,
+                    },
+                )
+            )
 
     if not candidates:
         return None
-
-    candidates.sort(key=lambda pair: pair[0], reverse=True)
-    best_score, best_img = candidates[0]
-    if best_score >= 2.0:
-        return best_img
-    return None
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    return candidates[0][1]
 
 
-def search_image_ddtech(
+def build_ddtech_search_url(query: str) -> str:
+    """Construye la URL exacta de búsqueda de DDTech: https://ddtech.mx/buscar/amd+ryzen+5+5500."""
+    norm = strip_accents(str(query or "")).lower()
+    slug = re.sub(r"[^a-z0-9\s-]", "", norm).strip()
+    slug = re.sub(r"\s+", "+", slug)
+    return f"https://ddtech.mx/buscar/{slug}"
+
+
+def search_price_and_stock_ddtech(
     session: requests.Session,
     query: str,
     target_name: str,
     categoria: str,
     marca: str,
-) -> Optional[str]:
-    """Busca la fotografía real de hardware en el buscador público de DDTech México."""
-    search_url = f"https://ddtech.mx/productos/buscar?q={quote_plus(query)}"
+    reference_price: float,
+) -> Optional[dict[str, Any]]:
+    """Consulta DDTech México y extrae mejor coincidencia de precio MXN + existencias."""
+    search_url = build_ddtech_search_url(query)
     try:
-        resp = session.get(search_url, headers=BROWSER_HEADERS, timeout=REQUEST_TIMEOUT_SEC)
+        headers = dict(BROWSER_HEADERS)
+        headers["Referer"] = "https://ddtech.mx/"
+        resp = session.get(search_url, headers=headers, timeout=REQUEST_TIMEOUT_SEC)
         if resp.status_code != 200 or not resp.text:
             return None
     except requests.RequestException:
         return None
 
     soup = BeautifulSoup(resp.text, "html.parser")
-    candidates: list[tuple[float, str]] = []
+    candidates: list[tuple[float, dict[str, Any]]] = []
 
-    for card in soup.select(".product, .product-item, .item-product, article")[:12]:
-        img_tag = card.find("img")
-        if not img_tag:
+    for card in soup.select(".product, .product-item, .item-product, .item, article")[:15]:
+        link_el = card.select_one("a[href*='/producto/'], a[title], h2 a, h3 a, .name a")
+        title = ""
+        if link_el:
+            title = str(link_el.get("title") or link_el.get_text(" ", strip=True)).strip()
+        if not title:
+            img = card.find("img")
+            title = str(img.get("alt") if img else "").strip()
+        if not title:
             continue
-        raw_img = img_tag.get("data-src") or img_tag.get("src")
-        img = _normalize_image_url(raw_img, search_url)
-        if not img:
+
+        price_el = card.select_one(".price, .product-price, .price-current, [itemprop='price'], [data-price]")
+        if not price_el:
             continue
-        title = (img_tag.get("alt") or card.get_text(" ", strip=True))[:180]
+        price = parse_price_mxn(
+            price_el.get("content") or price_el.get("data-price") or price_el.get_text(" ", strip=True)
+        )
+        if price is None or not is_price_within_sanity_band(price, reference_price):
+            continue
+
         score = _score_candidate_title(title, target_name, categoria, marca)
-        candidates.append((score, img))
-
-    if candidates:
-        candidates.sort(key=lambda pair: pair[0], reverse=True)
-        if candidates[0][0] >= 2.0:
-            return candidates[0][1]
-
-    return extract_image_from_jsonld(soup, search_url)
-
-
-def search_image_wikimedia(
-    session: requests.Session,
-    query: str,
-) -> Optional[str]:
-    """Consulta la API abierta de Wikimedia Commons para obtener una foto de hardware."""
-    api_url = (
-        "https://commons.wikimedia.org/w/api.php"
-        f"?action=query&generator=search&gsrnamespace=6&gsrsearch={quote_plus(query)}"
-        "&gsrlimit=5&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=640&format=json"
-    )
-    try:
-        resp = session.get(api_url, headers=API_BOT_HEADERS, timeout=REQUEST_TIMEOUT_SEC)
-        if resp.status_code != 200:
-            return None
-        data = resp.json()
-    except (requests.RequestException, ValueError):
-        return None
-
-    pages = (data.get("query") or {}).get("pages") or {}
-    for page in pages.values():
-        infos = page.get("imageinfo") or []
-        if not infos:
+        if score < 6.0:
             continue
-        info = infos[0]
-        mime = str(info.get("mime") or "").lower()
-        if mime not in ("image/jpeg", "image/png", "image/webp"):
-            continue
-        candidate = info.get("thumburl") or info.get("url")
-        if is_valid_image_url(candidate):
-            return str(candidate)
-    return None
 
+        card_text = card.get_text(" ", strip=True)
+        stock_state = detect_availability_from_value(card_text)
+        href = link_el.get("href") if link_el else ""
+        prod_url = urljoin(search_url, str(href)) if href else ""
 
-def search_image_openverse(
-    session: requests.Session,
-    query: str,
-) -> Optional[str]:
-    """Consulta la API abierta de Openverse como respaldo abierto para fotos de hardware."""
-    api_url = f"https://api.openverse.org/v1/images/?q={quote_plus(query)}&page_size=5"
-    try:
-        resp = session.get(api_url, headers=API_BOT_HEADERS, timeout=REQUEST_TIMEOUT_SEC)
-        if resp.status_code != 200:
-            return None
-        data = resp.json()
-    except (requests.RequestException, ValueError):
-        return None
-
-    for result in data.get("results") or []:
-        candidate = result.get("thumbnail") or result.get("url")
-        if is_valid_image_url(candidate):
-            return str(candidate)
-    return None
-
-
-def search_image_mipc(
-    session: requests.Session,
-    query: str,
-    target_name: str,
-    categoria: str,
-    marca: str,
-) -> Optional[str]:
-    """Busca la fotografía real de hardware en el buscador público de MiPC México (Icecat)."""
-    search_url = f"https://mipc.com.mx/catalogsearch/result/?q={quote_plus(query)}"
-    try:
-        resp = session.get(search_url, headers=BROWSER_HEADERS, timeout=REQUEST_TIMEOUT_SEC)
-        if resp.status_code != 200 or not resp.text:
-            return None
-    except requests.RequestException:
-        return None
-
-    soup = BeautifulSoup(resp.text, "html.parser")
-    candidates: list[tuple[float, str]] = []
-
-    for anchor in soup.select("a.product-item-photo")[:12]:
-        img_tag = anchor.select_one("img.product-image-photo")
-        if not img_tag:
-            continue
-        raw_src = img_tag.get("src") or img_tag.get("srcset") or ""
-        first_url = str(raw_src).split(",")[0].strip().split(" ")[0].split("?")[0]
-        img = _normalize_image_url(first_url, search_url)
-        if not img:
-            continue
-        href = str(anchor.get("href") or "")
-        slug_title = urlparse(href).path.rstrip("/").split("/")[-1].replace(".html", "").replace("-", " ")
-        alt_text = str(img_tag.get("alt") or "").strip()
-        title = alt_text if len(alt_text) > 6 else slug_title
-        score = _score_candidate_title(title, target_name, categoria, marca)
-        candidates.append((score, img))
+        candidates.append(
+            (
+                score,
+                {
+                    "precio": price,
+                    "en_stock": True if stock_state is None else stock_state,
+                    "proveedor": "DDTech",
+                    "url_proveedor": prod_url,
+                },
+            )
+        )
 
     if not candidates:
         return None
-
-    candidates.sort(key=lambda pair: pair[0], reverse=True)
-    if candidates[0][0] >= 2.0:
-        return candidates[0][1]
-    return None
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    return candidates[0][1]
 
 
-def find_product_image_automatically(
+def query_live_supplier_data(
     session: requests.Session,
     item: dict[str, Any],
-) -> Optional[str]:
-    """Cascada de buscadores públicos para obtener la foto real del componente."""
-    target_name = str(item.get("nombre") or "").strip()
+    reference_price: float,
+) -> Optional[dict[str, Any]]:
+    """
+    Estrategia híbrida (Robot automático):
+    - Consulta EXCLUSIVAMENTE DDTech y Cyberpuerta.
+    - Salta siempre cualquier URL de Amazon MX para evitar bloqueos por captcha.
+    1) URL directa de ficha en Cyberpuerta o DDTech (si ya está guardada)
+    2) Búsqueda limpia en Cyberpuerta México
+    3) Búsqueda limpia en DDTech México
+    """
+    direct_candidates = [
+        item.get("url_proveedor"),
+        item.get("url_cyberpuerta"),
+        item.get("url_ddtech"),
+        item.get("url_tienda"),
+    ]
+    for raw_url in direct_candidates:
+        url = str(raw_url or "").strip()
+        if not url or is_amazon_url(url) or not is_supported_auto_supplier_url(url) or is_search_url(url):
+            continue
+        live_price, live_stock = fetch_direct_supplier_url(session, url)
+        if live_price is not None and is_price_within_sanity_band(live_price, reference_price):
+            return {
+                "precio": live_price,
+                "en_stock": True if live_stock is None else live_stock,
+                "proveedor": detect_supplier_name(url),
+                "url_proveedor": url,
+            }
+
+    nombre = str(item.get("nombre") or "").strip()
     categoria = str(item.get("categoria") or "").strip()
     marca = str(item.get("marca") or "").strip()
-    queries = build_clean_search_queries(item)
+    clean_query = clean_model_name(nombre)
+    if not clean_query:
+        return None
 
-    # 1. MiPC México (catálogo público de hardware en MX con fotos Icecat oficiales)
-    for q in queries[:2]:
-        img = search_image_mipc(session, q, target_name, categoria, marca)
-        if img:
-            return img
-        time.sleep(0.25)
+    # Consultar Cyberpuerta primero y DDTech como segundo proveedor automático
+    cp_result = search_price_and_stock_cyberpuerta(
+        session, clean_query, nombre, categoria, marca, reference_price
+    )
+    if cp_result is not None:
+        return cp_result
 
-    # 2. Cyberpuerta México (catálogo de hardware en MX con fotos XL oficiales)
-    for q in queries[:2]:
-        img = search_image_cyberpuerta(session, q, target_name, categoria, marca)
-        if img:
-            return img
-        time.sleep(0.4)
+    time.sleep(0.35)
 
-    # 3. DDTech México (buscador público de hardware en MX)
-    if queries:
-        img = search_image_ddtech(session, queries[0], target_name, categoria, marca)
-        if img:
-            return img
-
-    # 4. Wikimedia Commons (API abierta)
-    if queries:
-        img = search_image_wikimedia(session, queries[0])
-        if img:
-            return img
-
-    # 5. Openverse (API abierta de imágenes)
-    if queries:
-        img = search_image_openverse(session, f"{queries[0]} computer hardware")
-        if img:
-            return img
+    dd_result = search_price_and_stock_ddtech(
+        session, clean_query, nombre, categoria, marca, reference_price
+    )
+    if dd_result is not None:
+        return dd_result
 
     return None
 
 
-def load_cached_images_from_existing_catalog() -> dict[str, str]:
-    """Carga las URLs de imágenes válidas encontradas en ejecuciones anteriores de catalogo.json."""
-    cached: dict[str, str] = {}
-    if not SALIDA_PATH.exists():
-        return cached
-    try:
-        with SALIDA_PATH.open("r", encoding="utf-8") as fh:
-            existing = json.load(fh)
-        for prod in existing.get("productos") or []:
-            pid = str(prod.get("id") or "").strip()
-            img = str(prod.get("imagen_url") or "").strip()
-            if pid and is_valid_image_url(img):
-                cached[pid] = img
-    except (OSError, ValueError, TypeError):
-        return {}
-    return cached
+def load_base_catalog_products() -> list[dict[str, Any]]:
+    """Lee productos desde catalogo.json; si no existe, carga desde productos_fuente.json."""
+    if CATALOGO_PATH.exists():
+        with CATALOGO_PATH.open("r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        if isinstance(data, dict) and isinstance(data.get("productos"), list):
+            return data["productos"]
+        if isinstance(data, list):
+            return data
+
+    if FUENTE_PATH.exists():
+        with FUENTE_PATH.open("r", encoding="utf-8") as fh:
+            source_products = json.load(fh)
+        if isinstance(source_products, list):
+            return source_products
+
+    raise FileNotFoundError("No se encontró catalogo.json ni productos_fuente.json en la raíz del proyecto.")
 
 
-def build_catalog() -> dict[str, Any]:
-    if not FUENTE_PATH.exists():
-        raise FileNotFoundError(f"No se encontró el archivo fuente: {FUENTE_PATH}")
-
-    with FUENTE_PATH.open("r", encoding="utf-8") as fh:
-        source_products = json.load(fh)
-
-    if not isinstance(source_products, list):
-        raise ValueError("productos_fuente.json debe contener una lista JSON de componentes.")
-
-    cached_images = load_cached_images_from_existing_catalog()
-
+def update_catalog(offline_sync_only: bool = False) -> dict[str, Any]:
+    products = load_base_catalog_products()
     session = requests.Session()
-    processed_products: list[dict[str, Any]] = []
-    scraped_count = 0
-    fallback_count = 0
-    images_cached_count = 0
-    images_extracted_count = 0
-    images_searched_count = 0
-
-    for idx, item in enumerate(source_products):
-        prod_id = str(item.get("id") or f"item-{idx + 1}").strip()
-        es_incluido = bool(item.get("es_incluido"))
-        precio_respaldo = float(item.get("precio_respaldo") or 0)
-        if precio_respaldo < 0 or (precio_respaldo == 0 and not es_incluido):
-            raise ValueError(
-                f"El producto '{prod_id}' tiene un precio_respaldo inválido (<= 0)."
-            )
-
-        margen_porcentaje = float(item.get("margen_porcentaje") or 0)
-        url_tienda = str(item.get("url_tienda") or "").strip()
-        url_afiliado = str(item.get("url_afiliado") or url_tienda).strip()
-        manual_imagen_url = str(item.get("imagen_url") or "").strip()
-        cached_imagen_url = cached_images.get(prod_id, "")
-        marca = str(item.get("marca") or "").strip()
-        gama = str(item.get("gama") or "").strip().lower()
-
-        has_known_image = is_valid_image_url(manual_imagen_url) or is_valid_image_url(cached_imagen_url)
-
-        if es_incluido and precio_respaldo == 0:
-            live_price, scraped_image = None, None
-            precio_base = 0.0
-            precio_final = 0
-            fuente_precio = "incluido"
-            fallback_count += 1
-        else:
-            live_price, scraped_image = fetch_store_metadata(
-                session, url_tienda, need_image=(not has_known_image)
-            )
-
-            if live_price is not None and live_price > 0:
-                precio_base = live_price
-                fuente_precio = "tienda"
-                scraped_count += 1
-            else:
-                precio_base = precio_respaldo
-                fuente_precio = "respaldo"
-                fallback_count += 1
-
-            precio_final = int(round(precio_base * (1.0 + margen_porcentaje / 100.0)))
-            if precio_final <= 0:
-                precio_base = precio_respaldo
-                precio_final = max(1, int(round(precio_respaldo * (1.0 + margen_porcentaje / 100.0))))
-                fuente_precio = "respaldo"
-
-        # Resolución priorizada de fotografía real del producto:
-        # 1) Manual en productos_fuente.json
-        # 2) Caché previa en catalogo.json
-        # 3) Extraída directamente de url_tienda (og:image / JSON-LD / DOM)
-        # 4) Buscador público automático por nombre exacto (Cyberpuerta / DDTech / Wikimedia / Openverse)
-        searched_image: Optional[str] = None
-        if is_valid_image_url(manual_imagen_url):
-            imagen_url_final = manual_imagen_url
-        elif is_valid_image_url(cached_imagen_url):
-            imagen_url_final = cached_imagen_url
-            images_cached_count += 1
-        elif is_valid_image_url(scraped_image):
-            imagen_url_final = str(scraped_image)
-            images_extracted_count += 1
-        else:
-            searched_image = find_product_image_automatically(session, item)
-            if is_valid_image_url(searched_image):
-                imagen_url_final = str(searched_image)
-                images_searched_count += 1
-            else:
-                imagen_url_final = ""
-
-        raw_dias = item.get("dias_envio_proveedor")
-        try:
-            dias_envio = int(raw_dias) if raw_dias is not None and int(raw_dias) > 0 else 3
-        except (TypeError, ValueError):
-            dias_envio = 3
-
-        product_entry: dict[str, Any] = {
-            "id": prod_id,
-            "categoria": str(item.get("categoria") or "").strip(),
-            "nombre": str(item.get("nombre") or "").strip(),
-            "marca": marca,
-            "gama": gama,
-            "socket": str(item.get("socket") or "N/A").strip(),
-            "ram_tipo": str(item.get("ram_tipo") or "N/A").strip(),
-            "watts": int(round(float(item.get("watts") or 0))),
-            "dias_envio_proveedor": dias_envio,
-            "precio_base": round(precio_base, 2),
-            "precio_respaldo": round(precio_respaldo, 2),
-            "margen_porcentaje": margen_porcentaje,
-            "precio_final": precio_final,
-            "fuente_precio": fuente_precio,
-            "url_tienda": url_tienda,
-            "url_afiliado": url_afiliado,
-            "imagen_url": imagen_url_final,
-        }
-        if es_incluido:
-            product_entry["es_incluido"] = True
-
-        processed_products.append(product_entry)
-
-        if (live_price is not None) or (scraped_image is not None) or (searched_image is not None):
-            time.sleep(DELAY_BETWEEN_REQUESTS_SEC)
 
     now_utc = datetime.now(timezone.utc)
+    now_iso = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     now_cdmx = now_utc.astimezone(ZoneInfo("America/Mexico_City"))
     fecha_legible = now_cdmx.strftime("%d/%m/%Y %H:%M hrs (CDMX)")
 
-    total_con_foto = sum(1 for p in processed_products if is_valid_image_url(p.get("imagen_url")))
+    updated_products: list[dict[str, Any]] = []
+    updated_from_store = 0
+    kept_previous_price = 0
+    in_stock_count = 0
+    out_of_stock_count = 0
+
+    for idx, item in enumerate(products):
+        entry = dict(item)
+        prod_id = str(entry.get("id") or f"item-{idx + 1}").strip()
+        es_incluido = bool(entry.get("es_incluido"))
+        margen_porcentaje = float(entry.get("margen_porcentaje") or 0)
+
+        prev_cost_raw = (
+            entry.get("precio_costo")
+            if entry.get("precio_costo") is not None
+            else entry.get("precio_base")
+            if entry.get("precio_base") is not None
+            else entry.get("precio_respaldo") or 0
+        )
+        prev_cost = max(0.0, float(prev_cost_raw or 0))
+        prev_stock = False if entry.get("en_stock") is False else True
+
+        if es_incluido and prev_cost == 0:
+            entry["precio_costo"] = 0
+            entry["precio_base"] = 0
+            entry["precio_respaldo"] = 0
+            entry["precio_final"] = 0
+            entry["en_stock"] = True
+            entry["fuente_precio"] = "incluido"
+            entry["fuente_automatica"] = "Incluido"
+            kept_previous_price += 1
+            in_stock_count += 1
+            updated_products.append(entry)
+            continue
+
+        # Garantizar siempre enlaces automáticos limpios de DDTech y Cyberpuerta (nunca Amazon como fuente automática)
+        clean_query = clean_model_name(str(entry.get("nombre") or ""))
+        if clean_query:
+            cp_search_url = f"https://www.cyberpuerta.mx/index.php?cl=search&searchparam={quote(clean_query)}"
+            dd_search_url = build_ddtech_search_url(clean_query)
+            if not entry.get("url_cyberpuerta") or is_amazon_url(str(entry.get("url_cyberpuerta"))):
+                entry["url_cyberpuerta"] = cp_search_url
+            if not entry.get("url_ddtech") or is_amazon_url(str(entry.get("url_ddtech"))):
+                entry["url_ddtech"] = dd_search_url
+            if not entry.get("url_proveedor") or is_amazon_url(str(entry.get("url_proveedor"))):
+                entry["url_proveedor"] = entry["url_cyberpuerta"]
+            if not entry.get("fuente_automatica") or "amazon" in str(entry.get("fuente_automatica")).lower():
+                entry["fuente_automatica"] = "Cyberpuerta / DDTech"
+
+        live_data: Optional[dict[str, Any]] = None
+        if not offline_sync_only:
+            try:
+                live_data = query_live_supplier_data(session, entry, prev_cost)
+            except Exception as exc:
+                print(f"[AVISO] Error consultando {prod_id}: {exc}")
+                live_data = None
+
+        if live_data is not None and live_data.get("precio"):
+            new_cost = int(round(float(live_data["precio"])))
+            new_stock = bool(live_data.get("en_stock", True))
+            supplier_name = str(live_data.get("proveedor") or "Cyberpuerta")
+            supplier_url = str(live_data.get("url_proveedor") or "").strip()
+
+            entry["precio_costo"] = new_cost
+            entry["precio_base"] = new_cost
+            entry["en_stock"] = new_stock
+            entry["fuente_precio"] = supplier_name.lower().replace(" ", "_")
+            entry["fuente_automatica"] = supplier_name
+            entry["ultima_verificacion_iso"] = now_iso
+            if supplier_url and not is_amazon_url(supplier_url):
+                entry["url_proveedor"] = supplier_url
+                if "cyberpuerta" in supplier_url.lower():
+                    entry["url_cyberpuerta"] = supplier_url
+                elif "ddtech" in supplier_url.lower():
+                    entry["url_ddtech"] = supplier_url
+            updated_from_store += 1
+            print(f"[OK] {prod_id}: ${new_cost:,} MXN | stock={'SI' if new_stock else 'NO'} ({supplier_name})")
+        else:
+            # Conservar el precio y stock anteriores si DDTech/Cyberpuerta no respondieron temporalmente
+            preserved_cost = int(round(prev_cost)) if prev_cost == int(prev_cost) else round(prev_cost, 2)
+            entry["precio_costo"] = preserved_cost
+            entry["precio_base"] = preserved_cost
+            entry["en_stock"] = prev_stock
+            if not entry.get("fuente_precio"):
+                entry["fuente_precio"] = "respaldo"
+            kept_previous_price += 1
+
+        final_cost = float(entry["precio_costo"] or 0)
+        entry["precio_final"] = int(round(final_cost * (1.0 + margen_porcentaje / 100.0)))
+
+        if entry["en_stock"]:
+            in_stock_count += 1
+        else:
+            out_of_stock_count += 1
+
+        updated_products.append(entry)
+
+        if not offline_sync_only:
+            time.sleep(DELAY_BETWEEN_REQUESTS_SEC)
+
+    total_con_foto = sum(1 for p in updated_products if is_valid_image_url(p.get("imagen_url")))
 
     return {
-        "actualizado_iso": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "actualizado_iso": now_iso,
         "fecha_actualizacion": fecha_legible,
         "moneda": "MXN",
         "resumen": {
-            "total_productos": len(processed_products),
-            "actualizados_desde_tienda": scraped_count,
-            "con_precio_respaldo": fallback_count,
+            "total_productos": len(updated_products),
+            "actualizados_desde_tienda": updated_from_store,
+            "con_precio_anterior": kept_previous_price,
+            "en_stock": in_stock_count,
+            "sin_stock": out_of_stock_count,
             "imagenes_con_foto": total_con_foto,
-            "imagenes_desde_cache": images_cached_count,
-            "imagenes_extraidas": images_extracted_count,
-            "imagenes_buscadas": images_searched_count,
         },
-        "productos": processed_products,
+        "productos": updated_products,
     }
 
 
 def main() -> None:
-    catalog = build_catalog()
-    with SALIDA_PATH.open("w", encoding="utf-8") as fh:
+    parser = argparse.ArgumentParser(
+        description="Actualiza precios (precio_costo) y stock (en_stock) en catalogo.json desde DDTech/Cyberpuerta."
+    )
+    parser.add_argument(
+        "--sync-schema-only",
+        action="store_true",
+        help="Sincroniza campos precio_costo y en_stock en catalogo.json sin consultar tiendas externas.",
+    )
+    args = parser.parse_args()
+
+    catalog = update_catalog(offline_sync_only=args.sync_schema_only)
+    with CATALOGO_PATH.open("w", encoding="utf-8") as fh:
         json.dump(catalog, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
 
     resumen = catalog["resumen"]
     print(
-        f"catalogo.json generado correctamente ({resumen['total_productos']} productos | "
-        f"tienda: {resumen['actualizados_desde_tienda']} | respaldo: {resumen['con_precio_respaldo']} | "
-        f"fotos reales: {resumen['imagenes_con_foto']}/{resumen['total_productos']} "
-        f"[caché: {resumen['imagenes_desde_cache']}, og:image: {resumen['imagenes_extraidas']}, "
-        f"buscador: {resumen['imagenes_buscadas']}]) — {catalog['fecha_actualizacion']}"
+        f"catalogo.json actualizado ({resumen['total_productos']} productos | "
+        f"actualizados en vivo: {resumen['actualizados_desde_tienda']} | "
+        f"precio conservado: {resumen['con_precio_anterior']} | "
+        f"en stock: {resumen['en_stock']} | sin stock: {resumen['sin_stock']}) — "
+        f"{catalog['fecha_actualizacion']}"
     )
 
 

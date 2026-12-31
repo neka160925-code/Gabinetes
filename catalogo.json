@@ -9,7 +9,9 @@
     "imagenes_con_foto": 88,
     "imagenes_desde_cache": 59,
     "imagenes_extraidas": 0,
-    "imagenes_buscadas": 0
+    "imagenes_buscadas": 0,
+    "en_stock": 88,
+    "sin_stock": 0
   },
   "productos": [
     {
@@ -29,7 +31,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+5500",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+5500",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1354600_d479ca3581b4_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1354600_d479ca3581b4_0.jpg",
+      "precio_costo": 1990,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%205%205500",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%205%205500",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+ryzen+5+5500"
     },
     {
       "id": "cpu-ryzen-5-5600",
@@ -48,7 +56,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+5600",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+5600",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/6/1/61493538.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/6/1/61493538.jpg",
+      "precio_costo": 2690,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%205%205600",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%205%205600",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+ryzen+5+5600"
     },
     {
       "id": "cpu-ryzen-5-5600x",
@@ -67,7 +81,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=%22AMD%20Ryzen%205%205600X%22",
       "url_afiliado": "https://www.amazon.com.mx/s?k=%22AMD%20Ryzen%205%205600X%22",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/L/CP-AMD-100-100000065BOX-1.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/L/CP-AMD-100-100000065BOX-1.jpg",
+      "precio_costo": 2690,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%205%205600X",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%205%205600X",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+ryzen+5+5600x"
     },
     {
       "id": "cpu-ryzen-7-5700x",
@@ -86,7 +106,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=%22AMD%20Ryzen%207%205700X%22",
       "url_afiliado": "https://www.amazon.com.mx/s?k=%22AMD%20Ryzen%207%205700X%22",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100000926WOF-bdcf08.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100000926WOF-bdcf08.jpg",
+      "precio_costo": 3450,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%207%205700X",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%207%205700X",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+ryzen+7+5700x"
     },
     {
       "id": "cpu-intel-i5-12400f",
@@ -105,7 +131,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Intel+Core+i5+12400F",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Intel+Core+i5+12400F",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-INTEL-BX8071512400F-f001ce.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-INTEL-BX8071512400F-f001ce.jpg",
+      "precio_costo": 2350,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Intel%20Core%20i5-12400F",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Intel%20Core%20i5-12400F",
+      "url_ddtech": "https://ddtech.mx/buscar/intel+core+i5-12400f"
     },
     {
       "id": "cpu-intel-i5-14400f",
@@ -124,7 +156,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Intel+Core+i5+14400F",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Intel+Core+i5+14400F",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-INTEL-BX8071514400F-e6b9cf.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-INTEL-BX8071514400F-e6b9cf.jpg",
+      "precio_costo": 3350,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Intel%20Core%20i5-14400F",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Intel%20Core%20i5-14400F",
+      "url_ddtech": "https://ddtech.mx/buscar/intel+core+i5-14400f"
     },
     {
       "id": "cpu-ryzen-5-7600x",
@@ -143,7 +181,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+7600X",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+7600X",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7592658_7d83bae0ad68_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7592658_7d83bae0ad68_0.jpg",
+      "precio_costo": 4250,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%205%207600X",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%205%207600X",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+ryzen+5+7600x"
     },
     {
       "id": "cpu-ryzen-7-7700x",
@@ -162,7 +206,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+7700X",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+7700X",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7595240_093fb2a1c7b3_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7595240_093fb2a1c7b3_0.jpg",
+      "precio_costo": 5650,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%207%207700X",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%207%207700X",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+ryzen+7+7700x"
     },
     {
       "id": "cpu-ryzen-7-7800x3d",
@@ -181,7 +231,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+7800X3D",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+7800X3D",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1549016_145b4f4dcfde_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1549016_145b4f4dcfde_0.jpg",
+      "precio_costo": 7650,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%207%207800X3D",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%207%207800X3D",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+ryzen+7+7800x3d"
     },
     {
       "id": "cpu-ryzen-5-9600x",
@@ -200,7 +256,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+9600X",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+9600X",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100001405WOF-ff2249.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100001405WOF-ff2249.jpg",
+      "precio_costo": 4850,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%205%209600X",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%205%209600X",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+ryzen+5+9600x"
     },
     {
       "id": "cpu-ryzen-7-9700x",
@@ -219,7 +281,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+9700X",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+9700X",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100001404WOF-be3139.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100001404WOF-be3139.jpg",
+      "precio_costo": 6450,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%207%209700X",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%207%209700X",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+ryzen+7+9700x"
     },
     {
       "id": "cpu-ryzen-7-9800x3d",
@@ -238,7 +306,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+9800X3D",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+9800X3D",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100001084WOF-9a1913.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100001084WOF-9a1913.jpg",
+      "precio_costo": 9800,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%207%209800X3D",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%207%209800X3D",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+ryzen+7+9800x3d"
     },
     {
       "id": "cpu-ryzen-9-9900x",
@@ -257,7 +331,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+9+9900X",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+9+9900X",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100000662WOF-1b7b10.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100000662WOF-1b7b10.jpg",
+      "precio_costo": 8900,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%209%209900X",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%209%209900X",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+ryzen+9+9900x"
     },
     {
       "id": "cpu-ryzen-9-9950x",
@@ -276,7 +356,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+9+9950X",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+9+9950X",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100001277WOF-1b7b10.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100001277WOF-1b7b10.jpg",
+      "precio_costo": 12400,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%209%209950X",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Ryzen%209%209950X",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+ryzen+9+9950x"
     },
     {
       "id": "cpu-intel-ultra-5-245k",
@@ -295,7 +381,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Intel+Core+Ultra+5+245K",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Intel+Core+Ultra+5+245K",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-INTEL-BX80768245K-27d259.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-INTEL-BX80768245K-27d259.jpg",
+      "precio_costo": 5600,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Intel%20Core%20Ultra%205%20245K",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Intel%20Core%20Ultra%205%20245K",
+      "url_ddtech": "https://ddtech.mx/buscar/intel+core+ultra+5+245k"
     },
     {
       "id": "cpu-intel-ultra-7-265k",
@@ -314,7 +406,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Intel+Core+Ultra+7+265K",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Intel+Core+Ultra+7+265K",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-INTEL-BX80768265K-72840d.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-INTEL-BX80768265K-72840d.jpg",
+      "precio_costo": 7600,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Intel%20Core%20Ultra%207%20265K",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Intel%20Core%20Ultra%207%20265K",
+      "url_ddtech": "https://ddtech.mx/buscar/intel+core+ultra+7+265k"
     },
     {
       "id": "cpu-intel-ultra-9-285k",
@@ -333,7 +431,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Intel+Core+Ultra+9+285K",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Intel+Core+Ultra+9+285K",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-INTEL-BX80768285K-c01f8c.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-INTEL-BX80768285K-c01f8c.jpg",
+      "precio_costo": 11500,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Intel%20Core%20Ultra%209%20285K",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Intel%20Core%20Ultra%209%20285K",
+      "url_ddtech": "https://ddtech.mx/buscar/intel+core+ultra+9+285k"
     },
     {
       "id": "mobo-gigabyte-b550m-ds3h-ac",
@@ -352,7 +456,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Gigabyte+B550M+DS3H+AC+WiFi",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Gigabyte+B550M+DS3H+AC+WiFi",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6912206_9e4764606dee_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6912206_9e4764606dee_0.jpg",
+      "precio_costo": 1950,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Gigabyte%20B550M%20DS3H%20AC%20WiFi%20Micro-ATX",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Gigabyte%20B550M%20DS3H%20AC%20WiFi%20Micro-ATX",
+      "url_ddtech": "https://ddtech.mx/buscar/gigabyte+b550m+ds3h+ac+wifi+micro-atx"
     },
     {
       "id": "mobo-asus-tuf-b550-plus-wifi2",
@@ -371,7 +481,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=ASUS+TUF+Gaming+B550-Plus+WiFi+II",
       "url_afiliado": "https://www.amazon.com.mx/s?k=ASUS+TUF+Gaming+B550-Plus+WiFi+II",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_4765412_caece5c154c4_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_4765412_caece5c154c4_0.jpg",
+      "precio_costo": 2850,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=ASUS%20TUF%20Gaming%20B550-Plus%20WiFi%20II%20ATX",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=ASUS%20TUF%20Gaming%20B550-Plus%20WiFi%20II%20ATX",
+      "url_ddtech": "https://ddtech.mx/buscar/asus+tuf+gaming+b550-plus+wifi+ii+atx"
     },
     {
       "id": "mobo-msi-pro-b760m-p-ddr4",
@@ -390,7 +506,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=MSI+PRO+B760M-P+DDR4",
       "url_afiliado": "https://www.amazon.com.mx/s?k=MSI+PRO+B760M-P+DDR4",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1212311_20d65953c4e9_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1212311_20d65953c4e9_0.jpg",
+      "precio_costo": 2190,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=MSI%20PRO%20B760M-P%20DDR4%20Micro-ATX",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=MSI%20PRO%20B760M-P%20DDR4%20Micro-ATX",
+      "url_ddtech": "https://ddtech.mx/buscar/msi+pro+b760m-p+ddr4+micro-atx"
     },
     {
       "id": "mobo-asus-prime-b760m-a-wifi-ddr5",
@@ -409,7 +531,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=ASUS+Prime+B760M-A+WiFi+DDR5",
       "url_afiliado": "https://www.amazon.com.mx/s?k=ASUS+Prime+B760M-A+WiFi+DDR5",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7360378_9be2d3899488_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7360378_9be2d3899488_0.jpg",
+      "precio_costo": 3150,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=ASUS%20Prime%20B760M-A%20WiFi%20DDR5%20Micro-ATX",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=ASUS%20Prime%20B760M-A%20WiFi%20DDR5%20Micro-ATX",
+      "url_ddtech": "https://ddtech.mx/buscar/asus+prime+b760m-a+wifi+ddr5+micro-atx"
     },
     {
       "id": "mobo-msi-pro-b650m-p",
@@ -428,7 +556,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=MSI+PRO+B650M-P",
       "url_afiliado": "https://www.amazon.com.mx/s?k=MSI+PRO+B650M-P",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1544135_3f4c3fd00a8a_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1544135_3f4c3fd00a8a_0.jpg",
+      "precio_costo": 3400,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=MSI%20PRO%20B650M-P%20Micro-ATX%20AM5",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=MSI%20PRO%20B650M-P%20Micro-ATX%20AM5",
+      "url_ddtech": "https://ddtech.mx/buscar/msi+pro+b650m-p+micro-atx+am5"
     },
     {
       "id": "mobo-gigabyte-b650-eagle-ax",
@@ -447,7 +581,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Gigabyte+B650+EAGLE+AX+WiFi",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Gigabyte+B650+EAGLE+AX+WiFi",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6866840_ebf35ec93138_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6866840_ebf35ec93138_0.jpg",
+      "precio_costo": 3650,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Gigabyte%20B650%20EAGLE%20AX%20WiFi%20ATX%20AM5",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Gigabyte%20B650%20EAGLE%20AX%20WiFi%20ATX%20AM5",
+      "url_ddtech": "https://ddtech.mx/buscar/gigabyte+b650+eagle+ax+wifi+atx+am5"
     },
     {
       "id": "mobo-msi-mag-b650-tomahawk-wifi",
@@ -466,7 +606,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=MSI+MAG+B650+TOMAHAWK+WiFi",
       "url_afiliado": "https://www.amazon.com.mx/s?k=MSI+MAG+B650+TOMAHAWK+WiFi",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-MSI-MAGB650TOMAHAWKWIFI-2f200e.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-MSI-MAGB650TOMAHAWKWIFI-2f200e.jpg",
+      "precio_costo": 4250,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=MSI%20MAG%20B650%20TOMAHAWK%20WiFi",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=MSI%20MAG%20B650%20TOMAHAWK%20WiFi",
+      "url_ddtech": "https://ddtech.mx/buscar/msi+mag+b650+tomahawk+wifi"
     },
     {
       "id": "mobo-asus-tuf-x870-plus-wifi",
@@ -485,7 +631,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=ASUS+TUF+Gaming+X870-PLUS+WiFi",
       "url_afiliado": "https://www.amazon.com.mx/s?k=ASUS+TUF+Gaming+X870-PLUS+WiFi",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-ASUS-90MB1IU0-MVAAY0-c36035.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-ASUS-90MB1IU0-MVAAY0-c36035.jpg",
+      "precio_costo": 5800,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=ASUS%20TUF%20Gaming%20X870-PLUS%20WiFi",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=ASUS%20TUF%20Gaming%20X870-PLUS%20WiFi",
+      "url_ddtech": "https://ddtech.mx/buscar/asus+tuf+gaming+x870-plus+wifi"
     },
     {
       "id": "mobo-gigabyte-x870-aorus-elite-wifi7",
@@ -504,7 +656,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Gigabyte+X870+AORUS+ELITE+WiFi7",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Gigabyte+X870+AORUS+ELITE+WiFi7",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AORUS-X870AORUSELITEWIFI7-673d1e.png"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AORUS-X870AORUSELITEWIFI7-673d1e.png",
+      "precio_costo": 5650,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Gigabyte%20X870%20AORUS%20ELITE%20WiFi7",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Gigabyte%20X870%20AORUS%20ELITE%20WiFi7",
+      "url_ddtech": "https://ddtech.mx/buscar/gigabyte+x870+aorus+elite+wifi7"
     },
     {
       "id": "mobo-asus-prime-b860m-a-wifi",
@@ -523,7 +681,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=ASUS+Prime+B860M-A+WiFi+LGA1851",
       "url_afiliado": "https://www.amazon.com.mx/s?k=ASUS+Prime+B860M-A+WiFi+LGA1851",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-ASUS-90MB1JY0-M0EAY0-bf5676.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-ASUS-90MB1JY0-M0EAY0-bf5676.jpg",
+      "precio_costo": 3800,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=ASUS%20Prime%20B860M-A%20WiFi",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=ASUS%20Prime%20B860M-A%20WiFi",
+      "url_ddtech": "https://ddtech.mx/buscar/asus+prime+b860m-a+wifi"
     },
     {
       "id": "mobo-msi-pro-z890-p-wifi",
@@ -542,7 +706,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=MSI+PRO+Z890-P+WiFi+LGA1851",
       "url_afiliado": "https://www.amazon.com.mx/s?k=MSI+PRO+Z890-P+WiFi+LGA1851",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-MSI-PROZ890-PWIFI-45a517.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-MSI-PROZ890-PWIFI-45a517.jpg",
+      "precio_costo": 5100,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=MSI%20PRO%20Z890-P%20WiFi",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=MSI%20PRO%20Z890-P%20WiFi",
+      "url_ddtech": "https://ddtech.mx/buscar/msi+pro+z890-p+wifi"
     },
     {
       "id": "mobo-gigabyte-z890-aorus-elite-wifi7",
@@ -561,7 +731,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Gigabyte+Z890+AORUS+ELITE+WiFi7",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Gigabyte+Z890+AORUS+ELITE+WiFi7",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AORUS-Z890AORUSELITEWIFI7-01dec8.png"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AORUS-Z890AORUSELITEWIFI7-01dec8.png",
+      "precio_costo": 6200,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Gigabyte%20Z890%20AORUS%20ELITE%20WiFi7",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Gigabyte%20Z890%20AORUS%20ELITE%20WiFi7",
+      "url_ddtech": "https://ddtech.mx/buscar/gigabyte+z890+aorus+elite+wifi7"
     },
     {
       "id": "ram-kingston-fury-16gb-ddr4",
@@ -580,7 +756,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Kingston+Fury+Beast+16GB+DDR4+3200",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Kingston+Fury+Beast+16GB+DDR4+3200",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_5371244_29069204bed1_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_5371244_29069204bed1_0.jpg",
+      "precio_costo": 2450,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Kingston%20Fury%20Beast%2016GB%20DDR4%203200MHz",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Kingston%20Fury%20Beast%2016GB%20DDR4%203200MHz",
+      "url_ddtech": "https://ddtech.mx/buscar/kingston+fury+beast+16gb+ddr4+3200mhz"
     },
     {
       "id": "ram-corsair-lpx-32gb-ddr4",
@@ -599,7 +781,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+LPX+32GB+DDR4+3200",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+LPX+32GB+DDR4+3200",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1210147_0c0a857644d6_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1210147_0c0a857644d6_0.jpg",
+      "precio_costo": 4600,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20Vengeance%20LPX%2032GB%20DDR4%203200MHz",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20Vengeance%20LPX%2032GB%20DDR4%203200MHz",
+      "url_ddtech": "https://ddtech.mx/buscar/corsair+vengeance+lpx+32gb+ddr4+3200mhz"
     },
     {
       "id": "ram-corsair-vengeance-16gb-ddr5",
@@ -618,7 +806,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+16GB+DDR5+5200",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+16GB+DDR5+5200",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1213132_a368d33b2574_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1213132_a368d33b2574_0.jpg",
+      "precio_costo": 2850,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20Vengeance%2016GB%20DDR5%205200MHz",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20Vengeance%2016GB%20DDR5%205200MHz",
+      "url_ddtech": "https://ddtech.mx/buscar/corsair+vengeance+16gb+ddr5+5200mhz"
     },
     {
       "id": "ram-kingston-fury-32gb-ddr5",
@@ -637,7 +831,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Kingston+Fury+Beast+32GB+DDR5+5600",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Kingston+Fury+Beast+32GB+DDR5+5600",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_5371270_442f1a24b015_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_5371270_442f1a24b015_0.jpg",
+      "precio_costo": 5150,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Kingston%20Fury%20Beast%2032GB%20DDR5%205600MHz",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Kingston%20Fury%20Beast%2032GB%20DDR5%205600MHz",
+      "url_ddtech": "https://ddtech.mx/buscar/kingston+fury+beast+32gb+ddr5+5600mhz"
     },
     {
       "id": "ram-xpg-lancer-rgb-32gb-ddr5",
@@ -656,7 +856,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=XPG+Lancer+RGB+32GB+DDR5+6000",
       "url_afiliado": "https://www.amazon.com.mx/s?k=XPG+Lancer+RGB+32GB+DDR5+6000",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/x/p/xpg-ax5u6000c3032gslabrwh_2.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/x/p/xpg-ax5u6000c3032gslabrwh_2.jpg",
+      "precio_costo": 5300,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=XPG%20Lancer%20RGB%2032GB%20DDR5%206000MHz",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=XPG%20Lancer%20RGB%2032GB%20DDR5%206000MHz",
+      "url_ddtech": "https://ddtech.mx/buscar/xpg+lancer+rgb+32gb+ddr5+6000mhz"
     },
     {
       "id": "ram-corsair-vengeance-64gb-ddr5",
@@ -675,7 +881,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+64GB+DDR5+6000",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+64GB+DDR5+6000",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1213132_a368d33b2574_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1213132_a368d33b2574_0.jpg",
+      "precio_costo": 9800,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20Vengeance%2064GB%20DDR5%206000MHz",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20Vengeance%2064GB%20DDR5%206000MHz",
+      "url_ddtech": "https://ddtech.mx/buscar/corsair+vengeance+64gb+ddr5+6000mhz"
     },
     {
       "id": "ram-corsair-vengeance-rgb-32gb-6000-cl30",
@@ -694,7 +906,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+RGB+32GB+DDR5+6000+CL30",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+RGB+32GB+DDR5+6000+CL30",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-CORSAIR-CMH64GX5M2B6000C30-8e488a.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-CORSAIR-CMH64GX5M2B6000C30-8e488a.jpg",
+      "precio_costo": 5490,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20Vengeance%20RGB%2032GB%206000MHz%20CL30",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20Vengeance%20RGB%2032GB%206000MHz%20CL30",
+      "url_ddtech": "https://ddtech.mx/buscar/corsair+vengeance+rgb+32gb+6000mhz+cl30"
     },
     {
       "id": "ram-kingston-fury-beast-64gb-6000-ddr5",
@@ -713,7 +931,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Kingston+Fury+Beast+64GB+DDR5+6000",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Kingston+Fury+Beast+64GB+DDR5+6000",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-KINGSTON-KF560C30BBEK2-64-688570.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-KINGSTON-KF560C30BBEK2-64-688570.jpg",
+      "precio_costo": 9800,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Kingston%20Fury%20Beast%2064GB%20DDR5%206000MHz",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Kingston%20Fury%20Beast%2064GB%20DDR5%206000MHz",
+      "url_ddtech": "https://ddtech.mx/buscar/kingston+fury+beast+64gb+ddr5+6000mhz"
     },
     {
       "id": "gpu-rx-9050-8gb",
@@ -732,7 +956,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9050+8GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9050+8GB",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-XFX-RX-76PSWFTFY-3bd6e0.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-XFX-RX-76PSWFTFY-3bd6e0.jpg",
+      "precio_costo": 5600,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Radeon%20RX%209050%208GB%20GDDR6",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Radeon%20RX%209050%208GB%20GDDR6",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+radeon+rx+9050+8gb+gddr6"
     },
     {
       "id": "gpu-rtx-5050-8gb",
@@ -751,7 +981,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5050+8GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5050+8GB",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/1/7166841_1_9ff5b4fe533ec965f764e0dcb164b07cac98c386.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/1/7166841_1_9ff5b4fe533ec965f764e0dcb164b07cac98c386.jpg",
+      "precio_costo": 6400,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=NVIDIA%20GeForce%20RTX%205050%208GB%20GDDR6",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=NVIDIA%20GeForce%20RTX%205050%208GB%20GDDR6",
+      "url_ddtech": "https://ddtech.mx/buscar/nvidia+geforce+rtx+5050+8gb+gddr6"
     },
     {
       "id": "gpu-rtx-5060-8gb",
@@ -770,7 +1006,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5060+8GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5060+8GB",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/0/7000275_1_c2b95957f5abe2295eaca9a63b6b6ae4533b83a4.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/0/7000275_1_c2b95957f5abe2295eaca9a63b6b6ae4533b83a4.jpg",
+      "precio_costo": 7600,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=NVIDIA%20GeForce%20RTX%205060%208GB%20GDDR7",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=NVIDIA%20GeForce%20RTX%205060%208GB%20GDDR7",
+      "url_ddtech": "https://ddtech.mx/buscar/nvidia+geforce+rtx+5060+8gb+gddr7"
     },
     {
       "id": "gpu-rx-9060-xt-16gb",
@@ -789,7 +1031,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9060+XT+16GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9060+XT+16GB",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-XFX-RX-96TS316B7-09b8e5.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-XFX-RX-96TS316B7-09b8e5.jpg",
+      "precio_costo": 7900,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Radeon%20RX%209060%20XT%2016GB%20GDDR6",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Radeon%20RX%209060%20XT%2016GB%20GDDR6",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+radeon+rx+9060+xt+16gb+gddr6"
     },
     {
       "id": "gpu-rtx-5060-ti-16gb",
@@ -808,7 +1056,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5060+Ti+16GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5060+Ti+16GB",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6839229_7de37366f2e2_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6839229_7de37366f2e2_0.jpg",
+      "precio_costo": 10500,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=NVIDIA%20GeForce%20RTX%205060%20Ti%2016GB%20GDDR7",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=NVIDIA%20GeForce%20RTX%205060%20Ti%2016GB%20GDDR7",
+      "url_ddtech": "https://ddtech.mx/buscar/nvidia+geforce+rtx+5060+ti+16gb+gddr7"
     },
     {
       "id": "gpu-rtx-5070-12gb",
@@ -827,7 +1081,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5070+12GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5070+12GB",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6790479_d364ddb3aef3_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6790479_d364ddb3aef3_0.jpg",
+      "precio_costo": 13800,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=NVIDIA%20GeForce%20RTX%205070%2012GB%20GDDR7",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=NVIDIA%20GeForce%20RTX%205070%2012GB%20GDDR7",
+      "url_ddtech": "https://ddtech.mx/buscar/nvidia+geforce+rtx+5070+12gb+gddr7"
     },
     {
       "id": "gpu-rx-9070-xt-16gb",
@@ -846,7 +1106,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9070+XT+16GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9070+XT+16GB",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/6/2/6234148_1_d8fbcd86d59a57e1eeb201242078bd326e5d16eb.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/6/2/6234148_1_d8fbcd86d59a57e1eeb201242078bd326e5d16eb.jpg",
+      "precio_costo": 15400,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Radeon%20RX%209070%20XT%2016GB%20GDDR6",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=AMD%20Radeon%20RX%209070%20XT%2016GB%20GDDR6",
+      "url_ddtech": "https://ddtech.mx/buscar/amd+radeon+rx+9070+xt+16gb+gddr6"
     },
     {
       "id": "ssd-kingston-nv3-500gb",
@@ -865,7 +1131,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Kingston+NV3+500GB+NVMe",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Kingston+NV3+500GB+NVMe",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6816034_6be298fc47a6_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6816034_6be298fc47a6_0.jpg",
+      "precio_costo": 1250,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Kingston%20NV3%20500GB%20SSD%20M.2%20PCIe%204.0%20NVMe",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Kingston%20NV3%20500GB%20SSD%20M.2%20PCIe%204.0%20NVMe",
+      "url_ddtech": "https://ddtech.mx/buscar/kingston+nv3+500gb+ssd+m2+pcie+40+nvme"
     },
     {
       "id": "ssd-kingston-nv3-1tb",
@@ -884,7 +1156,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Kingston+NV3+1TB+NVMe",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Kingston+NV3+1TB+NVMe",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6816032_73e8c1602fa5_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6816032_73e8c1602fa5_0.jpg",
+      "precio_costo": 2150,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Kingston%20NV3%201TB%20SSD%20M.2%20PCIe%204.0%20NVMe",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Kingston%20NV3%201TB%20SSD%20M.2%20PCIe%204.0%20NVMe",
+      "url_ddtech": "https://ddtech.mx/buscar/kingston+nv3+1tb+ssd+m2+pcie+40+nvme"
     },
     {
       "id": "ssd-wd-black-sn770-1tb",
@@ -903,7 +1181,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=WD+Black+SN770+1TB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=WD+Black+SN770+1TB",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/8/5/85864046_1.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/8/5/85864046_1.jpg",
+      "precio_costo": 2350,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=WD%20Black%20SN770%201TB%20SSD%20M.2%20PCIe%204.0%20NVMe",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=WD%20Black%20SN770%201TB%20SSD%20M.2%20PCIe%204.0%20NVMe",
+      "url_ddtech": "https://ddtech.mx/buscar/wd+black+sn770+1tb+ssd+m2+pcie+40+nvme"
     },
     {
       "id": "ssd-kingston-fury-renegade-2tb",
@@ -922,7 +1206,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Kingston+Fury+Renegade+2TB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Kingston+Fury+Renegade+2TB",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_5371248_39cb02d5774f_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_5371248_39cb02d5774f_0.jpg",
+      "precio_costo": 3950,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Kingston%20Fury%20Renegade%202TB%20SSD%20M.2%20PCIe%204.0%20NVMe",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Kingston%20Fury%20Renegade%202TB%20SSD%20M.2%20PCIe%204.0%20NVMe",
+      "url_ddtech": "https://ddtech.mx/buscar/kingston+fury+renegade+2tb+ssd+m2+pcie+40+nvme"
     },
     {
       "id": "ssd-samsung-990-pro-2tb",
@@ -941,7 +1231,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Samsung+990+PRO+2TB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Samsung+990+PRO+2TB",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/1/5/1584906_1_ee5e81710403645d3f0e6e91bd10de77a1239658.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/1/5/1584906_1_ee5e81710403645d3f0e6e91bd10de77a1239658.jpg",
+      "precio_costo": 4250,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Samsung%20990%20PRO%202TB%20SSD%20M.2%20PCIe%204.0%20NVMe",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Samsung%20990%20PRO%202TB%20SSD%20M.2%20PCIe%204.0%20NVMe",
+      "url_ddtech": "https://ddtech.mx/buscar/samsung+990+pro+2tb+ssd+m2+pcie+40+nvme"
     },
     {
       "id": "psu-xpg-pylon-550w",
@@ -960,7 +1256,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=XPG+Pylon+550W+80+Bronze",
       "url_afiliado": "https://www.amazon.com.mx/s?k=XPG+Pylon+550W+80+Bronze",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_16378_ea9e28dae395_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_16378_ea9e28dae395_0.jpg",
+      "precio_costo": 1150,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=XPG%20Pylon%20550W%2080%2B%20Bronze",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=XPG%20Pylon%20550W%2080%2B%20Bronze",
+      "url_ddtech": "https://ddtech.mx/buscar/xpg+pylon+550w+80+bronze"
     },
     {
       "id": "psu-msi-mag-a650bn-650w",
@@ -979,7 +1281,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=MSI+MAG+A650BN+650W",
       "url_afiliado": "https://www.amazon.com.mx/s?k=MSI+MAG+A650BN+650W",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/m/s/msi-magbn65a-1.png"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/m/s/msi-magbn65a-1.png",
+      "precio_costo": 1450,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=MSI%20MAG%20A650BN%20650W%2080%2B%20Bronze",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=MSI%20MAG%20A650BN%20650W%2080%2B%20Bronze",
+      "url_ddtech": "https://ddtech.mx/buscar/msi+mag+a650bn+650w+80+bronze"
     },
     {
       "id": "psu-xpg-pylon-750w",
@@ -998,7 +1306,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=XPG+Pylon+750W+80+Bronze",
       "url_afiliado": "https://www.amazon.com.mx/s?k=XPG+Pylon+750W+80+Bronze",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_988188_a77f5deee644_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_988188_a77f5deee644_0.jpg",
+      "precio_costo": 1690,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=XPG%20Pylon%20750W%2080%2B%20Bronze",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=XPG%20Pylon%20750W%2080%2B%20Bronze",
+      "url_ddtech": "https://ddtech.mx/buscar/xpg+pylon+750w+80+bronze"
     },
     {
       "id": "psu-corsair-rm750e-750w",
@@ -1017,7 +1331,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+RM750e+750W+Gold",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+RM750e+750W+Gold",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_3296849_9b46b331f20a_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_3296849_9b46b331f20a_0.jpg",
+      "precio_costo": 2250,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20RM750e%20750W%2080%2B%20Gold%20Modular%20ATX%203.1",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20RM750e%20750W%2080%2B%20Gold%20Modular%20ATX%203.1",
+      "url_ddtech": "https://ddtech.mx/buscar/corsair+rm750e+750w+80+gold+modular+atx+31"
     },
     {
       "id": "psu-xpg-core-reactor-ii-850w",
@@ -1036,7 +1356,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=XPG+Core+Reactor+II+850W+Gold",
       "url_afiliado": "https://www.amazon.com.mx/s?k=XPG+Core+Reactor+II+850W+Gold",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7595590_539d862c85c7_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7595590_539d862c85c7_0.jpg",
+      "precio_costo": 2790,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=XPG%20Core%20Reactor%20II%20850W%2080%2B%20Gold%20Modular",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=XPG%20Core%20Reactor%20II%20850W%2080%2B%20Gold%20Modular",
+      "url_ddtech": "https://ddtech.mx/buscar/xpg+core+reactor+ii+850w+80+gold+modular"
     },
     {
       "id": "psu-corsair-rm1000e-1000w",
@@ -1055,7 +1381,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+RM1000e+1000W+Gold",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+RM1000e+1000W+Gold",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1411764_b2ef1af9e387_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1411764_b2ef1af9e387_0.jpg",
+      "precio_costo": 3400,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20RM1000e%201000W%2080%2B%20Gold%20Modular%20ATX%203.1",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20RM1000e%201000W%2080%2B%20Gold%20Modular%20ATX%203.1",
+      "url_ddtech": "https://ddtech.mx/buscar/corsair+rm1000e+1000w+80+gold+modular+atx+31"
     },
     {
       "id": "psu-msi-mag-a850gl-pcie5-850w",
@@ -1074,7 +1406,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=MSI+MAG+A850GL+PCIE5+850W",
       "url_afiliado": "https://www.amazon.com.mx/s?k=MSI+MAG+A850GL+PCIE5+850W",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-MSI-MAGA850GLPCIE5-72954d.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-MSI-MAGA850GLPCIE5-72954d.jpg",
+      "precio_costo": 2650,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=MSI%20MAG%20A850GL%20PCIe5%20850W%2080%2B%20Gold%20Modular",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=MSI%20MAG%20A850GL%20PCIe5%20850W%2080%2B%20Gold%20Modular",
+      "url_ddtech": "https://ddtech.mx/buscar/msi+mag+a850gl+pcie5+850w+80+gold+modular"
     },
     {
       "id": "psu-corsair-rm1000e-1000w-atx31",
@@ -1093,7 +1431,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+RM1000e+1000W+ATX+3.1",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+RM1000e+1000W+ATX+3.1",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-CORSAIR-CP-9020297-NA-620c67.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-CORSAIR-CP-9020297-NA-620c67.jpg",
+      "precio_costo": 3400,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20RM1000e%201000W%2080%2B%20Gold%20ATX%203.1",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%20RM1000e%201000W%2080%2B%20Gold%20ATX%203.1",
+      "url_ddtech": "https://ddtech.mx/buscar/corsair+rm1000e+1000w+80+gold+atx+31"
     },
     {
       "id": "case-yeyian-hussar-plus",
@@ -1112,7 +1456,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Yeyian+Hussar+Plus",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Yeyian+Hussar+Plus",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1864562_2588aed2ca62_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1864562_2588aed2ca62_0.jpg",
+      "precio_costo": 1100,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Yeyian%20Hussar%20Plus%20Negro%20Mesh%20Vidrio%20Templado",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Yeyian%20Hussar%20Plus%20Negro%20Mesh%20Vidrio%20Templado",
+      "url_ddtech": "https://ddtech.mx/buscar/yeyian+hussar+plus+negro+mesh+vidrio+templado"
     },
     {
       "id": "case-xpg-valor-air",
@@ -1131,7 +1481,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=XPG+Valor+Air+Negro",
       "url_afiliado": "https://www.amazon.com.mx/s?k=XPG+Valor+Air+Negro",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7593088_6ec26548c330_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7593088_6ec26548c330_0.jpg",
+      "precio_costo": 1290,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=XPG%20Valor%20Air%20Negro",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=XPG%20Valor%20Air%20Negro",
+      "url_ddtech": "https://ddtech.mx/buscar/xpg+valor+air+negro"
     },
     {
       "id": "case-cougar-duoface-pro-rgb",
@@ -1150,7 +1506,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Cougar+Duoface+Pro+RGB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Cougar+Duoface+Pro+RGB",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/7/77601782.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/7/77601782.jpg",
+      "precio_costo": 1790,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Cougar%20Duoface%20Pro%20RGB%20Negro%20Vidrio%20Templado",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Cougar%20Duoface%20Pro%20RGB%20Negro%20Vidrio%20Templado",
+      "url_ddtech": "https://ddtech.mx/buscar/cougar+duoface+pro+rgb+negro+vidrio+templado"
     },
     {
       "id": "case-corsair-4000d-airflow",
@@ -1169,7 +1531,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+4000D+Airflow+Negro",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+4000D+Airflow+Negro",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/5/3/5346448_1_0192cda370d22fafb32e2e23035fd490044347a2.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/5/3/5346448_1_0192cda370d22fafb32e2e23035fd490044347a2.jpg",
+      "precio_costo": 1950,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%204000D%20Airflow%20Negro%20Vidrio%20Templado",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%204000D%20Airflow%20Negro%20Vidrio%20Templado",
+      "url_ddtech": "https://ddtech.mx/buscar/corsair+4000d+airflow+negro+vidrio+templado"
     },
     {
       "id": "case-nzxt-h5-flow-rgb",
@@ -1188,7 +1556,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NZXT+H5+Flow+RGB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NZXT+H5+Flow+RGB",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/0/7000209_1_fffec21a06adadfebf9454eb66ed55e325068f5c.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/0/7000209_1_fffec21a06adadfebf9454eb66ed55e325068f5c.jpg",
+      "precio_costo": 2190,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=NZXT%20H5%20Flow%20RGB%20Negro%20Vidrio%20Templado",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=NZXT%20H5%20Flow%20RGB%20Negro%20Vidrio%20Templado",
+      "url_ddtech": "https://ddtech.mx/buscar/nzxt+h5+flow+rgb+negro+vidrio+templado"
     },
     {
       "id": "case-lian-li-lancool-216",
@@ -1207,7 +1581,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Lian+Li+Lancool+216",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Lian+Li+Lancool+216",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/0/7000256_1_c65bc93d3eb551db969ae794121867e88132ffac.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/0/7000256_1_c65bc93d3eb551db969ae794121867e88132ffac.jpg",
+      "precio_costo": 2350,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Lian%20Li%20Lancool%20216%20Negro%20Airflow%20ATX",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Lian%20Li%20Lancool%20216%20Negro%20Airflow%20ATX",
+      "url_ddtech": "https://ddtech.mx/buscar/lian+li+lancool+216+negro+airflow+atx"
     },
     {
       "id": "case-nzxt-h7-flow-rgb",
@@ -1226,7 +1606,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NZXT+H7+Flow+RGB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NZXT+H7+Flow+RGB",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-NZXT-CM-H72FB-R1-1faa25.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-NZXT-CM-H72FB-R1-1faa25.jpg",
+      "precio_costo": 2790,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=NZXT%20H7%20Flow%20RGB",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=NZXT%20H7%20Flow%20RGB",
+      "url_ddtech": "https://ddtech.mx/buscar/nzxt+h7+flow+rgb"
     },
     {
       "id": "case-corsair-5000d-airflow",
@@ -1245,7 +1631,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+5000D+Airflow+Negro",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+5000D+Airflow+Negro",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-CORSAIR-CC-9011210-WW-11.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-CORSAIR-CC-9011210-WW-11.jpg",
+      "precio_costo": 2650,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%205000D%20Airflow%20Negro",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Corsair%205000D%20Airflow%20Negro",
+      "url_ddtech": "https://ddtech.mx/buscar/corsair+5000d+airflow+negro"
     },
     {
       "id": "case-lian-li-o11-dynamic-evo",
@@ -1264,7 +1656,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Lian+Li+O11+Dynamic+EVO",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Lian+Li+O11+Dynamic+EVO",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-LIANLI-O11DERGBX-24057e.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-LIANLI-O11DERGBX-24057e.jpg",
+      "precio_costo": 2950,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Lian%20Li%20O11%20Vision%20Dynamic%20EVO",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Lian%20Li%20O11%20Vision%20Dynamic%20EVO",
+      "url_ddtech": "https://ddtech.mx/buscar/lian+li+o11+vision+dynamic+evo"
     },
     {
       "id": "case-asus-tuf-gt302-argb",
@@ -1283,7 +1681,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=ASUS+TUF+Gaming+GT302+ARGB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=ASUS+TUF+Gaming+GT302+ARGB",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-ASUS-GT302ARGBFANSBLK-cfbd22.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-ASUS-GT302ARGBFANSBLK-cfbd22.jpg",
+      "precio_costo": 2850,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=ASUS%20TUF%20Gaming%20GT302%20ARGB",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=ASUS%20TUF%20Gaming%20GT302%20ARGB",
+      "url_ddtech": "https://ddtech.mx/buscar/asus+tuf+gaming+gt302+argb"
     },
     {
       "id": "case-montech-king-95-pro-argb",
@@ -1302,7 +1706,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Montech+King+95+Pro+ARGB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Montech+King+95+Pro+ARGB",
-      "imagen_url": "https://www.techpowerup.com/review/montech-king-95-pro/images/small.png"
+      "imagen_url": "https://www.techpowerup.com/review/montech-king-95-pro/images/small.png",
+      "precio_costo": 2890,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Montech%20King%2095%20Pro%20ARGB",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Montech%20King%2095%20Pro%20ARGB",
+      "url_ddtech": "https://ddtech.mx/buscar/montech+king+95+pro+argb"
     },
     {
       "id": "cooler-stock-incluido",
@@ -1322,7 +1732,10 @@
       "url_tienda": "",
       "url_afiliado": "",
       "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1354600_d479ca3581b4_0.jpg",
-      "es_incluido": true
+      "es_incluido": true,
+      "precio_costo": 0,
+      "en_stock": true,
+      "fuente_automatica": "Incluido"
     },
     {
       "id": "cooler-deepcool-ak400",
@@ -1341,7 +1754,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=DeepCool+AK400",
       "url_afiliado": "https://www.amazon.com.mx/s?k=DeepCool+AK400",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/9/79806384.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/9/79806384.jpg",
+      "precio_costo": 650,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=DeepCool%20AK400%20Aire%20Torre%20Negra",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=DeepCool%20AK400%20Aire%20Torre%20Negra",
+      "url_ddtech": "https://ddtech.mx/buscar/deepcool+ak400+aire+torre+negra"
     },
     {
       "id": "cooler-thermalright-peerless-120-se",
@@ -1360,7 +1779,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Thermalright+Peerless+Assassin+120+SE",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Thermalright+Peerless+Assassin+120+SE",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_423368_5aafe0c70a4a_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_423368_5aafe0c70a4a_0.jpg",
+      "precio_costo": 990,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Thermalright%20Peerless%20Assassin%20120%20SE%20Doble%20Torre",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Thermalright%20Peerless%20Assassin%20120%20SE%20Doble%20Torre",
+      "url_ddtech": "https://ddtech.mx/buscar/thermalright+peerless+assassin+120+se+doble+torre"
     },
     {
       "id": "cooler-cm-ml240l-v2",
@@ -1379,7 +1804,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Cooler+Master+ML240L+V2",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Cooler+Master+ML240L+V2",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1580193_d2fbf44df98f_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1580193_d2fbf44df98f_0.jpg",
+      "precio_costo": 1590,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Enfriamiento%20L%C3%ADquido%20Cooler%20Master%20ML240L%20V2%20240mm",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Enfriamiento%20L%C3%ADquido%20Cooler%20Master%20ML240L%20V2%20240mm",
+      "url_ddtech": "https://ddtech.mx/buscar/enfriamiento+liquido+cooler+master+ml240l+v2+240mm"
     },
     {
       "id": "cooler-nzxt-kraken-240",
@@ -1398,7 +1829,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NZXT+Kraken+240",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NZXT+Kraken+240",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/0/7000219_1_98d33ee2618a885f4f48816ad98c8be9ca7bc8e4.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/0/7000219_1_98d33ee2618a885f4f48816ad98c8be9ca7bc8e4.jpg",
+      "precio_costo": 2650,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Enfriamiento%20L%C3%ADquido%20NZXT%20Kraken%20240%20AIO",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Enfriamiento%20L%C3%ADquido%20NZXT%20Kraken%20240%20AIO",
+      "url_ddtech": "https://ddtech.mx/buscar/enfriamiento+liquido+nzxt+kraken+240+aio"
     },
     {
       "id": "cool-corsair-nautilus-360-rs-argb",
@@ -1417,7 +1854,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+Nautilus+360+RS+ARGB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+Nautilus+360+RS+ARGB",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-CORSAIR-CW-9060093-WW-bb6fde.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-CORSAIR-CW-9060093-WW-bb6fde.jpg",
+      "precio_costo": 2450,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Enfriamiento%20L%C3%ADquido%20Corsair%20Nautilus%20360%20RS%20ARGB",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Enfriamiento%20L%C3%ADquido%20Corsair%20Nautilus%20360%20RS%20ARGB",
+      "url_ddtech": "https://ddtech.mx/buscar/enfriamiento+liquido+corsair+nautilus+360+rs+argb"
     },
     {
       "id": "cool-arctic-liquid-freezer-iii-360",
@@ -1436,7 +1879,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Arctic+Liquid+Freezer+III+360",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Arctic+Liquid+Freezer+III+360",
-      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-ARCTICCOOLING-ACFRE00184A-0ff4d9.jpg"
+      "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-ARCTICCOOLING-ACFRE00184A-0ff4d9.jpg",
+      "precio_costo": 2550,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Enfriamiento%20L%C3%ADquido%20Arctic%20Liquid%20Freezer%20III%20360",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Enfriamiento%20L%C3%ADquido%20Arctic%20Liquid%20Freezer%20III%20360",
+      "url_ddtech": "https://ddtech.mx/buscar/enfriamiento+liquido+arctic+liquid+freezer+iii+360"
     },
     {
       "id": "mon-office-22-fhd-75hz",
@@ -1455,7 +1904,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Monitor+22+FHD+75Hz+IPS",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Monitor+22+FHD+75Hz+IPS",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7281030_861dfb6f9545_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7281030_861dfb6f9545_0.jpg",
+      "precio_costo": 1950,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Monitor%20Office%2022%22%20FHD%2075Hz%20IPS",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Monitor%20Office%2022%22%20FHD%2075Hz%20IPS",
+      "url_ddtech": "https://ddtech.mx/buscar/monitor+office+22+fhd+75hz+ips"
     },
     {
       "id": "mon-gamer-24-fhd-180hz",
@@ -1474,7 +1929,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Monitor+Gamer+24+180Hz+IPS+ASUS+TUF+MSI+G24",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Monitor+Gamer+24+180Hz+IPS+ASUS+TUF+MSI+G24",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/1/f/1f84852ef7fc3e26d591fc9f3b5ab2f6.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/1/f/1f84852ef7fc3e26d591fc9f3b5ab2f6.jpg",
+      "precio_costo": 3250,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Monitor%20Gamer%2024%22%20FHD%20165Hz%20180Hz%20IPS",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Monitor%20Gamer%2024%22%20FHD%20165Hz%20180Hz%20IPS",
+      "url_ddtech": "https://ddtech.mx/buscar/monitor+gamer+24+fhd+165hz+180hz+ips"
     },
     {
       "id": "mon-gamer-curvo-27-fhd-165hz",
@@ -1493,7 +1954,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Monitor+Gamer+Curvo+27+FHD+165Hz",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Monitor+Gamer+Curvo+27+FHD+165Hz",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/1/7168881_1_30c78fcefdd340c8f0766b45de4badb6.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/1/7168881_1_30c78fcefdd340c8f0766b45de4badb6.jpg",
+      "precio_costo": 3690,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Monitor%20Gamer%20Curvo%2027%22%20FHD%20165Hz",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Monitor%20Gamer%20Curvo%2027%22%20FHD%20165Hz",
+      "url_ddtech": "https://ddtech.mx/buscar/monitor+gamer+curvo+27+fhd+165hz"
     },
     {
       "id": "mon-gamer-27-qhd-180hz",
@@ -1512,7 +1979,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Monitor+Gamer+27+QHD+180Hz+IPS",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Monitor+Gamer+27+QHD+180Hz+IPS",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/x/p/xpg-riftr27q8bkcmx-1.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/x/p/xpg-riftr27q8bkcmx-1.jpg",
+      "precio_costo": 5590,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Monitor%20Gamer%2027%22%20QHD%20180Hz%20IPS",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Monitor%20Gamer%2027%22%20QHD%20180Hz%20IPS",
+      "url_ddtech": "https://ddtech.mx/buscar/monitor+gamer+27+qhd+180hz+ips"
     },
     {
       "id": "mon-ultrawide-34-wqhd-144hz",
@@ -1531,7 +2004,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Monitor+Ultrawide+34+WQHD+144Hz",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Monitor+Ultrawide+34+WQHD+144Hz",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7595426_077d13a22d05_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7595426_077d13a22d05_0.jpg",
+      "precio_costo": 7790,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Monitor%20Ultrawide%2034%22%20WQHD%20144Hz",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Monitor%20Ultrawide%2034%22%20WQHD%20144Hz",
+      "url_ddtech": "https://ddtech.mx/buscar/monitor+ultrawide+34+wqhd+144hz"
     },
     {
       "id": "kbd-combo-oficina",
@@ -1550,7 +2029,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Combo+Teclado+y+Mouse+Logitech+Alambrico",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Combo+Teclado+y+Mouse+Logitech+Alambrico",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6125163_820db70e3484_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6125163_820db70e3484_0.jpg",
+      "precio_costo": 310,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Combo%20Teclado%20y%20Mouse%20Oficina%20Al%C3%A1mbrico",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Combo%20Teclado%20y%20Mouse%20Oficina%20Al%C3%A1mbrico",
+      "url_ddtech": "https://ddtech.mx/buscar/combo+teclado+y+mouse+oficina+alambrico"
     },
     {
       "id": "kbd-mecanico-65-rgb",
@@ -1569,7 +2054,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Teclado+Mecanico+65+RGB+Switch+Red",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Teclado+Mecanico+65+RGB+Switch+Red",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/k/6/k616-rgb-wp-1.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/k/6/k616-rgb-wp-1.jpg",
+      "precio_costo": 820,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Teclado%20Mec%C3%A1nico%2060%25%2065%25%20RGB",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Teclado%20Mec%C3%A1nico%2060%25%2065%25%20RGB",
+      "url_ddtech": "https://ddtech.mx/buscar/teclado+mecanico+60+65+rgb"
     },
     {
       "id": "kbd-mecanico-tkl-gaming",
@@ -1588,7 +2079,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Teclado+Mecanico+TKL+HyperX+Logitech",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Teclado+Mecanico+TKL+HyperX+Logitech",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_120560_855aa752b82f_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_120560_855aa752b82f_0.jpg",
+      "precio_costo": 1550,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Teclado%20Mec%C3%A1nico%20TKL%20Gaming",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Teclado%20Mec%C3%A1nico%20TKL%20Gaming",
+      "url_ddtech": "https://ddtech.mx/buscar/teclado+mecanico+tkl+gaming"
     },
     {
       "id": "kbd-mecanico-completo-inalambrico",
@@ -1607,7 +2104,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Teclado+Mecanico+Completo+Inalambrico",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Teclado+Mecanico+Completo+Inalambrico",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_120560_855aa752b82f_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_120560_855aa752b82f_0.jpg",
+      "precio_costo": 2550,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Teclado%20Mec%C3%A1nico%20Completo%20Inal%C3%A1mbrico",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Teclado%20Mec%C3%A1nico%20Completo%20Inal%C3%A1mbrico",
+      "url_ddtech": "https://ddtech.mx/buscar/teclado+mecanico+completo+inalambrico"
     },
     {
       "id": "mouse-ergonomico-oficina",
@@ -1626,7 +2129,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Mouse+Ergonomico+Oficina+Logitech",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Mouse+Ergonomico+Oficina+Logitech",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6125169_e634ed327025_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6125169_e634ed327025_0.jpg",
+      "precio_costo": 280,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Mouse%20Ergon%C3%B3mico%20Oficina",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Mouse%20Ergon%C3%B3mico%20Oficina",
+      "url_ddtech": "https://ddtech.mx/buscar/mouse+ergonomico+oficina"
     },
     {
       "id": "mouse-gamer-ligero-alambrico",
@@ -1645,7 +2154,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Mouse+Gamer+Logitech+G203+Razer",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Mouse+Gamer+Logitech+G203+Razer",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_328762_ad9fbff5f1dd_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_328762_ad9fbff5f1dd_0.jpg",
+      "precio_costo": 540,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Mouse%20Gamer%20Ligero%20Al%C3%A1mbrico",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Mouse%20Gamer%20Ligero%20Al%C3%A1mbrico",
+      "url_ddtech": "https://ddtech.mx/buscar/mouse+gamer+ligero+alambrico"
     },
     {
       "id": "mouse-gamer-inalambrico",
@@ -1664,7 +2179,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Mouse+Gamer+Inalambrico+Logitech+G305+Attack+Shark",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Mouse+Gamer+Inalambrico+Logitech+G305+Attack+Shark",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1212033_49a4fe5e7dc9_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1212033_49a4fe5e7dc9_0.jpg",
+      "precio_costo": 920,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Mouse%20Gamer%20Inal%C3%A1mbrico",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Mouse%20Gamer%20Inal%C3%A1mbrico",
+      "url_ddtech": "https://ddtech.mx/buscar/mouse+gamer+inalambrico"
     },
     {
       "id": "mouse-gamer-pro-ultraligero",
@@ -1683,7 +2204,13 @@
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Mouse+Gamer+Pro+Ultraligero+Inalambrico+Razer",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Mouse+Gamer+Pro+Ultraligero+Inalambrico+Razer",
-      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7593059_17f6b4fe9361_0.jpg"
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7593059_17f6b4fe9361_0.jpg",
+      "precio_costo": 2250,
+      "en_stock": true,
+      "fuente_automatica": "Cyberpuerta / DDTech",
+      "url_proveedor": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Mouse%20Gamer%20Pro%20Ultraligero%20Inal%C3%A1mbrico",
+      "url_cyberpuerta": "https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Mouse%20Gamer%20Pro%20Ultraligero%20Inal%C3%A1mbrico",
+      "url_ddtech": "https://ddtech.mx/buscar/mouse+gamer+pro+ultraligero+inalambrico"
     }
   ]
 }

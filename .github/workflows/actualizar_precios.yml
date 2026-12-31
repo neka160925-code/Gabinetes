@@ -1,16 +1,16 @@
-name: Actualizar Precios del Catálogo
+name: Actualizar Precios Automáticos (SoporteGL)
 
 on:
   schedule:
-    # Todos los días a las 12:00 UTC (6:00 AM hora de México Centro)
-    - cron: "0 12 * * *"
+    # Todos los días a las 05:00 AM hora de México Centro (UTC-6 -> 11:00 UTC)
+    - cron: "0 11 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  actualizar-catalogo:
+  actualizar-precios:
     runs-on: ubuntu-latest
 
     steps:
@@ -27,16 +27,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install --no-cache-dir requests beautifulsoup4
 
-      - name: Ejecutar robot de actualización de precios
+      - name: Ejecutar robot actualizador de precios (DDTech / Cyberpuerta)
         run: python scripts/actualizar_catalogo.py
 
-      - name: Confirmar y subir cambios en catalogo.json
+      - name: Guardar y subir cambios en catalogo.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [[ -n "$(git status --porcelain catalogo.json)" ]]; then
             git add catalogo.json
-            git commit -m "chore(catalogo): actualización diaria automática de precios MXN"
+            git commit -m "chore(catalogo): actualización automática diaria de precios y stock MXN"
+            git pull --rebase --autostash
             git push
           else
             echo "Sin cambios en catalogo.json; no se requiere commit."
