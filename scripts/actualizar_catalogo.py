@@ -88,8 +88,8 @@ STOPWORDS_ES = {
 }
 
 CATEGORY_HINTS: dict[str, tuple[str, ...]] = {
-    "CPU": ("procesador", "ryzen", "core", "cpu", "intel", "amd"),
-    "Tarjeta Madre": ("tarjeta madre", "motherboard", "b550", "b650", "b760", "socket"),
+    "CPU": ("procesador", "ryzen", "core", "core ultra", "cpu", "intel", "amd", "am5", "lga1851"),
+    "Tarjeta Madre": ("tarjeta madre", "motherboard", "b550", "b650", "x870", "b760", "b860", "z890", "socket", "lga1851"),
     "RAM": ("memoria", "ram", "ddr4", "ddr5", "dimm", "kit"),
     "GPU": ("tarjeta de video", "grafica", "geforce", "radeon", "rtx", "rx"),
     "Almacenamiento": ("ssd", "nvme", "m.2", "estado solido", "pcie"),
@@ -575,6 +575,7 @@ def _score_candidate_title(
 ) -> float:
     """Puntúa qué tan bien coincide un resultado encontrado con el componente buscado."""
     cand_norm = strip_accents(candidate_title).lower()
+    target_norm = strip_accents(target_name).lower()
     cand_tokens = tokenize_text(candidate_title)
     target_tokens = tokenize_text(target_name)
 
@@ -582,6 +583,22 @@ def _score_candidate_title(
     negatives = CATEGORY_NEGATIVE_TOKENS.get(categoria, ())
     if any(neg in cand_norm for neg in negatives):
         return -100.0
+
+    # Excluir explícitamente "Core Ultra" (caja negra / LGA1851) al buscar Intel Core i5-12400F, i5-14400F o Core i3/i5/i7/i9 clásicos
+    if categoria == "CPU" and "ultra" not in target_norm:
+        if (
+            "i5-12400f" in target_norm
+            or "i5-14400f" in target_norm
+            or "12400f" in target_norm
+            or "14400f" in target_norm
+            or re.search(r"\bcore\s+i[3579]\b", target_norm)
+        ):
+            if "core ultra" in cand_norm or "ultra " in cand_norm or "lga1851" in cand_norm or "lga 1851" in cand_norm:
+                return -100.0
+        if "12400" in target_norm and "12400" not in cand_norm:
+            return -100.0
+        if "14400" in target_norm and "14400" not in cand_norm:
+            return -100.0
 
     # Para GPU exigir indicador explícito de tarjeta gráfica (evitar APUs con "Radeon Graphics")
     if categoria == "GPU":
