@@ -8955,19 +8955,22 @@
         return stripped || String(item.nombre).trim();
       }
 
+      function buildAmazonQuotedSearchUrl(cleanQuery) {
+        const quotedTerm = String(cleanQuery || "").replace(/"/g, "").replace(/\s{2,}/g, " ").trim();
+        return `https://www.amazon.com.mx/s?k=%22${encodeURIComponent(quotedTerm)}%22`;
+      }
+
       function cleanStoreVerificationUrl(rawUrl, cleanQuery) {
-        const amazonFallback = `https://www.amazon.com.mx/s?k=${encodeURIComponent(cleanQuery)}`;
+        const amazonFallback = buildAmazonQuotedSearchUrl(cleanQuery);
         if (!rawUrl) return amazonFallback;
         try {
           const parsed = new URL(rawUrl);
           const host = parsed.hostname.toLowerCase();
           if (host.includes("amazon") && parsed.pathname.startsWith("/s") && parsed.searchParams.has("k")) {
-            parsed.searchParams.set("k", cleanQuery);
-            return parsed.toString();
+            return buildAmazonQuotedSearchUrl(cleanQuery);
           }
           if (host.includes("cyberpuerta") && parsed.searchParams.has("searchparam")) {
-            parsed.searchParams.set("searchparam", cleanQuery);
-            return parsed.toString();
+            return `https://www.cyberpuerta.mx/index.php?cl=search&searchparam=${encodeURIComponent(cleanQuery)}`;
           }
           if (host.includes("ddtech") && parsed.pathname.toLowerCase().includes("/buscar/")) {
             return `https://ddtech.mx/productos/buscar/${encodeURIComponent(cleanQuery)}`;
@@ -9012,7 +9015,7 @@
 
         const shippingRule = getSupplierShippingRule(item, storeName);
         const cleanSearchTerm = buildCleanStoreSearchQuery(item);
-        const amazonUrl = `https://www.amazon.com.mx/s?k=${encodeURIComponent(cleanSearchTerm)}`;
+        const amazonUrl = buildAmazonQuotedSearchUrl(cleanSearchTerm);
         const ddtechUrl = `https://ddtech.mx/productos/buscar/${encodeURIComponent(cleanSearchTerm)}`;
         const cyberpuertaUrl = `https://www.cyberpuerta.mx/index.php?cl=search&searchparam=${encodeURIComponent(cleanSearchTerm)}`;
         const primaryUrl = cleanStoreVerificationUrl(item.url_tienda, cleanSearchTerm);
