@@ -1,13 +1,13 @@
 {
-  "actualizado_iso": "2026-12-31T12:40:42Z",
-  "fecha_actualizacion": "31/12/2026 06:40 hrs (CDMX)",
+  "actualizado_iso": "2026-12-31T22:45:22Z",
+  "fecha_actualizacion": "31/12/2026 16:45 hrs (CDMX)",
   "moneda": "MXN",
   "resumen": {
     "total_productos": 88,
     "actualizados_desde_tienda": 0,
     "con_precio_respaldo": 88,
     "imagenes_con_foto": 88,
-    "imagenes_desde_cache": 59,
+    "imagenes_desde_cache": 57,
     "imagenes_extraidas": 0,
     "imagenes_buscadas": 0
   },
