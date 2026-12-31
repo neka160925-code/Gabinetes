@@ -8250,9 +8250,8 @@
         container.innerHTML = items
           .map((item) => {
             const isIncludedStock = item.es_incluido && item.precio_proveedor === 0 && !item.url_tienda;
-            const storeUrl =
-              item.url_tienda ||
-              `https://www.amazon.com.mx/s?k=${encodeURIComponent(item.nombre)}`;
+            const nombreLimpio = buildCleanStoreSearchQuery(item);
+            const storeUrl = cleanStoreVerificationUrl(item.url_tienda, nombreLimpio);
             const storeName = detectStoreName(storeUrl);
             const profitItem = item.precio_publico - item.precio_proveedor;
 
@@ -8664,9 +8663,8 @@
         const rowsHtml = analysis.matchedItems
           .map((item) => {
             const isIncludedStock = item.es_incluido && item.precio_proveedor === 0 && !item.url_tienda;
-            const storeUrl =
-              item.url_tienda ||
-              `https://www.amazon.com.mx/s?k=${encodeURIComponent(item.nombre)}`;
+            const nombreLimpio = buildCleanStoreSearchQuery(item);
+            const storeUrl = cleanStoreVerificationUrl(item.url_tienda, nombreLimpio);
             const storeName = detectStoreName(storeUrl);
             const itemProfit = item.precio_publico - item.precio_proveedor;
 
@@ -8949,35 +8947,33 @@
         if (!item || !item.nombre) return "";
         const stripped = String(item.nombre)
           .replace(/\s*\([^)]*\)/g, " ")
+          .replace(/"/g, "")
           .replace(/\s{2,}/g, " ")
           .replace(/^[\s/·-]+|[\s/·-]+$/g, "")
           .trim();
-        return stripped || String(item.nombre).trim();
+        return stripped || String(item.nombre).replace(/"/g, "").trim();
       }
 
-      function buildAmazonQuotedSearchUrl(cleanQuery) {
-        const quotedTerm = String(cleanQuery || "").replace(/"/g, "").replace(/\s{2,}/g, " ").trim();
-        return `https://www.amazon.com.mx/s?k=%22${encodeURIComponent(quotedTerm)}%22`;
-      }
-
-      function cleanStoreVerificationUrl(rawUrl, cleanQuery) {
-        const amazonFallback = buildAmazonQuotedSearchUrl(cleanQuery);
-        if (!rawUrl) return amazonFallback;
+      function cleanStoreVerificationUrl(rawUrl, nombreLimpio) {
+        const amazonUrl = `https://www.amazon.com.mx/s?k=%22${encodeURIComponent(nombreLimpio)}%22`;
+        const ddtechUrl = `https://ddtech.mx/productos/buscar/${encodeURIComponent(nombreLimpio)}`;
+        const cyberpuertaUrl = `https://www.cyberpuerta.mx/index.php?cl=search&searchparam=${encodeURIComponent(nombreLimpio)}`;
+        if (!rawUrl) return amazonUrl;
         try {
           const parsed = new URL(rawUrl);
           const host = parsed.hostname.toLowerCase();
-          if (host.includes("amazon") && parsed.pathname.startsWith("/s") && parsed.searchParams.has("k")) {
-            return buildAmazonQuotedSearchUrl(cleanQuery);
+          if (host.includes("amazon") && (parsed.pathname.startsWith("/s") || parsed.searchParams.has("k"))) {
+            return amazonUrl;
           }
-          if (host.includes("cyberpuerta") && parsed.searchParams.has("searchparam")) {
-            return `https://www.cyberpuerta.mx/index.php?cl=search&searchparam=${encodeURIComponent(cleanQuery)}`;
+          if (host.includes("ddtech") && parsed.pathname.toLowerCase().includes("/buscar")) {
+            return ddtechUrl;
           }
-          if (host.includes("ddtech") && parsed.pathname.toLowerCase().includes("/buscar/")) {
-            return `https://ddtech.mx/productos/buscar/${encodeURIComponent(cleanQuery)}`;
+          if (host.includes("cyberpuerta") && (parsed.searchParams.has("searchparam") || parsed.pathname.toLowerCase().includes("index.php"))) {
+            return cyberpuertaUrl;
           }
           return rawUrl;
         } catch {
-          return rawUrl;
+          return amazonUrl;
         }
       }
 
@@ -9014,11 +9010,12 @@
           minDateText === maxDateText ? minDateText : `${minDateText} al ${maxDateText}`;
 
         const shippingRule = getSupplierShippingRule(item, storeName);
-        const cleanSearchTerm = buildCleanStoreSearchQuery(item);
-        const amazonUrl = buildAmazonQuotedSearchUrl(cleanSearchTerm);
-        const ddtechUrl = `https://ddtech.mx/productos/buscar/${encodeURIComponent(cleanSearchTerm)}`;
-        const cyberpuertaUrl = `https://www.cyberpuerta.mx/index.php?cl=search&searchparam=${encodeURIComponent(cleanSearchTerm)}`;
-        const primaryUrl = cleanStoreVerificationUrl(item.url_tienda, cleanSearchTerm);
+        const nombreLimpio = buildCleanStoreSearchQuery(item);
+        const cleanSearchTerm = nombreLimpio;
+        const amazonUrl = `https://www.amazon.com.mx/s?k=%22${encodeURIComponent(nombreLimpio)}%22`;
+        const ddtechUrl = `https://ddtech.mx/productos/buscar/${encodeURIComponent(nombreLimpio)}`;
+        const cyberpuertaUrl = `https://www.cyberpuerta.mx/index.php?cl=search&searchparam=${encodeURIComponent(nombreLimpio)}`;
+        const primaryUrl = cleanStoreVerificationUrl(item.url_tienda, nombreLimpio);
 
         return {
           storeName,
