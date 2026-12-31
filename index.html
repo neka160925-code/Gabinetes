@@ -420,17 +420,17 @@
       <!-- HERO COMERCIAL DE ALTO IMPACTO + RECOMENDADOR POR PRESUPUESTO       -->
       <!-- =================================================================== -->
       <section class="relative border-b border-[#1E3A5F]/70 overflow-hidden">
-        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            <!-- Columna editorial comercial -->
-            <div class="lg:col-span-6 flex flex-col justify-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Columna editorial comercial izquierda -->
+            <div class="lg:col-span-6 min-w-0 flex flex-col justify-center">
               <p class="font-mono-num text-[11px] uppercase tracking-[0.14em] text-[#22D3EE] font-semibold mb-4">
-                SOPORTE GL · Diagnóstico &amp; Armado de PC en México
+                SOPORTE GL · Diagnóstico &amp; Armado de PC en Toluca y Zona Metropolitana
               </p>
 
               <h1
-                class="font-display font-extrabold text-[#F8FAFC] tracking-tight leading-[1.05] mb-5"
-                style="font-size: clamp(2.2rem, 3.8vw, 3.45rem);"
+                class="font-display font-extrabold text-[#F8FAFC] tracking-tight leading-[1.06] mb-5"
+                style="font-size: clamp(2.1rem, 3.6vw, 3.35rem);"
               >
                 Tu PC armada con ingeniería de taller y precio final en MXN
               </h1>
@@ -459,21 +459,21 @@
               <!-- Sellos de confianza de taller -->
               <div class="pt-5 border-t border-[#1E3A5F]/75 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                 <div class="flex items-start gap-2.5">
-                  <span class="text-base leading-none mt-0.5" aria-hidden="true">🛡️</span>
+                  <span class="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">🛡️</span>
                   <div>
                     <p class="text-xs font-semibold text-[#F8FAFC]">Garantía de Armado 1 Año</p>
                     <p class="text-[11px] text-slate-400 mt-0.5">Respaldo directo de taller</p>
                   </div>
                 </div>
                 <div class="flex items-start gap-2.5">
-                  <span class="text-base leading-none mt-0.5" aria-hidden="true">🧪</span>
+                  <span class="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">🧪</span>
                   <div>
                     <p class="text-xs font-semibold text-[#F8FAFC]">Diagnóstico y Pruebas de Estrés</p>
                     <p class="text-[11px] text-slate-400 mt-0.5">Estabilidad térmica certificada</p>
                   </div>
                 </div>
                 <div class="flex items-start gap-2.5">
-                  <span class="text-base leading-none mt-0.5" aria-hidden="true">🤝</span>
+                  <span class="text-base leading-none mt-0.5 shrink-0" aria-hidden="true">🤝</span>
                   <div>
                     <p class="text-xs font-semibold text-[#F8FAFC]">Atención y Soporte Directo en Toluca y Zona Metropolitana</p>
                     <p class="text-[11px] text-slate-400 mt-0.5">Entrega personal con prueba de funcionamiento incluida</p>
@@ -482,125 +482,300 @@
               </div>
             </div>
 
-            <!-- Columna visual de estudio con acento técnico -->
-            <div class="lg:col-span-6">
-              <div class="relative h-full min-h-[280px] lg:min-h-[390px] rounded-2xl overflow-hidden border border-[#1E3A5F] bg-[#121B2E] shadow-[0_24px_60px_-22px_rgba(30,98,208,0.45)]">
-                <img
-                  src="/src/assets/images/hero_custom_pc_mx_1798671548125.jpg"
-                  alt="Computadora de escritorio ensamblada a medida en gabinete negro mate con vidrio templado ahumado y cableado limpio"
-                  referrerpolicy="no-referrer"
-                  class="w-full h-full object-cover object-center"
-                  onerror="this.style.display='none'; document.getElementById('hero-img-fallback').classList.remove('hidden');"
-                />
-                <div
-                  id="hero-img-fallback"
-                  class="hidden w-full h-full min-h-[280px] flex flex-col items-center justify-center p-8 text-center bg-[#121B2E]"
-                >
-                  <svg class="w-16 h-16 text-[#22D3EE] mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                    <rect x="4" y="2" width="16" height="20" rx="2" />
-                    <line x1="8" y1="6" x2="16" y2="6" />
-                    <rect x="7" y="10" width="10" height="8" rx="1" />
-                    <circle cx="12" cy="14" r="1.5" />
-                  </svg>
-                  <p class="font-display text-base font-semibold text-[#F8FAFC]">Ensamblaje Profesional a Medida</p>
-                  <p class="text-xs text-slate-400 mt-1">Gestión limpia de cables y pruebas térmicas de estabilidad</p>
+            <!-- Columna derecha: Tarjeta Interactiva 100% CSS/SVG "Configuración Estrella · Calidad/Precio 2026" -->
+            <div class="lg:col-span-6 min-w-0">
+              <div class="relative rounded-2xl overflow-hidden border border-[#22D3EE]/35 bg-gradient-to-br from-[#0F182A] via-[#121E35] to-[#0B121E] p-5 sm:p-6 shadow-[0_24px_60px_-20px_rgba(30,98,208,0.5)]">
+                <!-- Fondo técnico SVG sin dependencias externas -->
+                <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-20" viewBox="0 0 600 420" fill="none" aria-hidden="true" preserveAspectRatio="none">
+                  <defs>
+                    <pattern id="hero-star-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#22D3EE" stroke-width="0.6" stroke-opacity="0.35" />
+                    </pattern>
+                    <radialGradient id="hero-star-glow" cx="85%" cy="15%" r="55%">
+                      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.38" />
+                      <stop offset="100%" stop-color="#0B121E" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="600" height="420" fill="url(#hero-star-grid)" />
+                  <rect width="600" height="420" fill="url(#hero-star-glow)" />
+                </svg>
+
+                <div class="relative z-10 space-y-4">
+                  <!-- Etiqueta superior + Subtítulo -->
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-400/40 text-amber-300 font-mono-num text-[10px] sm:text-[10.5px] font-bold tracking-wider uppercase">
+                      🔥 MÁS PEDIDA EN TOLUCA · ENTREGA PERSONAL GRATIS
+                    </span>
+                    <span class="font-mono-num text-[10px] font-semibold text-[#22D3EE] uppercase tracking-wider">
+                      Calidad/Precio 2026
+                    </span>
+                  </div>
+
+                  <!-- Encabezado con ilustración vectorial SVG del ensamble -->
+                  <div class="flex items-center justify-between gap-4">
+                    <div class="min-w-0">
+                      <p class="text-[11px] font-mono-num text-slate-400 uppercase tracking-wider">
+                        Configuración Estrella · AM5 + GDDR7
+                      </p>
+                      <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#F8FAFC] leading-tight mt-0.5">
+                        Build Gamer &amp; Trabajo 1080p/1440p
+                      </h2>
+                    </div>
+
+                    <!-- Mini torre PC vectorial CSS/SVG -->
+                    <div class="hidden sm:flex items-center justify-center w-16 h-16 rounded-xl bg-[#0B121E]/90 border border-[#22D3EE]/35 shrink-0 shadow-[0_0_24px_rgba(34,211,238,0.16)]" aria-hidden="true">
+                      <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                        <rect x="14" y="6" width="36" height="52" rx="4" fill="#121B2E" stroke="#22D3EE" stroke-width="1.8" />
+                        <rect x="19" y="11" width="24" height="32" rx="2" fill="#0B121E" stroke="#1E3A5F" stroke-width="1.2" />
+                        <circle cx="27" cy="20" r="5" stroke="#22D3EE" stroke-width="1.6" />
+                        <circle cx="27" cy="20" r="1.8" fill="#22D3EE" />
+                        <rect x="21" y="29" width="20" height="5" rx="1.2" fill="#1E62D0" stroke="#22D3EE" stroke-width="1.1" />
+                        <line x1="21" y1="38" x2="41" y2="38" stroke="#334155" stroke-width="1.5" stroke-linecap="round" />
+                        <rect x="19" y="46" width="24" height="7" rx="1.5" fill="#0F172A" stroke="#1E3A5F" stroke-width="1.2" />
+                        <circle cx="46" cy="11" r="1.5" fill="#34D399" />
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- 4 Chips limpios de especificaciones clave -->
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div class="px-3 py-2 rounded-xl bg-[#0B121E]/85 border border-[#1E3A5F] flex items-center gap-2 min-w-0">
+                      <span class="w-2 h-2 rounded-full bg-[#22D3EE] shrink-0" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="text-[10px] text-slate-400 leading-none">Procesador</p>
+                        <p class="text-xs font-bold text-[#F8FAFC] truncate mt-1">Ryzen 5 7600X</p>
+                      </div>
+                    </div>
+                    <div class="px-3 py-2 rounded-xl bg-[#0B121E]/85 border border-[#1E3A5F] flex items-center gap-2 min-w-0">
+                      <span class="w-2 h-2 rounded-full bg-[#1E62D0] shrink-0" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="text-[10px] text-slate-400 leading-none">Tarjeta Gráfica</p>
+                        <p class="text-xs font-bold text-[#F8FAFC] truncate mt-1">RTX 5060 8GB</p>
+                      </div>
+                    </div>
+                    <div class="px-3 py-2 rounded-xl bg-[#0B121E]/85 border border-[#1E3A5F] flex items-center gap-2 min-w-0">
+                      <span class="w-2 h-2 rounded-full bg-[#22D3EE] shrink-0" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="text-[10px] text-slate-400 leading-none">Memoria</p>
+                        <p class="text-xs font-bold text-[#F8FAFC] truncate mt-1">16GB DDR5</p>
+                      </div>
+                    </div>
+                    <div class="px-3 py-2 rounded-xl bg-[#0B121E]/85 border border-[#1E3A5F] flex items-center gap-2 min-w-0">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
+                      <div class="min-w-0">
+                        <p class="text-[10px] text-slate-400 leading-none">Almacenamiento</p>
+                        <p class="text-xs font-bold text-[#F8FAFC] truncate mt-1">SSD NVMe 1TB</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Mini medidor de rendimiento CSS/SVG -->
+                  <div class="p-3.5 rounded-xl bg-[#0B121E]/90 border border-[#1E3A5F] space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-mono-num text-[10px] uppercase tracking-wider text-[#22D3EE] font-semibold">
+                        Medidor de Rendimiento Verificado
+                      </span>
+                      <span class="font-mono-num text-[10px] text-emerald-400 font-semibold">
+                        1080p / 1440p Listo
+                      </span>
+                    </div>
+
+                    <div class="space-y-2">
+                      <div>
+                        <div class="flex items-center justify-between text-[11px] mb-1">
+                          <span class="text-slate-300 font-medium">Valorant</span>
+                          <span class="font-mono-num font-bold text-[#22D3EE]">+400 FPS</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-[#121B2E] overflow-hidden">
+                          <div class="h-full rounded-full bg-gradient-to-r from-[#1E62D0] to-[#22D3EE]" style="width: 96%;"></div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="flex items-center justify-between text-[11px] mb-1">
+                          <span class="text-slate-300 font-medium">Warzone</span>
+                          <span class="font-mono-num font-bold text-[#F8FAFC]">135 FPS</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-[#121B2E] overflow-hidden">
+                          <div class="h-full rounded-full bg-gradient-to-r from-[#1E62D0] to-[#22D3EE]" style="width: 84%;"></div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="flex items-center justify-between text-[11px] mb-1">
+                          <span class="text-slate-300 font-medium">AutoCAD / Premiere</span>
+                          <span class="font-mono-num font-bold text-emerald-400">Óptimo</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-[#121B2E] overflow-hidden">
+                          <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-[#22D3EE]" style="width: 90%;"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Precio estimado + Botón principal -->
+                  <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <p class="text-[10.5px] text-slate-400">Armado completo + entrega personal $0 MXN</p>
+                      <p id="hero-star-build-price" class="font-mono-num text-lg font-extrabold text-[#F8FAFC] leading-tight mt-0.5">
+                        Calculando MXN...
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      id="btn-load-hero-star-build"
+                      class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#1E62D0] to-[#0891B2] hover:from-[#2570EA] hover:to-[#06B6D4] border border-[#22D3EE]/50 text-white text-xs sm:text-sm font-bold shadow-[0_12px_28px_-10px_rgba(34,211,238,0.55)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      ⚡ Cargar esta Build en el Armador
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ASISTENTE RÁPIDO DE PRESUPUESTO (4 NIVELES EN UN CLIC) -->
-          <div id="recomendador-presupuesto" class="mt-10 glass-panel rounded-2xl p-5 sm:p-6">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <!-- COTIZADOR INTELIGENTE POR PRESUPUESTO LIBRE -->
+          <div id="recomendador-presupuesto" class="mt-10 glass-panel rounded-2xl p-5 sm:p-6 lg:p-7">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 mb-6">
               <div>
                 <p class="font-mono-num text-[11px] uppercase tracking-[0.12em] text-[#22D3EE] font-semibold">
-                  Asistente Rápido de Presupuesto
+                  Cotizador Inteligente por Presupuesto Libre
                 </p>
                 <h2 class="font-display text-lg sm:text-xl font-bold text-[#F8FAFC] mt-0.5">
-                  ¿Cuánto quieres invertir? Armamos la mejor PC equilibrada en 1 clic
+                  Indica tu presupuesto y optimizamos tu PC compatible al mejor valor
                 </h2>
               </div>
-              <p class="text-xs text-slate-400">
-                Selecciona un presupuesto para pre-ensamblar los 8 componentes compatibles al instante.
+              <p class="text-xs text-slate-400 max-w-md">
+                Evaluamos en tiempo real el catálogo completo con Armado Esencial incluido para acercarnos al máximo a tu inversión sin rebasarla.
               </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" role="group" aria-label="Recomendador por presupuesto">
-              <button
-                type="button"
-                data-budget="12000"
-                class="budget-preset-btn glass-card-interactive text-left rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3"
-              >
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-mono-num text-base font-bold text-[#F8FAFC]">$12,000 MXN</span>
-                    <span class="font-mono-num text-[10px] uppercase tracking-wider text-[#22D3EE]">Entrada 1080p</span>
-                  </div>
-                  <p class="text-xs text-slate-300 font-medium mt-2">Ryzen 5 5500 + RX 9050 8GB</p>
-                  <p class="text-[11px] text-slate-400 mt-1">16GB DDR4 · NVMe 500GB · Esports fluidos y escuela/oficina.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <!-- Columna izquierda: Monto libre + Slider sincronizado -->
+              <div class="lg:col-span-5 rounded-xl bg-[#0B121E]/75 border border-[#1E3A5F] p-4 sm:p-5">
+                <div class="flex items-center justify-between gap-3 mb-2">
+                  <label for="smart-budget-input" class="text-xs font-semibold text-slate-200">
+                    Escribe tu presupuesto total (MXN)
+                  </label>
+                  <span id="smart-budget-min-hint" class="font-mono-num text-[11px] text-[#22D3EE]">
+                    Ej. $16,500 MXN
+                  </span>
                 </div>
-                <span class="text-xs font-semibold text-[#22D3EE] flex items-center justify-between">
-                  <span>Armar automáticamente</span>
-                  <span aria-hidden="true">→</span>
-                </span>
-              </button>
 
-              <button
-                type="button"
-                data-budget="18000"
-                class="budget-preset-btn glass-card-interactive text-left rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3"
-              >
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-mono-num text-base font-bold text-[#F8FAFC]">$18,000 MXN</span>
-                    <span class="font-mono-num text-[10px] uppercase tracking-wider text-[#22D3EE]">⭐ Popular</span>
-                  </div>
-                  <p class="text-xs text-slate-300 font-medium mt-2">Ryzen 5 5600 + RTX 5060 8GB</p>
-                  <p class="text-[11px] text-slate-400 mt-1">16GB DDR4 · NVMe 1TB · Gaming 1080p Alto y streaming fluido.</p>
+                <div class="relative flex items-center">
+                  <span class="absolute left-3.5 font-mono-num text-base font-bold text-[#22D3EE] pointer-events-none">$</span>
+                  <input
+                    id="smart-budget-input"
+                    type="number"
+                    inputmode="numeric"
+                    min="1000"
+                    max="250000"
+                    step="250"
+                    value="16500"
+                    placeholder="16500"
+                    class="w-full pl-8 pr-16 py-3 rounded-xl bg-[#121B2E] border border-[#1E3A5F] focus:border-[#22D3EE] font-mono-num text-xl font-extrabold text-[#F8FAFC] transition-colors"
+                  />
+                  <span class="absolute right-3.5 font-mono-num text-xs font-semibold text-slate-400 pointer-events-none">MXN</span>
                 </div>
-                <span class="text-xs font-semibold text-[#22D3EE] flex items-center justify-between">
-                  <span>Armar automáticamente</span>
-                  <span aria-hidden="true">→</span>
-                </span>
-              </button>
 
-              <button
-                type="button"
-                data-budget="25000"
-                class="budget-preset-btn glass-card-interactive text-left rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3"
-              >
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-mono-num text-base font-bold text-[#F8FAFC]">$25,000 MXN</span>
-                    <span class="font-mono-num text-[10px] uppercase tracking-wider text-[#22D3EE]">AM5 DDR5</span>
+                <div class="mt-4">
+                  <input
+                    id="smart-budget-slider"
+                    type="range"
+                    min="10000"
+                    max="60000"
+                    step="250"
+                    value="16500"
+                    aria-label="Control deslizante de presupuesto en pesos mexicanos"
+                    class="w-full accent-[#22D3EE] cursor-pointer h-2 rounded-lg bg-[#121B2E]"
+                  />
+                  <div class="flex items-center justify-between font-mono-num text-[11px] text-slate-400 mt-1.5">
+                    <span>$10,000</span>
+                    <span>$25,000</span>
+                    <span>$45,000</span>
+                    <span>$60,000</span>
                   </div>
-                  <p class="text-xs text-slate-300 font-medium mt-2">Ryzen 5 7600X + RX 9060 XT 16GB</p>
-                  <p class="text-[11px] text-slate-400 mt-1">32GB DDR5 · SN770 1TB · 1080p Ultra / 1440p + Armado Pro.</p>
                 </div>
-                <span class="text-xs font-semibold text-[#22D3EE] flex items-center justify-between">
-                  <span>Armar automáticamente</span>
-                  <span aria-hidden="true">→</span>
-                </span>
-              </button>
+              </div>
 
-              <button
-                type="button"
-                data-budget="35000"
-                class="budget-preset-btn glass-card-interactive text-left rounded-xl p-4 cursor-pointer flex flex-col justify-between gap-3"
-              >
+              <!-- Columna derecha: 3 enfoques de uso + Botón principal + Limpiar -->
+              <div class="lg:col-span-7 flex flex-col justify-between gap-4">
                 <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="font-mono-num text-base font-bold text-[#F8FAFC]">$35,000+ MXN</span>
-                    <span class="font-mono-num text-[10px] uppercase tracking-wider text-[#22D3EE]">⚡ Entusiasta</span>
+                  <p class="text-xs font-semibold text-slate-200 mb-2.5">
+                    Elige el enfoque principal de tu equipo
+                  </p>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="group" aria-label="Enfoque principal del equipo">
+                    <button
+                      type="button"
+                      data-focus="gaming"
+                      aria-pressed="true"
+                      class="smart-focus-btn text-left rounded-xl p-3.5 border border-[#22D3EE] bg-[#162744]/90 ring-1 ring-[#22D3EE]/50 transition-all cursor-pointer"
+                    >
+                      <div class="flex items-center gap-2">
+                        <span class="text-base" aria-hidden="true">🎮</span>
+                        <span class="text-sm font-bold text-[#F8FAFC]">Gaming</span>
+                      </div>
+                      <p class="text-[11px] text-slate-300 mt-1.5 leading-snug">
+                        Prioriza Tarjeta Gráfica y FPS en juegos
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-focus="trabajo"
+                      aria-pressed="false"
+                      class="smart-focus-btn text-left rounded-xl p-3.5 border border-[#1E3A5F] bg-[#0B121E]/75 hover:border-[#22D3EE]/50 transition-all cursor-pointer"
+                    >
+                      <div class="flex items-center gap-2">
+                        <span class="text-base" aria-hidden="true">💼</span>
+                        <span class="text-sm font-bold text-[#F8FAFC]">Trabajo / Diseño / IA</span>
+                      </div>
+                      <p class="text-[11px] text-slate-400 mt-1.5 leading-snug">
+                        Prioriza Procesador y 32GB de RAM
+                      </p>
+                    </button>
+
+                    <button
+                      type="button"
+                      data-focus="oficina"
+                      aria-pressed="false"
+                      class="smart-focus-btn text-left rounded-xl p-3.5 border border-[#1E3A5F] bg-[#0B121E]/75 hover:border-[#22D3EE]/50 transition-all cursor-pointer"
+                    >
+                      <div class="flex items-center gap-2">
+                        <span class="text-base" aria-hidden="true">🏢</span>
+                        <span class="text-sm font-bold text-[#F8FAFC]">Estudio / Oficina</span>
+                      </div>
+                      <p class="text-[11px] text-slate-400 mt-1.5 leading-snug">
+                        Prioriza velocidad SSD y equilibrio económico
+                      </p>
+                    </button>
                   </div>
-                  <p class="text-xs text-slate-300 font-medium mt-2">Ryzen 7 7800X3D + RTX 5070 12GB</p>
-                  <p class="text-[11px] text-slate-400 mt-1">32GB DDR5 6000 · AIO 240mm · 1440p Ultra, 3D e IA local.</p>
                 </div>
-                <span class="text-xs font-semibold text-[#22D3EE] flex items-center justify-between">
-                  <span>Armar automáticamente</span>
-                  <span aria-hidden="true">→</span>
-                </span>
-              </button>
+
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    id="btn-smart-budget-build"
+                    class="flex-1 px-5 py-3.5 text-sm font-bold text-white bg-[#1E62D0] hover:bg-[#2570EA] border border-[#22D3EE]/40 rounded-xl shadow-[0_10px_28px_-10px_rgba(30,98,208,0.9)] transition-all cursor-pointer text-center"
+                  >
+                    ⚡ Armar mi PC acorde a mi presupuesto
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-smart-budget-clear"
+                    class="px-4 py-3 text-xs font-medium text-slate-300 hover:text-white bg-[#0B121E]/70 hover:bg-[#16233B] border border-[#1E3A5F] rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Limpiar selección
+                  </button>
+                </div>
+
+                <div
+                  id="smart-budget-status"
+                  class="hidden rounded-xl px-4 py-3 text-xs border leading-relaxed"
+                  role="status"
+                  aria-live="polite"
+                ></div>
+              </div>
             </div>
           </div>
         </div>
@@ -610,7 +785,7 @@
       <!-- ARMADOR PASO A PASO + PANEL LATERAL FIJO                            -->
       <!-- =================================================================== -->
       <section id="armador" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <!-- Cabecera del configurador + Preconfiguraciones rápidas -->
+        <!-- Cabecera del configurador -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>
             <p class="font-mono-num text-[11px] uppercase tracking-[0.12em] text-[#22D3EE] font-semibold">
@@ -622,39 +797,6 @@
             <p class="text-sm text-slate-400 mt-1.5" id="catalog-source-caption">
               Cargando catálogo de componentes actualizados en MXN...
             </p>
-          </div>
-
-          <!-- Preconfiguraciones rápidas y limpiar -->
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs text-slate-400 mr-1">Bases rápidas:</span>
-            <button
-              type="button"
-              data-preset="entrada"
-              class="preset-btn px-3 py-2 text-xs font-medium text-slate-200 bg-[#121B2E]/85 hover:bg-[#192640] border border-[#1E3A5F] hover:border-[#22D3EE]/50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              1080p Entrada (i5 + RX 9050)
-            </button>
-            <button
-              type="button"
-              data-preset="equilibrada"
-              class="preset-btn px-3 py-2 text-xs font-medium text-slate-200 bg-[#121B2E]/85 hover:bg-[#192640] border border-[#1E3A5F] hover:border-[#22D3EE]/50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              AM5 Equilibrada (7600X + RTX 5060)
-            </button>
-            <button
-              type="button"
-              data-preset="pro"
-              class="preset-btn px-3 py-2 text-xs font-medium text-slate-200 bg-[#121B2E]/85 hover:bg-[#192640] border border-[#1E3A5F] hover:border-[#22D3EE]/50 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Alto Rendimiento (7800X3D + RX 9060 XT)
-            </button>
-            <button
-              type="button"
-              id="btn-reset-build"
-              class="px-3 py-2 text-xs font-medium text-slate-400 hover:text-white border border-transparent hover:border-[#1E3A5F] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Limpiar
-            </button>
           </div>
         </div>
 
@@ -2837,7 +2979,8 @@
         catalog: [],
         catalogSource: "respaldo",
         activeStepIndex: 0,
-        activeBudget: null,
+        smartBudget: 16500,
+        smartFocus: "gaming",
         searchQuery: "",
         tierFilter: "todos",
         brandFilter: "todas",
@@ -4053,7 +4196,6 @@
 
           if (compatRam.length > 0) {
             const best32 = compatRam[0];
-            state.activeBudget = null;
             state.selected.RAM = best32;
             showNotice(
               `Memoria actualizada a ${best32.nombre} para mejorar la fluidez en multitarea, 4K e IA.`,
@@ -4081,7 +4223,6 @@
 
           if (compatGpu.length > 0 && (!state.selected.GPU || state.selected.GPU.id !== compatGpu[0].id)) {
             const bestGpu = compatGpu[0];
-            state.activeBudget = null;
             state.selected.GPU = bestGpu;
             showNotice(
               `Gráfica actualizada a ${bestGpu.nombre} para render 3D, 1440p e IA local. Puedes cambiarla en el Paso 4.`,
@@ -4934,7 +5075,6 @@
       // 10. SELECCIÓN DE PIEZAS, PRESETS Y RECOMENDADOR POR PRESUPUESTO
       // =========================================================================
       function selectComponent(item) {
-        state.activeBudget = null;
         const prev = state.selected[item.categoria];
         if (prev && prev.id === item.id) {
           state.selected[item.categoria] = null;
@@ -4986,7 +5126,6 @@
       }
 
       function removeComponent(category) {
-        state.activeBudget = null;
         state.selected[category] = null;
         renderAll();
       }
@@ -5009,84 +5148,537 @@
         return partsTotal + service.price;
       }
 
-      function renderBudgetCards() {
-        document.querySelectorAll(".budget-preset-btn").forEach((btn) => {
-          const isActive = state.activeBudget && btn.dataset.budget === String(state.activeBudget);
+      function parseStorageGb(text) {
+        if (!text) return 0;
+        const tbMatch = String(text).match(/(\d+(?:\.\d+)?)\s*tb/i);
+        if (tbMatch) return Math.round(Number(tbMatch[1]) * 1000);
+        const gbMatch = String(text).match(/(\d+)\s*gb/i);
+        return gbMatch ? Number(gbMatch[1]) : 0;
+      }
+
+      function is360Cooler(cooler) {
+        return Boolean(cooler && /360/i.test(cooler.nombre || ""));
+      }
+
+      function caseSupports360(pcCase) {
+        if (!pcCase) return false;
+        const n = (pcCase.nombre || "").toLowerCase();
+        return /360mm|4000d|5000d|h5\s*flow|h7\s*flow|lancool|gt302|king\s*95|o11/i.test(n);
+      }
+
+      function computeNonPsuWattsForParts(parts) {
+        const keys = ["CPU", "Tarjeta Madre", "RAM", "GPU", "Almacenamiento", "Gabinete", "Enfriamiento"];
+        let nonPsuWatts = 0;
+        let count = 0;
+        for (const k of keys) {
+          if (parts[k]) {
+            nonPsuWatts += Number(parts[k].watts || 0);
+            count++;
+          }
+        }
+        const estimatedWatts = nonPsuWatts + (count > 0 ? 35 : 0);
+        return estimatedWatts > 0 ? Math.max(450, Math.ceil((estimatedWatts * 1.35) / 50) * 50) : 450;
+      }
+
+      function pickMinCompatiblePsu(psuList, parts) {
+        const reqWatts = computeNonPsuWattsForParts(parts);
+        return psuList.find((p) => Number(p.watts || 0) >= reqWatts) || null;
+      }
+
+      function getCompatibleRamsForPlatform(allRams, cpu, mobo) {
+        if ((mobo && (mobo.socket === "LGA1851" || mobo.socket === "AM5")) || (cpu && (cpu.socket === "LGA1851" || cpu.socket === "AM5"))) {
+          return allRams.filter((r) => tokensInclude(r.ram_tipo, "DDR5"));
+        }
+        if (mobo && mobo.ram_tipo && mobo.ram_tipo !== "N/A") {
+          return allRams.filter((r) => tokensInclude(r.ram_tipo, mobo.ram_tipo));
+        }
+        if (cpu && cpu.ram_tipo && cpu.ram_tipo !== "N/A") {
+          return allRams.filter((r) => tokensInclude(r.ram_tipo, cpu.ram_tipo));
+        }
+        return allRams;
+      }
+
+      function scoreSmartBuild(parts, focus) {
+        const cpu = parts.CPU;
+        const mobo = parts["Tarjeta Madre"];
+        const ram = parts.RAM;
+        const gpu = parts.GPU;
+        const ssd = parts.Almacenamiento;
+        const psu = parts.Fuente;
+        const pcCase = parts.Gabinete;
+        const cooler = parts.Enfriamiento;
+
+        const cpuMult = getCpuScore(cpu);
+        const cpuBaseScore = Math.max(5, ((cpuMult - 0.80) / 0.42) * 90 + 10);
+        const cpuName = (cpu?.nombre || "").toLowerCase();
+        const isModernSocket = cpu && (cpu.socket === "AM5" || cpu.socket === "LGA1851");
+        const isX3d = /x3d/i.test(cpuName);
+        const isMultiCore = /9950x|9900x|9700x|285k|265k|245k|7700x|14400f/i.test(cpuName);
+
+        const cpuGamingScore = cpuBaseScore + (isX3d ? 10 : 0) + (isModernSocket ? 6 : 0);
+        const cpuWorkScore = cpuBaseScore + (isMultiCore ? 12 : 0) + (isModernSocket ? 6 : 0);
+
+        const gpuM = getGpuMetrics(gpu) || { comp: 235, br: 112, aaa: 64, ai: 55 };
+        const gpuVram = parseCapacityGb(gpu?.nombre) || 8;
+        const isNvidia = /rtx|nvidia|geforce/i.test(gpu?.nombre || "");
+        const gpuGamingScore = Math.max(8, ((gpuM.aaa - 55) / 110) * 92 + (gpuVram >= 16 ? 8 : gpuVram >= 12 ? 4 : 0));
+        const gpuWorkScore = gpuM.ai + (gpuVram >= 16 ? 12 : gpuVram >= 12 ? 7 : 0) + (isNvidia ? 8 : 0);
+        const gpuOficinaScore = Math.min(68, 25 + (gpuM.ai - 55) * 0.7);
+
+        const ramGb = parseCapacityGb(ram?.nombre) || 16;
+        const isDdr5 = ram?.ram_tipo === "DDR5";
+        const is6000 = /6000/i.test(ram?.nombre || "");
+        const ramSpeedBonus = (isDdr5 ? 7 : 0) + (is6000 ? 4 : 0);
+
+        const ramGamingScore = (ramGb >= 32 ? 78 : 48) + (ramGb >= 64 ? 5 : 0) + ramSpeedBonus;
+        const ramWorkScore = (ramGb >= 64 ? 104 : ramGb >= 32 ? 88 : 34) + ramSpeedBonus;
+        const ramOficinaScore = (ramGb >= 32 ? 82 : 56) + (ramGb >= 64 ? 4 : 0) + ramSpeedBonus;
+
+        const ssdGb = parseStorageGb(ssd?.nombre) || 500;
+        const ssdName = (ssd?.nombre || "").toLowerCase();
+        let ssdScore = 26;
+        if (ssdGb >= 2000) ssdScore = /990\s*pro/i.test(ssdName) ? 100 : 92;
+        else if (ssdGb >= 1000) ssdScore = /sn770|pro|renegade/i.test(ssdName) ? 82 : 66;
+
+        const highTdp = isHighTdpCpu(cpu);
+        const basicCooler = isBasicCooler(cooler);
+        const cooler360 = is360Cooler(cooler);
+        let coolerScore = 30;
+        if (highTdp && basicCooler) {
+          coolerScore = -140;
+        } else if (cooler360) {
+          coolerScore = highTdp ? 92 : 52;
+        } else if (/240|peerless/i.test(cooler?.nombre || "")) {
+          coolerScore = highTdp ? 82 : 50;
+        } else if (/ak400/i.test(cooler?.nombre || "")) {
+          coolerScore = highTdp ? 40 : 48;
+        }
+
+        const caseName = (pcCase?.nombre || "").toLowerCase();
+        const fits360 = caseSupports360(pcCase);
+        let caseScore = 20 + Math.min(35, ((pcCase?.precio_publico || 1000) - 950) / 80);
+        if (cooler360 && !fits360) caseScore -= 120;
+        if (gpuM.aaa >= 120 && (pcCase?.precio_publico || 0) < 1500) caseScore -= 12;
+        if (/wifi/i.test(mobo?.nombre || "")) caseScore += 2;
+
+        const psuWatts = Number(psu?.watts || 550);
+        const isGold = /gold|atx\s*3\.1|pcie5/i.test(psu?.nombre || "");
+        const psuScore = 22 + Math.min(28, (psuWatts - 500) / 18) + (isGold ? 20 : 0);
+
+        const moboTierScore = Math.min(25, ((mobo?.precio_publico || 2000) - 1900) / 220);
+
+        if (focus === "trabajo") {
+          return (
+            0.34 * cpuWorkScore +
+            0.25 * ramWorkScore +
+            0.21 * gpuWorkScore +
+            0.10 * ssdScore +
+            0.045 * coolerScore +
+            0.025 * psuScore +
+            0.015 * caseScore +
+            0.015 * moboTierScore
+          );
+        }
+
+        if (focus === "oficina") {
+          return (
+            0.35 * ssdScore +
+            0.28 * cpuWorkScore +
+            0.20 * ramOficinaScore +
+            0.06 * coolerScore +
+            0.045 * psuScore +
+            0.035 * caseScore +
+            0.015 * moboTierScore +
+            0.015 * gpuOficinaScore
+          );
+        }
+
+        // Enfoque por defecto: gaming
+        let bottleneckPenalty = 0;
+        if (gpuM.aaa >= 120 && cpuMult < 0.96) bottleneckPenalty -= 16;
+        if (gpuM.aaa >= 140 && cpuMult < 1.05) bottleneckPenalty -= 10;
+
+        return (
+          0.52 * gpuGamingScore +
+          0.22 * cpuGamingScore +
+          0.10 * ramGamingScore +
+          0.075 * ssdScore +
+          0.04 * coolerScore +
+          0.02 * caseScore +
+          0.015 * psuScore +
+          0.01 * moboTierScore +
+          bottleneckPenalty
+        );
+      }
+
+      function computePartsCost(parts) {
+        return (
+          (parts.CPU?.precio_publico || 0) +
+          (parts["Tarjeta Madre"]?.precio_publico || 0) +
+          (parts.RAM?.precio_publico || 0) +
+          (parts.GPU?.precio_publico || 0) +
+          (parts.Almacenamiento?.precio_publico || 0) +
+          (parts.Fuente?.precio_publico || 0) +
+          (parts.Gabinete?.precio_publico || 0) +
+          (parts.Enfriamiento?.precio_publico || 0)
+        );
+      }
+
+      function getCoolersForSmartCpu(coolers, cpu) {
+        const compat = coolers.filter((c) => tokensInclude(c.socket, cpu.socket));
+        const n = (cpu?.nombre || "").toLowerCase();
+        const needsDedicated = /\b\d{4}x(?:3d)?\b|\b2[468]5k\b|\b1[34][679]00k/i.test(n) || Number(cpu?.watts || 0) >= 100;
+        if (needsDedicated) {
+          const dedicated = compat.filter((c) => !c.es_incluido);
+          if (dedicated.length > 0) return dedicated;
+        }
+        return compat;
+      }
+
+      function computeMinCompatibleBuild() {
+        const byPriceAsc = (a, b) => a.precio_publico - b.precio_publico;
+        const cpus = state.catalog.filter((p) => p.categoria === "CPU").sort(byPriceAsc);
+        const mobos = state.catalog.filter((p) => p.categoria === "Tarjeta Madre").sort(byPriceAsc);
+        const rams = state.catalog.filter((p) => p.categoria === "RAM").sort(byPriceAsc);
+        const gpus = state.catalog.filter((p) => p.categoria === "GPU").sort(byPriceAsc);
+        const ssds = state.catalog.filter((p) => p.categoria === "Almacenamiento").sort(byPriceAsc);
+        const psus = state.catalog.filter((p) => p.categoria === "Fuente").sort(byPriceAsc);
+        const cases = state.catalog.filter((p) => p.categoria === "Gabinete").sort(byPriceAsc);
+        const coolers = state.catalog.filter((p) => p.categoria === "Enfriamiento").sort(byPriceAsc);
+
+        if (!cpus.length || !mobos.length || !rams.length || !gpus.length || !ssds.length || !psus.length || !cases.length || !coolers.length) {
+          return null;
+        }
+
+        const servicePrice = (SERVICES.esencial && SERVICES.esencial.price) || 650;
+        let bestMin = null;
+
+        for (const cpu of cpus) {
+          const compatMobos = mobos.filter((m) => tokensInclude(m.socket, cpu.socket));
+          const compatCoolers = getCoolersForSmartCpu(coolers, cpu);
+          if (!compatMobos.length || !compatCoolers.length) continue;
+
+          for (const mobo of compatMobos) {
+            const compatRams = getCompatibleRamsForPlatform(rams, cpu, mobo);
+            if (!compatRams.length) continue;
+
+            const candidate = {
+              CPU: cpu,
+              "Tarjeta Madre": mobo,
+              RAM: compatRams[0],
+              GPU: gpus[0],
+              Almacenamiento: ssds[0],
+              Gabinete: cases[0],
+              Enfriamiento: compatCoolers[0],
+              Fuente: null
+            };
+            candidate.Fuente = pickMinCompatiblePsu(psus, candidate);
+            if (!candidate.Fuente) continue;
+
+            const partsCost = computePartsCost(candidate);
+            const totalCost = partsCost + servicePrice;
+            if (!bestMin || totalCost < bestMin.totalCost) {
+              bestMin = { parts: candidate, partsCost, totalCost, servicePrice };
+            }
+          }
+        }
+
+        return bestMin;
+      }
+
+      function optimizeBuildForBudget(targetTotalMxn, focus = "gaming") {
+        const minBuild = computeMinCompatibleBuild();
+        if (!minBuild) {
+          return { ok: false, reason: "empty_catalog", minTotal: 0 };
+        }
+
+        if (!Number.isFinite(targetTotalMxn) || targetTotalMxn < minBuild.totalCost) {
+          return {
+            ok: false,
+            reason: "below_minimum",
+            minTotal: minBuild.totalCost,
+            minBuild
+          };
+        }
+
+        const servicePrice = minBuild.servicePrice;
+        const partsBudget = targetTotalMxn - servicePrice;
+
+        const byPriceAsc = (a, b) => a.precio_publico - b.precio_publico;
+        const cpus = state.catalog.filter((p) => p.categoria === "CPU").sort(byPriceAsc);
+        const mobos = state.catalog.filter((p) => p.categoria === "Tarjeta Madre").sort(byPriceAsc);
+        const rams = state.catalog.filter((p) => p.categoria === "RAM").sort(byPriceAsc);
+        const gpus = state.catalog.filter((p) => p.categoria === "GPU").sort(byPriceAsc);
+        const ssds = state.catalog.filter((p) => p.categoria === "Almacenamiento").sort(byPriceAsc);
+        const psus = state.catalog.filter((p) => p.categoria === "Fuente").sort(byPriceAsc);
+        const cases = state.catalog.filter((p) => p.categoria === "Gabinete").sort(byPriceAsc);
+        const coolers = state.catalog.filter((p) => p.categoria === "Enfriamiento").sort(byPriceAsc);
+
+        const hasAny360Case = cases.some((c) => caseSupports360(c));
+        let bestOverall = null;
+
+        for (const cpu of cpus) {
+          if (cpu.precio_publico >= partsBudget) continue;
+          const compatMobos = mobos.filter((m) => tokensInclude(m.socket, cpu.socket));
+          const compatCoolers = getCoolersForSmartCpu(coolers, cpu);
+          if (!compatMobos.length || !compatCoolers.length) continue;
+
+          for (const mobo of compatMobos) {
+            const compatRams = getCompatibleRamsForPlatform(rams, cpu, mobo);
+            if (!compatRams.length) continue;
+
+            // Estado inicial mínimo compatible para esta pareja (CPU, Tarjeta Madre)
+            let current = {
+              CPU: cpu,
+              "Tarjeta Madre": mobo,
+              RAM: compatRams[0],
+              GPU: gpus[0],
+              Almacenamiento: ssds[0],
+              Gabinete: cases[0],
+              Enfriamiento: compatCoolers[0],
+              Fuente: null
+            };
+            current.Fuente = pickMinCompatiblePsu(psus, current);
+            if (!current.Fuente) continue;
+
+            let currentCost = computePartsCost(current);
+            if (currentCost > partsBudget) continue;
+
+            let currentScore = scoreSmartBuild(current, focus);
+
+            // Fase 1: Optimización greedy por relación ganancia/peso (knapsack)
+            const slotCandidates = [
+              { key: "GPU", list: gpus },
+              { key: "RAM", list: compatRams },
+              { key: "Almacenamiento", list: ssds },
+              { key: "Enfriamiento", list: compatCoolers },
+              { key: "Gabinete", list: cases },
+              { key: "Fuente", list: psus }
+            ];
+
+            let improved = true;
+            let guard = 0;
+            while (improved && guard < 40) {
+              improved = false;
+              guard++;
+              let bestStep = null;
+
+              for (const slot of slotCandidates) {
+                const currentItem = current[slot.key];
+                for (const cand of slot.list) {
+                  if (cand.id === currentItem.id) continue;
+                  if (cand.precio_publico <= currentItem.precio_publico) continue;
+
+                  const next = { ...current, [slot.key]: cand };
+
+                  // Asegurar gabinete compatible si el enfriamiento elegido es de 360mm
+                  if (slot.key === "Enfriamiento" && is360Cooler(cand) && hasAny360Case && !caseSupports360(next.Gabinete)) {
+                    const min360Case = cases.find((c) => caseSupports360(c));
+                    if (min360Case) next.Gabinete = min360Case;
+                  }
+
+                  // Asegurar fuente suficiente si cambiamos GPU/Enfriamiento/etc.
+                  const reqWatts = computeNonPsuWattsForParts(next);
+                  if (slot.key === "Fuente") {
+                    if (Number(cand.watts || 0) < reqWatts) continue;
+                  } else if (Number(next.Fuente.watts || 0) < reqWatts) {
+                    const nextPsu = pickMinCompatiblePsu(psus, next);
+                    if (!nextPsu) continue;
+                    next.Fuente = nextPsu;
+                  }
+
+                  const nextCost = computePartsCost(next);
+                  if (nextCost > partsBudget) continue;
+
+                  const deltaCost = nextCost - currentCost;
+                  const nextScore = scoreSmartBuild(next, focus);
+                  const deltaScore = nextScore - currentScore;
+                  if (deltaScore <= 0) continue;
+
+                  const efficiency = deltaScore / Math.max(90, deltaCost);
+                  if (!bestStep || efficiency > bestStep.efficiency) {
+                    bestStep = { next, nextCost, nextScore, efficiency };
+                  }
+                }
+              }
+
+              if (bestStep) {
+                current = bestStep.next;
+                currentCost = bestStep.nextCost;
+                currentScore = bestStep.nextScore;
+                improved = true;
+              }
+            }
+
+            // Fase 2: Aprovechar holgura restante con mejoras válidas sin exceder el presupuesto
+            let fillImproved = true;
+            let fillGuard = 0;
+            while (fillImproved && fillGuard < 20) {
+              fillImproved = false;
+              fillGuard++;
+              let bestFill = null;
+
+              for (const slot of slotCandidates) {
+                const currentItem = current[slot.key];
+                for (const cand of slot.list) {
+                  if (cand.id === currentItem.id) continue;
+                  if (cand.precio_publico <= currentItem.precio_publico) continue;
+
+                  const next = { ...current, [slot.key]: cand };
+                  if (slot.key === "Enfriamiento" && is360Cooler(cand) && hasAny360Case && !caseSupports360(next.Gabinete)) {
+                    const min360Case = cases.find((c) => caseSupports360(c));
+                    if (min360Case) next.Gabinete = min360Case;
+                  }
+
+                  const reqWatts = computeNonPsuWattsForParts(next);
+                  if (slot.key === "Fuente") {
+                    if (Number(cand.watts || 0) < reqWatts) continue;
+                  } else if (Number(next.Fuente.watts || 0) < reqWatts) {
+                    const nextPsu = pickMinCompatiblePsu(psus, next);
+                    if (!nextPsu) continue;
+                    next.Fuente = nextPsu;
+                  }
+
+                  const nextCost = computePartsCost(next);
+                  if (nextCost > partsBudget || nextCost <= currentCost) continue;
+
+                  const nextScore = scoreSmartBuild(next, focus);
+                  // Permitir pequeñas mejoras reales de calidad/capacidad aunque su ROI marginal haya sido menor
+                  if (nextScore >= currentScore - 0.5) {
+                    const utilizationGain = ((nextCost - currentCost) / Math.max(1000, partsBudget)) * 6;
+                    const rankMetric = nextScore - currentScore + utilizationGain;
+                    if (!bestFill || rankMetric > bestFill.rankMetric) {
+                      bestFill = { next, nextCost, nextScore, rankMetric };
+                    }
+                  }
+                }
+              }
+
+              if (bestFill && bestFill.rankMetric > 0) {
+                current = bestFill.next;
+                currentCost = bestFill.nextCost;
+                currentScore = bestFill.nextScore;
+                fillImproved = true;
+              }
+            }
+
+            // Objetivo global entre plataformas: calidad según enfoque + aprovechamiento cercano al presupuesto
+            const utilizationRatio = Math.min(1, currentCost / Math.max(1, partsBudget));
+            const globalObjective = currentScore + utilizationRatio * 8;
+
+            if (
+              !bestOverall ||
+              globalObjective > bestOverall.globalObjective ||
+              (Math.abs(globalObjective - bestOverall.globalObjective) < 0.15 && currentCost > bestOverall.partsCost)
+            ) {
+              bestOverall = {
+                parts: current,
+                partsCost: currentCost,
+                totalCost: currentCost + servicePrice,
+                servicePrice,
+                score: currentScore,
+                globalObjective
+              };
+            }
+          }
+        }
+
+        if (!bestOverall) {
+          return {
+            ok: false,
+            reason: "below_minimum",
+            minTotal: minBuild.totalCost,
+            minBuild
+          };
+        }
+
+        return { ok: true, ...bestOverall, targetBudget: targetTotalMxn };
+      }
+
+      function showSmartBudgetStatus(message, tone = "success") {
+        const box = document.getElementById("smart-budget-status");
+        if (!box) return;
+        box.className = "rounded-xl px-4 py-3 text-xs border leading-relaxed";
+        if (tone === "warning") {
+          box.classList.add("bg-amber-500/10", "border-amber-500/40", "text-amber-200");
+        } else if (tone === "info") {
+          box.classList.add("bg-[#121B2E]/90", "border-[#22D3EE]/40", "text-slate-200");
+        } else {
+          box.classList.add("bg-emerald-500/10", "border-emerald-500/40", "text-emerald-200");
+        }
+        box.textContent = message;
+        box.classList.remove("hidden");
+      }
+
+      function hideSmartBudgetStatus() {
+        const box = document.getElementById("smart-budget-status");
+        if (box) box.classList.add("hidden");
+      }
+
+      function renderSmartBudgetControls() {
+        document.querySelectorAll(".smart-focus-btn").forEach((btn) => {
+          const isActive = btn.dataset.focus === state.smartFocus;
           btn.setAttribute("aria-pressed", isActive ? "true" : "false");
           if (isActive) {
             btn.classList.add("border-[#22D3EE]", "bg-[#162744]/90", "ring-1", "ring-[#22D3EE]/50");
+            btn.classList.remove("border-[#1E3A5F]", "bg-[#0B121E]/75");
           } else {
             btn.classList.remove("border-[#22D3EE]", "bg-[#162744]/90", "ring-1", "ring-[#22D3EE]/50");
+            btn.classList.add("border-[#1E3A5F]", "bg-[#0B121E]/75");
           }
         });
+
+        const minHint = document.getElementById("smart-budget-min-hint");
+        if (minHint && state.catalog.length > 0) {
+          const minBuild = computeMinCompatibleBuild();
+          if (minBuild) {
+            minHint.textContent = `Base mínima: ${formatMXN(minBuild.totalCost)}`;
+          }
+        }
       }
 
-      function applyBudgetPreset(budgetKey, shouldScroll = true) {
-        clearSelectionSilently();
-        state.activeBudget = String(budgetKey);
+      function runSmartBudgetBuilder(shouldScroll = true) {
+        const inputEl = document.getElementById("smart-budget-input");
+        const rawVal = inputEl ? Number(inputEl.value) : state.smartBudget;
+        const targetBudget = Number.isFinite(rawVal) && rawVal > 0 ? Math.round(rawVal) : 0;
+        state.smartBudget = targetBudget;
 
-        if (state.activeBudget === "12000") {
-          state.selected.CPU = pickByKeywordCompatible("CPU", "5500");
-          state.selected["Tarjeta Madre"] = pickByKeywordCompatible("Tarjeta Madre", "b550m ds3h");
-          state.selected.RAM = pickByKeywordCompatible("RAM", "fury beast 16gb");
-          state.selected.GPU = pickByKeywordCompatible("GPU", "9050");
-          state.selected.Almacenamiento = pickByKeywordCompatible("Almacenamiento", "nv3 500gb");
-          state.selected.Fuente = pickByKeywordCompatible("Fuente", "pylon 550w");
-          state.selected.Gabinete = pickByKeywordCompatible("Gabinete", "hussar");
-          state.selected.Enfriamiento = pickByKeywordCompatible("Enfriamiento", "stock");
-          state.serviceId = "esencial";
-        } else if (state.activeBudget === "18000") {
-          state.selected.CPU = pickByKeywordCompatible("CPU", "5600");
-          state.selected["Tarjeta Madre"] = pickByKeywordCompatible("Tarjeta Madre", "b550m ds3h");
-          state.selected.RAM = pickByKeywordCompatible("RAM", "fury beast 16gb");
-          state.selected.GPU = pickByKeywordCompatible("GPU", "5060 8gb");
-          state.selected.Almacenamiento = pickByKeywordCompatible("Almacenamiento", "nv3 1tb");
-          state.selected.Fuente = pickByKeywordCompatible("Fuente", "a650bn");
-          state.selected.Gabinete = pickByKeywordCompatible("Gabinete", "valor air");
-          state.selected.Enfriamiento = pickByKeywordCompatible("Enfriamiento", "ak400");
-          state.serviceId = "esencial";
-        } else if (state.activeBudget === "25000") {
-          state.selected.CPU = pickByKeywordCompatible("CPU", "7600x");
-          state.selected["Tarjeta Madre"] = pickByKeywordCompatible("Tarjeta Madre", "b650m-p");
-          state.selected.RAM = pickByKeywordCompatible("RAM", "fury beast 32gb");
-          state.selected.GPU = pickByKeywordCompatible("GPU", "9060 xt");
-          state.selected.Almacenamiento = pickByKeywordCompatible("Almacenamiento", "sn770");
-          state.selected.Fuente = pickByKeywordCompatible("Fuente", "pylon 750w");
-          state.selected.Gabinete = pickByKeywordCompatible("Gabinete", "4000d");
-          state.selected.Enfriamiento = pickByKeywordCompatible("Enfriamiento", "peerless assassin");
-          state.serviceId = "pro";
-        } else if (state.activeBudget === "35000") {
-          state.selected.CPU = pickByKeywordCompatible("CPU", "7800x3d");
-          state.selected["Tarjeta Madre"] = pickByKeywordCompatible("Tarjeta Madre", "b650 eagle");
-          state.selected.RAM = pickByKeywordCompatible("RAM", "lancer rgb");
-          state.selected.GPU = pickByKeywordCompatible("GPU", "5070 12gb");
-          state.selected.Almacenamiento = pickByKeywordCompatible("Almacenamiento", "renegade 2tb");
-          state.selected.Fuente = pickByKeywordCompatible("Fuente", "core reactor");
-          state.selected.Gabinete = pickByKeywordCompatible("Gabinete", "h5 flow");
-          state.selected.Enfriamiento = pickByKeywordCompatible("Enfriamiento", "kraken 240");
-          state.serviceId = "pro";
+        const result = optimizeBuildForBudget(targetBudget, state.smartFocus);
+        if (!result.ok) {
+          const minMsg = result.minTotal
+            ? `El monto ingresado (${formatMXN(targetBudget)}) es menor al mínimo necesario para armar un equipo completo compatible con Armado Esencial. Te sugerimos partir de un presupuesto base de ${formatMXN(result.minTotal)}.`
+            : "Aún se están cargando los componentes del catálogo. Intenta nuevamente en un segundo.";
+          showSmartBudgetStatus(minMsg, "warning");
+          showNotice(minMsg, "warning");
+          return;
         }
 
-        const total = computeCurrentGrandTotal();
-        const labelMap = {
-          "12000": "$12,000 MXN (Entrada 1080p)",
-          "18000": "$18,000 MXN (Calidad/Precio 1080p Alto)",
-          "25000": "$25,000 MXN (AM5 Competitivo)",
-          "35000": "$35,000+ MXN (Entusiasta 1440p / IA)"
+        clearSelectionSilently();
+        for (const [key, part] of Object.entries(result.parts)) {
+          state.selected[key] = part;
+        }
+        state.serviceId = "esencial";
+        state.activeStepIndex = 0;
+
+        const focusLabels = {
+          gaming: "Gaming",
+          trabajo: "Trabajo / Diseño / IA",
+          oficina: "Estudio / Oficina"
         };
-        showNotice(
-          `Equipo optimizado para presupuesto ${labelMap[state.activeBudget] || ""} ensamblado automáticamente (${formatMXN(total)} con servicio incluido). Puedes personalizar cualquier pieza.`,
-          "success"
-        );
+        const remaining = Math.max(0, targetBudget - result.totalCost);
+        const msg = `Equipo ${focusLabels[state.smartFocus] || "a medida"} optimizado: ${result.parts.CPU.nombre.split("(")[0].trim()} + ${result.parts.GPU.nombre.split("(")[0].trim()} + ${result.parts.RAM.nombre.split("(")[0].trim()} por ${formatMXN(result.totalCost)} (incluye Armado Esencial${remaining > 0 ? ` · ${formatMXN(remaining)} debajo de tu límite` : ""}).`;
+
+        showSmartBudgetStatus(msg, "success");
+        showNotice(msg, "success");
         renderAll();
+
         if (shouldScroll) {
-          document.getElementById("armador").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("armador")?.scrollIntoView({ behavior: "smooth" });
         }
       }
 
       function applyPreset(presetKey) {
         clearSelectionSilently();
-        state.activeBudget = null;
 
         if (presetKey === "entrada") {
           state.selected.CPU = pickByKeywordCompatible("CPU", "14400f");
@@ -5110,6 +5702,17 @@
           state.selected.Enfriamiento = pickByKeywordCompatible("Enfriamiento", "ak400");
           state.serviceId = "esencial";
           showNotice("Se cargó la base AM5 Equilibrada (Ryzen 5 7600X + RTX 5060). Lista para personalizar.", "success");
+        } else if (presetKey === "estrella2026") {
+          state.selected.CPU = pickByKeywordCompatible("CPU", "7600x");
+          state.selected["Tarjeta Madre"] = pickByKeywordCompatible("Tarjeta Madre", "b650m-p");
+          state.selected.RAM = pickByKeywordCompatible("RAM", "16gb");
+          state.selected.GPU = pickByKeywordCompatible("GPU", "5060 8gb");
+          state.selected.Almacenamiento = pickByKeywordCompatible("Almacenamiento", "nv3 1tb");
+          state.selected.Fuente = pickByKeywordCompatible("Fuente", "a650bn");
+          state.selected.Gabinete = pickByKeywordCompatible("Gabinete", "valor air");
+          state.selected.Enfriamiento = pickByKeywordCompatible("Enfriamiento", "ak400");
+          state.serviceId = "esencial";
+          showNotice("Se cargó la Configuración Estrella 2026 (Ryzen 5 7600X + RTX 5060 8GB + 16GB DDR5 + SSD NVMe 1TB). Lista para personalizar.", "success");
         } else if (presetKey === "pro") {
           state.selected.CPU = pickByKeywordCompatible("CPU", "7800x3d");
           state.selected["Tarjeta Madre"] = pickByKeywordCompatible("Tarjeta Madre", "b650 eagle");
@@ -5124,6 +5727,27 @@
         }
 
         renderAll();
+      }
+
+      function updateHeroStarBuildPrice() {
+        const priceEl = document.getElementById("hero-star-build-price");
+        if (!priceEl || !Array.isArray(state.catalog) || state.catalog.length === 0) return;
+        const ids = [
+          "cpu-ryzen-5-7600x",
+          "mobo-msi-pro-b650m-p",
+          "ram-corsair-vengeance-16gb-ddr5",
+          "gpu-rtx-5060-8gb",
+          "ssd-kingston-nv3-1tb",
+          "psu-msi-mag-a650bn-650w",
+          "case-xpg-valor-air",
+          "cooler-deepcool-ak400"
+        ];
+        const partsSum = ids.reduce((acc, id) => {
+          const item = state.catalog.find((p) => p.id === id);
+          return acc + (item ? item.precio_publico : 0);
+        }, 0);
+        const total = partsSum + (SERVICES.esencial ? SERVICES.esencial.price : 650);
+        priceEl.textContent = formatMXN(total);
       }
 
       // =========================================================================
@@ -7029,7 +7653,8 @@
       }
 
       function renderAll() {
-        renderBudgetCards();
+        renderSmartBudgetControls();
+        updateHeroStarBuildPrice();
         renderCaseVisualizer();
         renderStepsNav();
         renderComponentsGrid();
@@ -7185,12 +7810,59 @@
           if (e.target.id === "admin-commission-panel") closeAdminCommissionPanel();
         });
 
-        // Asistente Rápido de Presupuesto en el Hero
-        document.querySelectorAll(".budget-preset-btn").forEach((btn) => {
+        // Cotizador Inteligente por Presupuesto Libre
+        const smartBudgetInput = document.getElementById("smart-budget-input");
+        const smartBudgetSlider = document.getElementById("smart-budget-slider");
+
+        if (smartBudgetInput && smartBudgetSlider) {
+          smartBudgetInput.addEventListener("input", () => {
+            const val = Number(smartBudgetInput.value);
+            state.smartBudget = Number.isFinite(val) && val > 0 ? Math.round(val) : 0;
+            const clamped = Math.min(60000, Math.max(10000, state.smartBudget || 10000));
+            smartBudgetSlider.value = String(clamped);
+          });
+
+          smartBudgetInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              runSmartBudgetBuilder(true);
+            }
+          });
+
+          smartBudgetSlider.addEventListener("input", () => {
+            const val = Number(smartBudgetSlider.value) || 16500;
+            state.smartBudget = val;
+            smartBudgetInput.value = String(val);
+          });
+        }
+
+        document.querySelectorAll(".smart-focus-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            applyBudgetPreset(btn.dataset.budget, true);
+            state.smartFocus = btn.dataset.focus || "gaming";
+            renderSmartBudgetControls();
           });
         });
+
+        const smartBuildBtn = document.getElementById("btn-smart-budget-build");
+        if (smartBuildBtn) {
+          smartBuildBtn.addEventListener("click", () => runSmartBudgetBuilder(true));
+        }
+
+        const smartClearBtn = document.getElementById("btn-smart-budget-clear");
+        if (smartClearBtn) {
+          smartClearBtn.addEventListener("click", () => {
+            clearSelectionSilently();
+            state.activeStepIndex = 0;
+            state.searchQuery = "";
+            state.tierFilter = "todos";
+            state.brandFilter = "todas";
+            const searchEl = document.getElementById("search-component");
+            if (searchEl) searchEl.value = "";
+            hideSmartBudgetStatus();
+            hideNotice();
+            renderAll();
+          });
+        }
 
         // Selector de entrega (sincronizado entre resumen lateral y modal Checkout)
         document.querySelectorAll(".delivery-option-btn").forEach((btn) => {
@@ -7374,29 +8046,22 @@
           });
         });
 
-        // Presets y limpiar
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
-          btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
-        });
-
+        // Accesos directos en el Hero
         const heroPresetBtn = document.getElementById("btn-preset-hero");
         if (heroPresetBtn) {
           heroPresetBtn.addEventListener("click", () => {
-            applyBudgetPreset("18000", true);
+            applyPreset("estrella2026");
+            document.getElementById("armador")?.scrollIntoView({ behavior: "smooth" });
           });
         }
 
-        document.getElementById("btn-reset-build").addEventListener("click", () => {
-          clearSelectionSilently();
-          state.activeBudget = null;
-          state.activeStepIndex = 0;
-          state.searchQuery = "";
-          state.tierFilter = "todos";
-          state.brandFilter = "todas";
-          document.getElementById("search-component").value = "";
-          hideNotice();
-          renderAll();
-        });
+        const heroStarBuildBtn = document.getElementById("btn-load-hero-star-build");
+        if (heroStarBuildBtn) {
+          heroStarBuildBtn.addEventListener("click", () => {
+            applyPreset("estrella2026");
+            document.getElementById("armador")?.scrollIntoView({ behavior: "smooth" });
+          });
+        }
 
         document.getElementById("inline-notice-close").addEventListener("click", hideNotice);
 
