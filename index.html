@@ -2516,6 +2516,64 @@
             </div>
           </div>
 
+          <!-- 1C. Consultar Envío y Disponibilidad por Componente (Solo Panel Admin) -->
+          <div id="admin-logistics-section" class="rounded-xl bg-[#0B121E]/95 border border-[#22D3EE]/35 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-display text-sm font-bold text-[#F8FAFC]">
+                  🚚 Consultar Envío y Disponibilidad por Componente
+                </p>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  Busca cualquier pieza del catálogo (esté o no en el carrito) para ver costo real, llegada estimada a Toluca / Edo. Méx. y verificar existencias en vivo.
+                </p>
+              </div>
+              <span
+                id="admin-logistics-count"
+                class="px-2 py-0.5 rounded-md text-[10px] font-mono-num font-semibold bg-[#162744] text-[#22D3EE] border border-[#22D3EE]/35 shrink-0"
+              >
+                0 piezas
+              </span>
+            </div>
+
+            <!-- Buscador + Desplegable de Componente Individual -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div class="sm:col-span-5 relative">
+                <label for="admin-logistics-search" class="sr-only">Filtrar componente del catálogo</label>
+                <input
+                  type="text"
+                  id="admin-logistics-search"
+                  autocomplete="off"
+                  placeholder="🔎 Filtrar por nombre, marca o categoría..."
+                  class="w-full bg-[#121B2E] border border-[#1E3A5F] focus:border-[#22D3EE] rounded-xl pl-3 pr-7 py-2 text-xs text-[#F8FAFC] placeholder-slate-500 transition-colors"
+                />
+                <button
+                  type="button"
+                  id="btn-admin-logistics-clear"
+                  aria-label="Limpiar filtro de componente"
+                  class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-slate-400 hover:text-white hover:bg-[#1E3A5F]/60 flex items-center justify-center text-xs cursor-pointer"
+                >
+                  ×
+                </button>
+              </div>
+              <div class="sm:col-span-7">
+                <label for="admin-logistics-select" class="sr-only">Seleccionar componente del catálogo</label>
+                <select
+                  id="admin-logistics-select"
+                  class="w-full bg-[#121B2E] border border-[#1E3A5F] focus:border-[#22D3EE] rounded-xl px-3 py-2 text-xs text-[#F8FAFC] transition-colors cursor-pointer"
+                >
+                  <option value="">Selecciona un componente del catálogo...</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Tarjeta de Logística del Proveedor -->
+            <div id="admin-logistics-card" class="rounded-xl bg-[#121B2E]/90 border border-[#1E3A5F] p-3.5">
+              <p class="text-xs text-slate-400">
+                Selecciona o busca un componente para consultar costo real, fecha exacta de entrega a Toluca / Edo. Méx. y regla de envío del proveedor.
+              </p>
+            </div>
+          </div>
+
           <!-- 2. Comisión Global (0% a 25%) -->
           <div class="rounded-xl bg-[#0B121E]/85 border border-[#1E3A5F] p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -3245,6 +3303,8 @@
         appliedCouponCode: null,
         couponErrorText: "",
         adminUnlocked: false,
+        adminLogisticsQuery: "",
+        adminLogisticsItemId: "",
         adminMargins: loadAdminMarginsFromStorage(),
         selected: {
           CPU: null,
@@ -3467,8 +3527,8 @@
             ? Math.round(precioFinalRaw)
             : Math.round(precioProveedor * (1 + margenPorcentaje / 100));
 
-        const rawStore = raw.url_tienda || raw.url_afiliado || raw.enlace_afiliado || "";
-        const rawDias = parseInt(String(raw.dias_envio_proveedor ?? ""), 10);
+        const rawStore = raw.url_compra || raw.url_tienda || raw.url_afiliado || raw.enlace_afiliado || "";
+        const rawDias = parseInt(String(raw.dias_envio_proveedor ?? raw.dias_entrega ?? ""), 10);
         const diasEnvioProveedor = Number.isFinite(rawDias) && rawDias > 0 ? rawDias : 3;
         const stableId = raw.id
           ? String(raw.id).trim()
@@ -3485,6 +3545,7 @@
           ram_tipo: String(raw.ram_tipo ?? "N/A").trim().toUpperCase(),
           watts,
           dias_envio_proveedor: diasEnvioProveedor,
+          proveedor: raw.proveedor ? String(raw.proveedor).trim() : "",
           precio_proveedor: precioProveedor,
           default_margen_porcentaje: margenPorcentaje,
           margen_porcentaje: margenPorcentaje,
@@ -8256,7 +8317,7 @@
         return match ? match.default_margen_porcentaje : 8;
       }
 
-      function renderAdminProfitCalculator() {
+      function renderAdminProfitCalculator(skipLogisticsCard = false) {
         const supplierEl = document.getElementById("admin-profit-supplier");
         const partsEl = document.getElementById("admin-profit-parts");
         const serviceEl = document.getElementById("admin-profit-service");
@@ -8301,6 +8362,10 @@
             ? ` · CFDI +16% IVA (${formatMXN(pricing.ivaAmount)} no incluido en ganancia)`
             : "";
           metaEl.textContent = `${selectedItems.length} piezas en cotización · Margen promedio en piezas: ${avgPct}% · ${modeLabel}${couponNote}${invoiceNote}.`;
+        }
+        const isEditingLiveCost = document.activeElement && document.activeElement.id === "admin-logistics-cost-input";
+        if (!skipLogisticsCard && !isEditingLiveCost) {
+          renderAdminLogisticsCard();
         }
       }
 
@@ -8797,10 +8862,469 @@
         }
       }
 
+      function getSupplierShippingRule(item, storeName) {
+        if (!item) return { isFree: false, label: "—", detail: "" };
+        if (item.es_incluido && item.precio_proveedor === 0) {
+          return {
+            isFree: true,
+            label: "Envío gratis (incluido con CPU)",
+            detail: "Viene incluido dentro de la caja del procesador, sin costo de guía adicional."
+          };
+        }
+
+        const cost = Number(item.precio_proveedor) || 0;
+        const isBulky = item.categoria === "Gabinete" || item.categoria === "Monitor";
+        const lowerStore = String(storeName || "").toLowerCase();
+
+        if (lowerStore.includes("amazon")) {
+          if (cost >= 299) {
+            return {
+              isFree: true,
+              label: "Envío GRATIS individual (Amazon MX)",
+              detail: "Califica para envío gratuito individual a Toluca / Edo. Méx. (compra ≥ $299 MXN o Amazon Prime)."
+            };
+          }
+          return {
+            isFree: false,
+            label: "Guía estimada: ~$99 MXN",
+            detail: "Debajo de $299 MXN genera guía estándar en Amazon MX (gratis con Prime o al combinar piezas)."
+          };
+        }
+
+        if (lowerStore.includes("ddtech")) {
+          if (cost >= 2999 && !isBulky) {
+            return {
+              isFree: true,
+              label: "Envío GRATIS individual (DDTech)",
+              detail: "Supera el mínimo promocional de $2,999 MXN en pieza estándar (confirmar vigencia al CP de Toluca)."
+            };
+          }
+          return {
+            isFree: false,
+            label: isBulky ? "Guía estimada: ~$219 – $299 MXN" : "Guía estimada: ~$169 – $219 MXN",
+            detail: isBulky
+              ? "Artículo voluminoso (gabinete/monitor): DDTech cotiza paquetería individual por volumen."
+              : "Pedidos individuales menores a $2,999 MXN pagan guía de paquetería a Toluca / Edo. Méx."
+          };
+        }
+
+        if (lowerStore.includes("cyberpuerta")) {
+          return {
+            isFree: false,
+            label: isBulky ? "Guía estimada: ~$249 – $329 MXN" : "Guía estimada: ~$149 – $219 MXN",
+            detail: "Cyberpuerta calcula envío individual por almacén de origen y código postal (conviene agrupar piezas del mismo almacén)."
+          };
+        }
+
+        if (lowerStore.includes("mercado")) {
+          if (cost >= 299) {
+            return {
+              isFree: true,
+              label: "Envío GRATIS individual (Mercado Libre)",
+              detail: "Califica para envío gratis Full / estándar a Toluca / Edo. Méx. (≥ $299 MXN)."
+            };
+          }
+          return {
+            isFree: false,
+            label: "Guía estimada: ~$95 – $140 MXN",
+            detail: "Piezas menores a $299 MXN requieren carrito acumulado para envío gratis."
+          };
+        }
+
+        if (cost >= 2500 && !isBulky) {
+          return {
+            isFree: true,
+            label: "Posible envío gratis individual",
+            detail: "Monto alto; confirmar cobertura sin costo de guía a Toluca / Edo. Méx. en la tienda."
+          };
+        }
+        return {
+          isFree: false,
+          label: "Guía estimada: ~$150 – $220 MXN",
+          detail: "Confirmar costo exacto de guía con código postal en la página del proveedor."
+        };
+      }
+
+      function buildCleanStoreSearchQuery(item) {
+        if (!item || !item.nombre) return "";
+        const stripped = String(item.nombre)
+          .replace(/\s*\([^)]*\)/g, " ")
+          .replace(/\s{2,}/g, " ")
+          .replace(/^[\s/·-]+|[\s/·-]+$/g, "")
+          .trim();
+        return stripped || String(item.nombre).trim();
+      }
+
+      function cleanStoreVerificationUrl(rawUrl, cleanQuery) {
+        const amazonFallback = `https://www.amazon.com.mx/s?k=${encodeURIComponent(cleanQuery)}`;
+        if (!rawUrl) return amazonFallback;
+        try {
+          const parsed = new URL(rawUrl);
+          const host = parsed.hostname.toLowerCase();
+          if (host.includes("amazon") && parsed.pathname.startsWith("/s") && parsed.searchParams.has("k")) {
+            parsed.searchParams.set("k", cleanQuery);
+            return parsed.toString();
+          }
+          if (host.includes("cyberpuerta") && parsed.searchParams.has("searchparam")) {
+            parsed.searchParams.set("searchparam", cleanQuery);
+            return parsed.toString();
+          }
+          if (host.includes("ddtech") && parsed.pathname.toLowerCase().includes("/buscar/")) {
+            return `https://ddtech.mx/productos/buscar/${encodeURIComponent(cleanQuery)}`;
+          }
+          return rawUrl;
+        } catch {
+          return rawUrl;
+        }
+      }
+
+      function calculateSinglePartLogistics(item) {
+        const storeName = item.proveedor || detectStoreName(item.url_tienda);
+        const regDays = Number.isFinite(item.dias_envio_proveedor) && item.dias_envio_proveedor > 0
+          ? item.dias_envio_proveedor
+          : 3;
+        const lowerStore = storeName.toLowerCase();
+
+        let minDays = Math.max(1, regDays - 1);
+        let maxDays = Math.max(minDays + 1, regDays);
+        if (lowerStore.includes("ddtech") || lowerStore.includes("cyberpuerta")) {
+          minDays = Math.max(2, regDays - 1);
+          maxDays = Math.max(minDays + 1, regDays + 1);
+        } else if (regDays <= 2) {
+          minDays = 1;
+          maxDays = 2;
+        } else if (regDays === 3) {
+          minDays = 2;
+          maxDays = 3;
+        } else {
+          minDays = Math.max(2, regDays - 1);
+          maxDays = regDays;
+        }
+
+        const today = new Date();
+        const minDate = addBusinessDays(today, minDays);
+        const maxDate = addBusinessDays(today, maxDays);
+        const minDateText = formatCalendarDateES(minDate);
+        const maxDateText = formatCalendarDateES(maxDate);
+        const rangeDaysText = `${minDays}–${maxDays} días hábiles`;
+        const exactCalendarText =
+          minDateText === maxDateText ? minDateText : `${minDateText} al ${maxDateText}`;
+
+        const shippingRule = getSupplierShippingRule(item, storeName);
+        const cleanSearchTerm = buildCleanStoreSearchQuery(item);
+        const amazonUrl = `https://www.amazon.com.mx/s?k=${encodeURIComponent(cleanSearchTerm)}`;
+        const ddtechUrl = `https://ddtech.mx/productos/buscar/${encodeURIComponent(cleanSearchTerm)}`;
+        const cyberpuertaUrl = `https://www.cyberpuerta.mx/index.php?cl=search&searchparam=${encodeURIComponent(cleanSearchTerm)}`;
+        const primaryUrl = cleanStoreVerificationUrl(item.url_tienda, cleanSearchTerm);
+
+        return {
+          storeName,
+          cleanSearchTerm,
+          regDays,
+          minDays,
+          maxDays,
+          rangeDaysText,
+          exactCalendarText,
+          shippingRule,
+          primaryUrl,
+          amazonUrl,
+          ddtechUrl,
+          cyberpuertaUrl
+        };
+      }
+
+      function applyAdminLiveSupplierCost(item, rawCost) {
+        if (!item) return;
+        const parsed = parseFloat(String(rawCost).replace(/[^0-9.]/g, ""));
+        if (!Number.isFinite(parsed) || parsed < 0) return;
+        const nextCost = Math.round(parsed);
+
+        if (item.original_precio_proveedor === undefined) {
+          item.original_precio_proveedor = item.precio_proveedor;
+        }
+        item.precio_proveedor = nextCost;
+
+        recalculateCatalogPrices();
+
+        // Sincronizar si esta pieza también está seleccionada actualmente en el carrito
+        if (state.selected[item.categoria] && state.selected[item.categoria].id === item.id) {
+          state.selected[item.categoria].precio_proveedor = item.precio_proveedor;
+          state.selected[item.categoria].precio_publico = item.precio_publico;
+          state.selected[item.categoria].margen_porcentaje = item.margen_porcentaje;
+        }
+
+        // Actualizar texto de la opción en el selector desplegable sin reiniciar el foco
+        const selectEl = document.getElementById("admin-logistics-select");
+        if (selectEl) {
+          const opt = Array.from(selectEl.options).find((o) => o.value === item.id);
+          if (opt) {
+            opt.textContent = `${item.nombre} · Costo ${formatMXN(item.precio_proveedor)}`;
+          }
+        }
+
+        // Actualizar indicadores en vivo dentro de la tarjeta sin reconstruir el input enfocado
+        const marginMx = Math.max(0, item.precio_publico - item.precio_proveedor);
+        const publicMetaEl = document.getElementById("admin-logistics-public-meta");
+        if (publicMetaEl) {
+          publicMetaEl.textContent = `Público: ${formatMXN(item.precio_publico)} · Margen: +${formatMXN(marginMx)} (${item.margen_porcentaje}%)`;
+        }
+
+        const resetBtn = document.getElementById("btn-admin-logistics-reset-cost");
+        if (resetBtn) {
+          const isModified = item.original_precio_proveedor !== undefined && item.precio_proveedor !== item.original_precio_proveedor;
+          resetBtn.classList.toggle("hidden", !isModified);
+        }
+
+        const info = calculateSinglePartLogistics(item);
+        const shippingBadge = document.getElementById("admin-logistics-shipping-badge");
+        const shippingDetail = document.getElementById("admin-logistics-shipping-detail");
+        if (shippingBadge) {
+          shippingBadge.className = `px-2 py-0.5 rounded-md border text-[10px] font-semibold ${
+            info.shippingRule.isFree
+              ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40"
+              : "bg-amber-500/15 text-amber-200 border-amber-400/40"
+          }`;
+          shippingBadge.textContent = `${info.shippingRule.isFree ? "✅" : "📦"} ${info.shippingRule.label}`;
+        }
+        if (shippingDetail) {
+          shippingDetail.textContent = info.shippingRule.detail;
+        }
+
+        // Recalcular en vivo precios públicos, resumen, tarjetas y utilidad neta
+        updateHeroStarBuildPrice();
+        renderComponentsGrid();
+        renderSummaryPanel();
+        renderAdminProfitCalculator(true);
+        if (state.surtidoItems && state.surtidoItems.length > 0) {
+          renderWorkshopSurtidoPanel();
+        }
+      }
+
+      function renderAdminLogisticsSelector() {
+        const selectEl = document.getElementById("admin-logistics-select");
+        const countEl = document.getElementById("admin-logistics-count");
+        if (!selectEl) return;
+
+        const q = normalizePerfText(state.adminLogisticsQuery || "");
+        const filtered = state.catalog.filter((item) => {
+          if (!q) return true;
+          const hay = normalizePerfText(`${item.nombre} ${item.categoria} ${item.marca} ${item.socket} ${item.proveedor || ""}`);
+          return hay.includes(q);
+        });
+
+        if (countEl) {
+          countEl.textContent =
+            filtered.length === state.catalog.length
+              ? `${state.catalog.length} piezas`
+              : `${filtered.length} de ${state.catalog.length}`;
+        }
+
+        if (filtered.length === 0) {
+          selectEl.innerHTML = `<option value="">Sin coincidencias en el catálogo</option>`;
+          renderAdminLogisticsCard(null);
+          return;
+        }
+
+        // Mantener pieza elegida si sigue en resultados; si no, elegir la primera coincidencia
+        const stillPresent = filtered.some((i) => i.id === state.adminLogisticsItemId);
+        if (!stillPresent) {
+          state.adminLogisticsItemId = filtered[0].id;
+        }
+
+        const groupsHtml = STEPS.map((step) => {
+          const catItems = filtered.filter((i) => i.categoria === step.key);
+          if (catItems.length === 0) return "";
+          const options = catItems
+            .map((item) => {
+              const selectedAttr = item.id === state.adminLogisticsItemId ? "selected" : "";
+              return `<option value="${escapeHtml(item.id)}" ${selectedAttr}>${escapeHtml(item.nombre)} · Costo ${formatMXN(item.precio_proveedor)}</option>`;
+            })
+            .join("");
+          return `<optgroup label="${escapeHtml(step.title)} (${catItems.length})">${options}</optgroup>`;
+        }).join("");
+
+        selectEl.innerHTML = groupsHtml;
+        selectEl.value = state.adminLogisticsItemId;
+        renderAdminLogisticsCard();
+      }
+
+      function renderAdminLogisticsCard(explicitItem) {
+        const cardEl = document.getElementById("admin-logistics-card");
+        if (!cardEl) return;
+
+        const item =
+          explicitItem !== undefined
+            ? explicitItem
+            : state.catalog.find((i) => i.id === state.adminLogisticsItemId) || null;
+
+        if (!item) {
+          cardEl.innerHTML = `
+            <p class="text-xs text-slate-400">
+              No se encontró ningún componente con ese filtro. Prueba con otro modelo o limpia la búsqueda.
+            </p>
+          `;
+          return;
+        }
+
+        const info = calculateSinglePartLogistics(item);
+        const inCurrentCart = Boolean(state.selected[item.categoria] && state.selected[item.categoria].id === item.id);
+        const marginMx = Math.max(0, item.precio_publico - item.precio_proveedor);
+        const isCostModified =
+          item.original_precio_proveedor !== undefined && item.precio_proveedor !== item.original_precio_proveedor;
+        const shippingBadgeCls = info.shippingRule.isFree
+          ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40"
+          : "bg-amber-500/15 text-amber-200 border-amber-400/40";
+
+        const thumbHtml = item.imagen_url
+          ? `<img src="${escapeHtml(item.imagen_url)}" alt="${escapeHtml(item.nombre)}" class="w-12 h-12 object-contain rounded-lg bg-slate-950/80 border border-[#1E3A5F] p-1 shrink-0" referrerpolicy="no-referrer" onerror="this.style.display='none';" />`
+          : "";
+
+        cardEl.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              ${thumbHtml}
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-1.5 py-0.5 rounded bg-[#0B121E] border border-[#1E3A5F] text-[10px] font-semibold text-[#22D3EE]">
+                    ${escapeHtml(item.categoria)}
+                  </span>
+                  <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold ${
+                    inCurrentCart
+                      ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/35"
+                      : "bg-[#0B121E] text-slate-400 border-[#1E3A5F]"
+                  }">
+                    ${inCurrentCart ? "✓ En carrito actual" : "Consulta individual"}
+                  </span>
+                </div>
+                <p class="font-display text-xs sm:text-sm font-bold text-[#F8FAFC] mt-1 leading-snug">
+                  ${escapeHtml(item.nombre)}
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Proveedor y Costo Real editable en vivo -->
+              <div class="p-3 rounded-lg bg-[#0B121E]/90 border border-[#1E3A5F]/80 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
+                    Proveedor y Costo Real (sin comisión)
+                  </p>
+                  <button
+                    type="button"
+                    id="btn-admin-logistics-reset-cost"
+                    class="${isCostModified ? "" : "hidden"} text-[10px] font-semibold text-amber-300 hover:underline cursor-pointer shrink-0"
+                    title="Restablecer al costo original del catálogo"
+                  >
+                    Restablecer
+                  </button>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-[#22D3EE] truncate">${escapeHtml(info.storeName)}</span>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="font-mono-num text-xs font-bold text-[#22D3EE]">$</span>
+                    <input
+                      type="number"
+                      id="admin-logistics-cost-input"
+                      min="0"
+                      max="250000"
+                      step="10"
+                      inputmode="numeric"
+                      value="${item.precio_proveedor}"
+                      aria-label="Ajustar costo real de proveedor en MXN"
+                      title="Edita el costo real si subió o bajó en tienda para recalcular al instante"
+                      class="w-24 bg-[#121B2E] border border-[#1E3A5F] focus:border-[#22D3EE] rounded-lg px-2 py-1 text-right font-mono-num text-sm font-extrabold text-[#F8FAFC] transition-colors"
+                    />
+                    <span class="font-mono-num text-[10px] font-semibold text-slate-400">MXN</span>
+                  </div>
+                </div>
+                <p id="admin-logistics-public-meta" class="text-[10.5px] font-mono-num text-slate-400">
+                  Público: ${formatMXN(item.precio_publico)} · Margen: +${formatMXN(marginMx)} (${item.margen_porcentaje}%)
+                </p>
+              </div>
+
+              <!-- Tiempo estimado a Toluca / Edo. Méx. -->
+              <div class="p-3 rounded-lg bg-[#0B121E]/90 border border-[#1E3A5F]/80 space-y-1">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
+                  Entrega estimada · Toluca / Edo. Méx.
+                </p>
+                <p class="text-xs font-bold text-[#F8FAFC]">
+                  📅 ${escapeHtml(info.rangeDaysText)} <span class="text-[10px] font-mono-num text-slate-400 font-normal">(base ${info.regDays} d)</span>
+                </p>
+                <p class="text-[11px] text-emerald-300 font-medium leading-snug">
+                  Si se pide hoy: <span class="font-semibold">${escapeHtml(info.exactCalendarText)}</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Regla de Envío del Proveedor -->
+            <div class="p-3 rounded-lg bg-[#0B121E]/90 border border-[#1E3A5F]/80 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
+                  Regla de Envío del Proveedor
+                </p>
+                <span id="admin-logistics-shipping-badge" class="px-2 py-0.5 rounded-md border text-[10px] font-semibold ${shippingBadgeCls}">
+                  ${info.shippingRule.isFree ? "✅" : "📦"} ${escapeHtml(info.shippingRule.label)}
+                </span>
+              </div>
+              <p id="admin-logistics-shipping-detail" class="text-[11px] text-slate-300 leading-relaxed">
+                ${escapeHtml(info.shippingRule.detail)}
+              </p>
+            </div>
+
+            <!-- Botón directo Verificar envío real en tienda + accesos rápidos (búsqueda limpia sin paréntesis) -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
+              <a
+                href="${escapeHtml(info.primaryUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Buscar &quot;${escapeHtml(info.cleanSearchTerm)}&quot; en ${escapeHtml(info.storeName)}"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#1E62D0] hover:bg-[#2570EA] border border-[#22D3EE]/50 text-white text-xs font-semibold transition-colors whitespace-nowrap"
+              >
+                <span>🌐 Verificar envío real en tienda (${escapeHtml(info.storeName)})</span>
+              </a>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="text-slate-500">Comparar en:</span>
+                <a href="${escapeHtml(info.amazonUrl)}" target="_blank" rel="noopener noreferrer" title="Buscar &quot;${escapeHtml(info.cleanSearchTerm)}&quot; en Amazon MX" class="px-2 py-1 rounded-md bg-[#0B121E] hover:bg-[#162744] border border-[#1E3A5F] text-slate-300 hover:text-[#22D3EE] transition-colors">Amazon MX</a>
+                <a href="${escapeHtml(info.ddtechUrl)}" target="_blank" rel="noopener noreferrer" title="Buscar &quot;${escapeHtml(info.cleanSearchTerm)}&quot; en DDTech" class="px-2 py-1 rounded-md bg-[#0B121E] hover:bg-[#162744] border border-[#1E3A5F] text-slate-300 hover:text-[#22D3EE] transition-colors">DDTech</a>
+                <a href="${escapeHtml(info.cyberpuertaUrl)}" target="_blank" rel="noopener noreferrer" title="Buscar &quot;${escapeHtml(info.cleanSearchTerm)}&quot; en Cyberpuerta" class="px-2 py-1 rounded-md bg-[#0B121E] hover:bg-[#162744] border border-[#1E3A5F] text-slate-300 hover:text-[#22D3EE] transition-colors">Cyberpuerta</a>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Ajuste rápido de Costo Real en vivo
+        const costInput = document.getElementById("admin-logistics-cost-input");
+        if (costInput) {
+          costInput.addEventListener("input", () => {
+            if (costInput.value === "") return;
+            applyAdminLiveSupplierCost(item, costInput.value);
+          });
+          costInput.addEventListener("blur", () => {
+            if (costInput.value === "" || Number(costInput.value) < 0) {
+              costInput.value = String(item.precio_proveedor);
+            } else {
+              applyAdminLiveSupplierCost(item, costInput.value);
+              costInput.value = String(item.precio_proveedor);
+            }
+          });
+        }
+
+        const resetBtn = document.getElementById("btn-admin-logistics-reset-cost");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            if (item.original_precio_proveedor !== undefined) {
+              applyAdminLiveSupplierCost(item, item.original_precio_proveedor);
+              if (costInput) costInput.value = String(item.precio_proveedor);
+            }
+          });
+        }
+      }
+
       function openAdminCommissionPanel() {
         const panel = document.getElementById("admin-commission-panel");
         if (!panel) return;
         renderAdminCommissionControls();
+        renderAdminLogisticsSelector();
         panel.style.display = "";
         panel.classList.remove("hidden");
       }
@@ -8904,7 +9428,40 @@
           if (e.target.id === "admin-pin-modal") closeAdminPinModal();
         });
 
-        // Controles del Panel Flotante de Comisiones y Ganancia Neta
+        // Controles del Panel Flotante de Comisiones, Logística y Ganancia Neta
+        const adminLogisticsSearch = document.getElementById("admin-logistics-search");
+        const adminLogisticsClear = document.getElementById("btn-admin-logistics-clear");
+        const adminLogisticsSelect = document.getElementById("admin-logistics-select");
+
+        if (adminLogisticsSearch) {
+          adminLogisticsSearch.addEventListener("input", () => {
+            state.adminLogisticsQuery = adminLogisticsSearch.value;
+            if (adminLogisticsClear) {
+              adminLogisticsClear.classList.toggle("hidden", !adminLogisticsSearch.value.trim());
+            }
+            renderAdminLogisticsSelector();
+          });
+        }
+
+        if (adminLogisticsClear) {
+          adminLogisticsClear.addEventListener("click", () => {
+            state.adminLogisticsQuery = "";
+            if (adminLogisticsSearch) {
+              adminLogisticsSearch.value = "";
+              adminLogisticsSearch.focus();
+            }
+            adminLogisticsClear.classList.add("hidden");
+            renderAdminLogisticsSelector();
+          });
+        }
+
+        if (adminLogisticsSelect) {
+          adminLogisticsSelect.addEventListener("change", () => {
+            state.adminLogisticsItemId = adminLogisticsSelect.value;
+            renderAdminLogisticsCard();
+          });
+        }
+
         const globalToggle = document.getElementById("admin-use-global-toggle");
         const globalRange = document.getElementById("admin-global-range");
         const globalNumber = document.getElementById("admin-global-number");
