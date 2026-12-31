@@ -1177,17 +1177,8 @@
                   </p>
                 </div>
 
-                <!-- Controles de búsqueda y ordenamiento -->
+                <!-- Ordenamiento -->
                 <div class="flex items-center gap-2.5 shrink-0">
-                  <div class="relative">
-                    <label for="search-component" class="sr-only">Buscar componente</label>
-                    <input
-                      type="search"
-                      id="search-component"
-                      placeholder="Buscar modelo..."
-                      class="w-40 sm:w-48 bg-[#0B121E]/90 border border-[#1E3A5F] rounded-lg pl-3 pr-3 py-2 text-xs text-[#F8FAFC] placeholder-slate-500 focus:border-[#22D3EE] transition-colors"
-                    />
-                  </div>
                   <label for="sort-component" class="sr-only">Ordenar por</label>
                   <select
                     id="sort-component"
@@ -1198,6 +1189,52 @@
                     <option value="watts-asc">Watts: menor a mayor</option>
                   </select>
                 </div>
+              </div>
+
+              <!-- Buscador Rápido de Componentes (en esta categoría o en todo el catálogo) -->
+              <div class="mt-4 px-4 sm:px-6">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-2 rounded-xl bg-[#0B121E]/90 border border-[#1E3A5F] focus-within:border-[#22D3EE]/80 transition-colors">
+                  <div class="relative flex-1 min-w-0">
+                    <label for="search-component" class="sr-only">Buscar componente</label>
+                    <input
+                      type="text"
+                      id="search-component"
+                      autocomplete="off"
+                      placeholder="🔍 Buscar modelo específico en esta categoría o en todo el catálogo..."
+                      class="w-full bg-transparent pl-2.5 pr-8 py-1.5 text-xs sm:text-[13px] text-[#F8FAFC] placeholder-slate-400 focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      id="btn-clear-component-search"
+                      aria-label="Limpiar búsqueda de componente"
+                      class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-slate-400 hover:text-white hover:bg-[#1E3A5F]/70 flex items-center justify-center text-sm cursor-pointer"
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0 pt-1.5 sm:pt-0 border-t sm:border-t-0 sm:border-l border-[#1E3A5F]/80 sm:pl-2" role="group" aria-label="Alcance de búsqueda">
+                    <button
+                      type="button"
+                      id="btn-search-scope-all"
+                      data-scope="all"
+                      class="search-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer bg-[#1E62D0] text-white border border-[#22D3EE]/60"
+                    >
+                      Todo el catálogo
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-search-scope-cat"
+                      data-scope="category"
+                      class="search-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer bg-[#121B2E] text-slate-400 border border-[#1E3A5F] hover:text-white hover:border-[#22D3EE]/50"
+                    >
+                      Esta categoría
+                    </button>
+                  </div>
+                </div>
+                <div
+                  id="global-search-banner"
+                  class="hidden mt-2.5 px-3.5 py-2 rounded-xl bg-[#162744]/85 border border-[#22D3EE]/45 text-xs text-slate-200 flex flex-wrap items-center justify-between gap-2"
+                ></div>
               </div>
 
               <!-- Barra para saltar pasos opcionales (Monitor, Teclado, Mouse) -->
@@ -2574,6 +2611,81 @@
             </div>
           </div>
 
+          <!-- 1D. Buscador Libre de Piezas Especiales en Tiendas (Solo Panel Admin) -->
+          <div id="admin-special-part-section" class="rounded-xl bg-[#0B121E]/95 border border-amber-400/35 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-display text-sm font-bold text-[#F8FAFC]">
+                  🔎 Buscador Libre de Piezas Especiales en Tiendas
+                </p>
+                <p class="text-xs text-slate-400 mt-0.5">
+                  Escribe cualquier modelo o variante especial para cotizar en vivo en Amazon MX, DDTech o Cyberpuerta sin salir del panel.
+                </p>
+              </div>
+              <span
+                id="admin-special-part-badge"
+                class="px-2 py-0.5 rounded-md text-[10px] font-mono-num font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/35 shrink-0"
+              >
+                Cotización libre
+              </span>
+            </div>
+
+            <div class="relative">
+              <label for="admin-special-part-input" class="sr-only">Buscar pieza especial en tiendas</label>
+              <input
+                type="text"
+                id="admin-special-part-input"
+                autocomplete="off"
+                placeholder="🔎 Buscar pieza especial en tiendas (ej. Ryzen 5 5600X)"
+                class="w-full bg-[#121B2E] border border-[#1E3A5F] focus:border-amber-400 rounded-xl pl-3.5 pr-9 py-2.5 text-xs sm:text-[13px] text-[#F8FAFC] placeholder-slate-500 transition-colors"
+              />
+              <button
+                type="button"
+                id="btn-admin-special-clear"
+                aria-label="Limpiar búsqueda de pieza especial"
+                class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-slate-400 hover:text-white hover:bg-[#1E3A5F]/60 flex items-center justify-center text-sm cursor-pointer"
+              >
+                ×
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <a
+                id="btn-admin-special-amazon"
+                href="https://www.amazon.com.mx/s?k=%22Ryzen%205%205600X%22"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-empty="true"
+                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/45 hover:border-amber-300 transition-colors opacity-60"
+              >
+                🛒 Amazon MX ↗
+              </a>
+              <a
+                id="btn-admin-special-ddtech"
+                href="https://ddtech.mx/productos/buscar/Ryzen%205%205600X"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-empty="true"
+                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-cyan-200 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/45 hover:border-cyan-300 transition-colors opacity-60"
+              >
+                ⚡ DDTech ↗
+              </a>
+              <a
+                id="btn-admin-special-cyberpuerta"
+                href="https://www.cyberpuerta.mx/index.php?cl=search&searchparam=Ryzen%205%205600X"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-empty="true"
+                class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-sky-200 bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/45 hover:border-sky-300 transition-colors opacity-60"
+              >
+                📦 Cyberpuerta ↗
+              </a>
+            </div>
+            <p id="admin-special-part-hint" class="text-[11px] text-slate-400">
+              Escribe un modelo arriba (ej. <span class="font-mono-num text-slate-300">Ryzen 5 5600X</span>) para buscar directo en las 3 tiendas.
+            </p>
+          </div>
+
           <!-- 2. Comisión Global (0% a 25%) -->
           <div class="rounded-xl bg-[#0B121E]/85 border border-[#1E3A5F] p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -3119,9 +3231,11 @@
       //    Se usa automáticamente si ./catalogo.json no está disponible.
       // =========================================================================
       const CATALOGO_RESPALDO = [
-        // --- CPUs (15) ---
+        // --- CPUs (17) ---
         { id: "cpu-ryzen-5-5500", categoria: "CPU", nombre: "AMD Ryzen 5 5500 (6 Núcleos / 12 Hilos)", marca: "AMD", gama: "economico", socket: "AM4", ram_tipo: "DDR4", watts: 65, dias_envio_proveedor: 3, precio_proveedor: 1690, margen_porcentaje: 8, url_tienda: "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+5500", imagen_url: "https://mipc.com.mx/media/catalog/product/i/c/icecat_1354600_d479ca3581b4_0.jpg" },
         { id: "cpu-ryzen-5-5600", categoria: "CPU", nombre: "AMD Ryzen 5 5600 (6 Núcleos / 12 Hilos)", marca: "AMD", gama: "economico", socket: "AM4", ram_tipo: "DDR4", watts: 65, dias_envio_proveedor: 3, precio_proveedor: 2250, margen_porcentaje: 8, url_tienda: "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+5600", imagen_url: "https://mipc.com.mx/media/catalog/product/6/1/61493538.jpg" },
+        { id: "cpu-ryzen-5-5600x", categoria: "CPU", nombre: "AMD Ryzen 5 5600X (6 Núcleos / 12 Hilos · AM4)", marca: "AMD", gama: "calidad-precio", socket: "AM4", ram_tipo: "DDR4", watts: 65, dias_envio_proveedor: 3, precio_proveedor: 2590, margen_porcentaje: 8, url_tienda: "https://www.amazon.com.mx/s?k=%22AMD%20Ryzen%205%205600X%22", imagen_url: "https://www.cyberpuerta.mx/img/product/L/CP-AMD-100-100000065BOX-1.jpg" },
+        { id: "cpu-ryzen-7-5700x", categoria: "CPU", nombre: "AMD Ryzen 7 5700X (8 Núcleos / 16 Hilos · AM4)", marca: "AMD", gama: "calidad-precio", socket: "AM4", ram_tipo: "DDR4", watts: 65, dias_envio_proveedor: 3, precio_proveedor: 3190, margen_porcentaje: 8, url_tienda: "https://www.amazon.com.mx/s?k=%22AMD%20Ryzen%207%205700X%22", imagen_url: "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100000926WOF-bdcf08.jpg" },
         { id: "cpu-intel-i5-12400f", categoria: "CPU", nombre: "Intel Core i5-12400F (6 Núcleos / 12 Hilos)", marca: "Intel", gama: "economico", socket: "LGA1700", ram_tipo: "DDR4/DDR5", watts: 65, dias_envio_proveedor: 3, precio_proveedor: 2390, margen_porcentaje: 8, url_tienda: "https://www.amazon.com.mx/s?k=Intel+Core+i5+12400F", imagen_url: "https://www.cyberpuerta.mx/img/product/XL/CP-INTEL-BX8071512400F-f001ce.jpg" },
         { id: "cpu-intel-i5-14400f", categoria: "CPU", nombre: "Intel Core i5-14400F (10 Núcleos / 16 Hilos)", marca: "Intel", gama: "calidad-precio", socket: "LGA1700", ram_tipo: "DDR4/DDR5", watts: 65, dias_envio_proveedor: 3, precio_proveedor: 3150, margen_porcentaje: 8, url_tienda: "https://www.amazon.com.mx/s?k=Intel+Core+i5+14400F", imagen_url: "https://www.cyberpuerta.mx/img/product/XL/CP-INTEL-BX8071514400F-e6b9cf.jpg" },
         { id: "cpu-ryzen-5-7600x", categoria: "CPU", nombre: "AMD Ryzen 5 7600X (6 Núcleos / 5.3 GHz)", marca: "AMD", gama: "calidad-precio", socket: "AM5", ram_tipo: "DDR5", watts: 105, dias_envio_proveedor: 3, precio_proveedor: 3890, margen_porcentaje: 7, url_tienda: "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+7600X", imagen_url: "https://mipc.com.mx/media/catalog/product/i/c/icecat_7592658_7d83bae0ad68_0.jpg" },
@@ -3282,6 +3396,7 @@
         smartBudget: 16500,
         smartFocus: "gaming",
         searchQuery: "",
+        searchScope: "all",
         tierFilter: "todos",
         brandFilter: "todas",
         sortBy: "price-asc",
@@ -3939,7 +4054,8 @@
         if (name.includes("245k") || name.includes("9600x") || name.includes("7700") || name.includes("14600")) return 1.10;
         if (name.includes("7600") || name.includes("7500")) return 1.02;
         if (name.includes("14400") || name.includes("13400") || name.includes("5700x3d")) return 0.95;
-        if (name.includes("12400")) return 0.91;
+        if (name.includes("5700x")) return 0.94;
+        if (name.includes("12400") || name.includes("5600x")) return 0.91;
         if (name.includes("5600")) return 0.88;
         if (name.includes("5500")) return 0.83;
         // Fallback por precio para modelos adicionales cargados desde catalogo.json
@@ -6996,7 +7112,9 @@
           else if (n.includes("245k") || n.includes("7700x")) pct = 86;
           else if (n.includes("9600x")) pct = 84;
           else if (n.includes("7600x")) pct = 78;
+          else if (n.includes("5700x")) pct = 74;
           else if (n.includes("14400f")) pct = 72;
+          else if (n.includes("5600x")) pct = 66;
           else if (n.includes("5600")) pct = 62;
           else if (n.includes("12400f")) pct = 58;
           else if (n.includes("5500")) pct = 46;
@@ -7367,24 +7485,88 @@
           brandRow.innerHTML = "";
         }
 
-        // Aplicar filtros de Gama, Marca, Búsqueda y Ordenamiento
-        let items = [...baseItems];
-        if (state.tierFilter !== "todos") {
-          items = items.filter((i) => i.gama === state.tierFilter);
-        }
-        if (state.brandFilter !== "todas") {
-          items = items.filter((i) => i.marca === state.brandFilter);
+        // Sincronizar botón de limpiar y botones de alcance del buscador rápido
+        const clearSearchBtn = document.getElementById("btn-clear-component-search");
+        const globalBanner = document.getElementById("global-search-banner");
+        const query = state.searchQuery.trim().toLowerCase();
+        const queryTokens = query ? query.split(/\s+/).filter(Boolean) : [];
+        const isGlobalSearch = Boolean(query && state.searchScope === "all");
+
+        if (clearSearchBtn) {
+          clearSearchBtn.classList.toggle("hidden", !query);
         }
 
-        const query = state.searchQuery.trim().toLowerCase();
-        if (query) {
-          items = items.filter(
-            (i) =>
-              i.nombre.toLowerCase().includes(query) ||
-              i.marca.toLowerCase().includes(query) ||
-              i.socket.toLowerCase().includes(query) ||
-              i.ram_tipo.toLowerCase().includes(query)
-          );
+        document.querySelectorAll(".search-scope-btn").forEach((btn) => {
+          const active = btn.dataset.scope === state.searchScope;
+          btn.className = active
+            ? "search-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap cursor-pointer bg-[#1E62D0] text-white border border-[#22D3EE]/60"
+            : "search-scope-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer bg-[#121B2E] text-slate-400 border border-[#1E3A5F] hover:text-white hover:border-[#22D3EE]/50";
+        });
+
+        const matchesComponentQuery = (item) => {
+          if (queryTokens.length === 0) return true;
+          const stepInfo = STEPS.find((s) => s.key === item.categoria);
+          const haystack = [
+            item.nombre,
+            item.marca,
+            item.categoria,
+            stepInfo ? stepInfo.label : "",
+            stepInfo ? stepInfo.title : "",
+            item.socket,
+            item.ram_tipo,
+            TIER_LABELS[item.gama] || item.gama || ""
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return queryTokens.every((tok) => haystack.includes(tok));
+        };
+
+        // Aplicar filtros de Gama, Marca, Búsqueda (en categoría actual o en todo el catálogo) y Ordenamiento
+        let items = isGlobalSearch ? state.catalog.filter(matchesComponentQuery) : [...baseItems];
+
+        if (!isGlobalSearch) {
+          if (state.tierFilter !== "todos") {
+            items = items.filter((i) => i.gama === state.tierFilter);
+          }
+          if (state.brandFilter !== "todas") {
+            items = items.filter((i) => i.marca === state.brandFilter);
+          }
+          if (query) {
+            items = items.filter(matchesComponentQuery);
+          }
+        }
+
+        // Mostrar banner informativo cuando la búsqueda global está activa
+        if (globalBanner) {
+          if (isGlobalSearch) {
+            globalBanner.classList.remove("hidden");
+            globalBanner.innerHTML = `
+              <span>
+                🔎 Buscando <strong class="text-[#22D3EE]">"${escapeHtml(state.searchQuery.trim())}"</strong> en todo el catálogo:
+                <strong class="font-mono-num text-[#F8FAFC]">${items.length}</strong> ${items.length === 1 ? "resultado" : "resultados"}.
+              </span>
+              <button
+                type="button"
+                id="btn-exit-global-search"
+                class="text-[11px] font-semibold text-[#22D3EE] hover:text-white underline cursor-pointer"
+              >
+                Limpiar búsqueda
+              </button>
+            `;
+            const exitBtn = document.getElementById("btn-exit-global-search");
+            if (exitBtn) {
+              exitBtn.addEventListener("click", () => {
+                state.searchQuery = "";
+                const input = document.getElementById("search-component");
+                if (input) input.value = "";
+                renderComponentsGrid();
+              });
+            }
+          } else {
+            globalBanner.classList.add("hidden");
+            globalBanner.innerHTML = "";
+          }
         }
 
         items.sort((a, b) => {
@@ -7394,21 +7576,46 @@
         });
 
         if (items.length === 0) {
+          const catalogHitsCount = !isGlobalSearch && query ? state.catalog.filter(matchesComponentQuery).length : 0;
           grid.innerHTML = `
-            <div class="md:col-span-2 py-12 px-6 text-center rounded-xl border border-dashed border-[#1E3A5F] bg-[#0B121E]/80">
+            <div class="md:col-span-2 xl:col-span-3 py-10 px-6 text-center rounded-xl border border-dashed border-[#1E3A5F] bg-[#0B121E]/80">
               <p class="font-display text-sm font-semibold text-[#F8FAFC]">No encontramos componentes con esta combinación de filtros</p>
               <p class="text-xs text-slate-400 mt-1.5">
-                Prueba cambiar la gama, la marca o limpiar el texto de búsqueda.
+                ${
+                  catalogHitsCount > 0
+                    ? `No hubo coincidencias en ${escapeHtml(step.label)}, pero hay <strong class="text-[#22D3EE]">${catalogHitsCount}</strong> en otras categorías del catálogo.`
+                    : "Prueba cambiar la gama, la marca o limpiar el texto de búsqueda."
+                }
               </p>
-              <button
-                type="button"
-                id="btn-clear-step-filters"
-                class="mt-4 px-3.5 py-2 text-xs font-semibold text-white bg-[#1E62D0] hover:bg-[#2570EA] border border-[#22D3EE]/35 rounded-lg transition-colors cursor-pointer"
-              >
-                Restablecer filtros
-              </button>
+              <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+                ${
+                  catalogHitsCount > 0
+                    ? `<button
+                        type="button"
+                        id="btn-switch-search-all"
+                        class="px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/40 rounded-lg transition-colors cursor-pointer"
+                      >
+                        Ver ${catalogHitsCount} en todo el catálogo
+                      </button>`
+                    : ""
+                }
+                <button
+                  type="button"
+                  id="btn-clear-step-filters"
+                  class="px-3.5 py-2 text-xs font-semibold text-white bg-[#1E62D0] hover:bg-[#2570EA] border border-[#22D3EE]/35 rounded-lg transition-colors cursor-pointer"
+                >
+                  Restablecer filtros
+                </button>
+              </div>
             </div>
           `;
+          const switchAllBtn = document.getElementById("btn-switch-search-all");
+          if (switchAllBtn) {
+            switchAllBtn.addEventListener("click", () => {
+              state.searchScope = "all";
+              renderComponentsGrid();
+            });
+          }
           const clearBtn = document.getElementById("btn-clear-step-filters");
           if (clearBtn) {
             clearBtn.addEventListener("click", () => {
@@ -7422,8 +7629,6 @@
           return;
         }
 
-        const currentSelected = state.selected[step.key];
-
         // Ajustar densidad de la cuadrícula según Vista Simple vs Modo Pro
         grid.className = isSimpleView
           ? "mt-5 px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5"
@@ -7431,11 +7636,16 @@
 
         grid.innerHTML = items
           .map((item) => {
-            const isChosen = currentSelected && currentSelected.id === item.id;
+            const itemSelected = state.selected[item.categoria];
+            const isChosen = itemSelected && itemSelected.id === item.id;
+            const itemStep = STEPS.find((s) => s.key === item.categoria) || step;
             const isPsuUnderpowered =
-              step.key === "Fuente" && power.recommendedPsuWatts > 0 && item.watts < power.recommendedPsuWatts;
+              item.categoria === "Fuente" && power.recommendedPsuWatts > 0 && item.watts < power.recommendedPsuWatts;
             const badge = getComponentBadge(item);
             const level = getComponentPowerLevel(item);
+            const globalCatPill = isGlobalSearch
+              ? `<span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#0B121E]/90 text-[#22D3EE] border border-[#22D3EE]/40 backdrop-blur-sm">${escapeHtml(itemStep.label)}</span>`
+              : "";
 
             const cardBorder = isChosen
               ? "border-[#22D3EE] bg-[#162744]/90 shadow-[0_0_22px_rgba(34,211,238,0.13)]"
@@ -7472,6 +7682,7 @@
                 >
                   <div class="space-y-2.5 min-w-0">
                     <div class="relative w-full h-28 bg-slate-900/90 border border-slate-700/50 rounded-xl p-2 overflow-hidden flex items-center justify-center shadow-[inset_0_0_20px_rgba(2,6,23,0.55)]">
+                      ${globalCatPill}
                       ${mediaHtml}
                       <div class="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-t from-slate-950/30 via-transparent to-slate-950/10"></div>
                     </div>
@@ -7542,6 +7753,7 @@
                 <div class="space-y-3 min-w-0">
                   <div class="relative w-full h-36 bg-slate-900/90 border border-slate-700/50 rounded-xl p-2 overflow-hidden flex items-center justify-center shadow-[inset_0_0_22px_rgba(2,6,23,0.6)]">
                     ${badgeHtml}
+                    ${globalCatPill}
                     ${mediaHtml}
                     <div class="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-t from-slate-950/35 via-transparent to-slate-950/15"></div>
                   </div>
@@ -9462,6 +9674,77 @@
           });
         }
 
+        // Buscador Libre de Piezas Especiales en Tiendas (Panel Admin)
+        const adminSpecialInput = document.getElementById("admin-special-part-input");
+        const adminSpecialClear = document.getElementById("btn-admin-special-clear");
+        const adminSpecialAmazon = document.getElementById("btn-admin-special-amazon");
+        const adminSpecialDdtech = document.getElementById("btn-admin-special-ddtech");
+        const adminSpecialCyberpuerta = document.getElementById("btn-admin-special-cyberpuerta");
+        const adminSpecialHint = document.getElementById("admin-special-part-hint");
+
+        const updateAdminSpecialStoreLinks = () => {
+          if (!adminSpecialInput) return;
+          const raw = adminSpecialInput.value || "";
+          const texto = raw
+            .replace(/\s*\([^)]*\)/g, " ")
+            .replace(/"/g, "")
+            .replace(/\s{2,}/g, " ")
+            .trim();
+          const hasText = texto.length > 0;
+          const term = hasText ? texto : "Ryzen 5 5600X";
+
+          const amazonUrl = `https://www.amazon.com.mx/s?k=%22${encodeURIComponent(term)}%22`;
+          const ddtechUrl = `https://ddtech.mx/productos/buscar/${encodeURIComponent(term)}`;
+          const cyberpuertaUrl = `https://www.cyberpuerta.mx/index.php?cl=search&searchparam=${encodeURIComponent(term)}`;
+
+          if (adminSpecialClear) {
+            adminSpecialClear.classList.toggle("hidden", !raw.trim());
+          }
+          if (adminSpecialAmazon) {
+            adminSpecialAmazon.href = amazonUrl;
+            adminSpecialAmazon.dataset.empty = hasText ? "false" : "true";
+            adminSpecialAmazon.classList.toggle("opacity-60", !hasText);
+          }
+          if (adminSpecialDdtech) {
+            adminSpecialDdtech.href = ddtechUrl;
+            adminSpecialDdtech.dataset.empty = hasText ? "false" : "true";
+            adminSpecialDdtech.classList.toggle("opacity-60", !hasText);
+          }
+          if (adminSpecialCyberpuerta) {
+            adminSpecialCyberpuerta.href = cyberpuertaUrl;
+            adminSpecialCyberpuerta.dataset.empty = hasText ? "false" : "true";
+            adminSpecialCyberpuerta.classList.toggle("opacity-60", !hasText);
+          }
+          if (adminSpecialHint) {
+            adminSpecialHint.innerHTML = hasText
+              ? `Listo para buscar <strong class="font-mono-num text-amber-300">"${escapeHtml(texto)}"</strong> directo en Amazon MX, DDTech o Cyberpuerta.`
+              : `Escribe un modelo arriba (ej. <span class="font-mono-num text-slate-300">Ryzen 5 5600X</span>) para buscar directo en las 3 tiendas.`;
+          }
+        };
+
+        if (adminSpecialInput) {
+          adminSpecialInput.addEventListener("input", updateAdminSpecialStoreLinks);
+          updateAdminSpecialStoreLinks();
+        }
+        if (adminSpecialClear) {
+          adminSpecialClear.addEventListener("click", () => {
+            if (adminSpecialInput) {
+              adminSpecialInput.value = "";
+              adminSpecialInput.focus();
+            }
+            updateAdminSpecialStoreLinks();
+          });
+        }
+        [adminSpecialAmazon, adminSpecialDdtech, adminSpecialCyberpuerta].forEach((linkEl) => {
+          if (!linkEl) return;
+          linkEl.addEventListener("click", (e) => {
+            if (linkEl.dataset.empty === "true" && adminSpecialInput) {
+              e.preventDefault();
+              adminSpecialInput.focus();
+            }
+          });
+        });
+
         const globalToggle = document.getElementById("admin-use-global-toggle");
         const globalRange = document.getElementById("admin-global-range");
         const globalNumber = document.getElementById("admin-global-number");
@@ -9723,10 +10006,30 @@
           });
         });
 
-        // Búsqueda y ordenamiento
-        document.getElementById("search-component").addEventListener("input", (e) => {
-          state.searchQuery = e.target.value;
-          renderComponentsGrid();
+        // Búsqueda rápida (categoría actual o todo el catálogo) y ordenamiento
+        const searchComponentInput = document.getElementById("search-component");
+        const clearComponentSearchBtn = document.getElementById("btn-clear-component-search");
+        if (searchComponentInput) {
+          searchComponentInput.addEventListener("input", (e) => {
+            state.searchQuery = e.target.value;
+            renderComponentsGrid();
+          });
+        }
+        if (clearComponentSearchBtn) {
+          clearComponentSearchBtn.addEventListener("click", () => {
+            state.searchQuery = "";
+            if (searchComponentInput) {
+              searchComponentInput.value = "";
+              searchComponentInput.focus();
+            }
+            renderComponentsGrid();
+          });
+        }
+        document.querySelectorAll(".search-scope-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.searchScope = btn.dataset.scope === "category" ? "category" : "all";
+            renderComponentsGrid();
+          });
         });
 
         document.getElementById("sort-component").addEventListener("change", (e) => {

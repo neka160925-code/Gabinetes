@@ -32,6 +32,38 @@
     "dias_envio_proveedor": 3
   },
   {
+    "id": "cpu-ryzen-5-5600x",
+    "categoria": "CPU",
+    "nombre": "AMD Ryzen 5 5600X (6 Núcleos / 12 Hilos · AM4)",
+    "marca": "AMD",
+    "gama": "calidad-precio",
+    "socket": "AM4",
+    "ram_tipo": "DDR4",
+    "watts": 65,
+    "precio_respaldo": 2590,
+    "margen_porcentaje": 8,
+    "url_tienda": "https://www.amazon.com.mx/s?k=%22AMD%20Ryzen%205%205600X%22",
+    "url_afiliado": "https://www.amazon.com.mx/s?k=%22AMD%20Ryzen%205%205600X%22",
+    "imagen_url": "https://www.cyberpuerta.mx/img/product/L/CP-AMD-100-100000065BOX-1.jpg",
+    "dias_envio_proveedor": 3
+  },
+  {
+    "id": "cpu-ryzen-7-5700x",
+    "categoria": "CPU",
+    "nombre": "AMD Ryzen 7 5700X (8 Núcleos / 16 Hilos · AM4)",
+    "marca": "AMD",
+    "gama": "calidad-precio",
+    "socket": "AM4",
+    "ram_tipo": "DDR4",
+    "watts": 65,
+    "precio_respaldo": 3190,
+    "margen_porcentaje": 8,
+    "url_tienda": "https://www.amazon.com.mx/s?k=%22AMD%20Ryzen%207%205700X%22",
+    "url_afiliado": "https://www.amazon.com.mx/s?k=%22AMD%20Ryzen%207%205700X%22",
+    "imagen_url": "https://www.cyberpuerta.mx/img/product/XL/CP-AMD-100-100000926WOF-bdcf08.jpg",
+    "dias_envio_proveedor": 3
+  },
+  {
     "id": "cpu-intel-i5-12400f",
     "categoria": "CPU",
     "nombre": "Intel Core i5-12400F (6 Núcleos / 12 Hilos)",
