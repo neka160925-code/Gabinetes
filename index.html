@@ -359,6 +359,9 @@
           background: #ffffff !important;
           background-image: none !important;
           color: #0f172a !important;
+          opacity: 1 !important;
+          height: auto !important;
+          overflow: visible !important;
           -webkit-print-color-adjust: exact;
           print-color-adjust: exact;
         }
@@ -369,9 +372,14 @@
           display: block !important;
           position: static !important;
           width: 100% !important;
+          opacity: 1 !important;
+          visibility: visible !important;
           color: #0f172a !important;
           background: #ffffff !important;
           font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        }
+        #formal-quote-print-sheet * {
+          visibility: visible !important;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -8380,21 +8388,48 @@
         }
 
         async function loadLogoDataUrl() {
-          if (cachedLogoDataUrl !== null) return cachedLogoDataUrl;
+          if (cachedLogoDataUrl) return cachedLogoDataUrl;
           try {
             const resp = await fetch("./logo.png", { cache: "force-cache" });
-            if (!resp.ok) throw new Error("Logo HTTP " + resp.status);
+            if (!resp.ok) throw new Error("Logo HTTP " + responseStatusText(resp));
             const blob = await resp.blob();
-            cachedLogoDataUrl = await new Promise((resolve) => {
+            const dataUrl = await new Promise((resolve) => {
               const reader = new FileReader();
               reader.onloadend = () => resolve(typeof reader.result === "string" ? reader.result : "");
               reader.onerror = () => resolve("");
               reader.readAsDataURL(blob);
             });
+            if (dataUrl) {
+              cachedLogoDataUrl = dataUrl;
+              return cachedLogoDataUrl;
+            }
           } catch {
-            cachedLogoDataUrl = "";
+            // Intentar recuperar el logo ya cargado en el navbar si fetch falla
+            try {
+              const navImg = document.querySelector("#navbar-logo-trigger img");
+              if (navImg && navImg.complete && navImg.naturalWidth > 0) {
+                const c = document.createElement("canvas");
+                c.width = navImg.naturalWidth;
+                c.height = navImg.naturalHeight;
+                const ctx = c.getContext("2d");
+                if (ctx) {
+                  ctx.drawImage(navImg, 0, 0);
+                  const fallbackUrl = c.toDataURL("image/png");
+                  if (fallbackUrl && fallbackUrl !== "data:,") {
+                    cachedLogoDataUrl = fallbackUrl;
+                    return cachedLogoDataUrl;
+                  }
+                }
+              }
+            } catch {
+              // Ignorar si el canvas no permite exportar
+            }
           }
-          return cachedLogoDataUrl;
+          return "";
+        }
+
+        function responseStatusText(resp) {
+          return resp ? String(resp.status || "") : "";
         }
 
         function buildFormalQuotePrintHtml(folio, options = {}, logoDataUrl = "") {
@@ -8895,6 +8930,339 @@
           `;
         }
 
+        function waitForFontsReady(timeoutMs = 900) {
+          if (!document.fonts || !document.fonts.ready) return Promise.resolve();
+          return Promise.race([
+            document.fonts.ready.catch(() => {}),
+            new Promise((resolve) => setTimeout(resolve, timeoutMs))
+          ]);
+        }
+
+        function waitForImagesReady(containerEl, timeoutMs = 2500) {
+          if (!containerEl) return Promise.resolve();
+          const imgs = Array.from(containerEl.querySelectorAll("img"));
+          if (imgs.length === 0) return Promise.resolve();
+          return Promise.race([
+            Promise.all(
+              imgs.map(
+                (img) =>
+                  new Promise((resolve) => {
+                    const finalize = () => {
+                      if (typeof img.decode === "function") {
+                        img.decode().then(resolve).catch(resolve);
+                      } else {
+                        resolve();
+                      }
+                    };
+                    if (img.complete) {
+                      finalize();
+                    } else {
+                      img.addEventListener("load", finalize, { once: true });
+                      img.addEventListener("error", resolve, { once: true });
+                    }
+                  })
+              )
+            ),
+            new Promise((resolve) => setTimeout(resolve, timeoutMs))
+          ]);
+        }
+
+        function waitForNextFrames(frames = 2) {
+          return new Promise((resolve) => {
+            const step = (remaining) => {
+              if (remaining <= 0) {
+                resolve();
+                return;
+              }
+              requestAnimationFrame(() => step(remaining - 1));
+            };
+            step(frames);
+          });
+        }
+
+        function validateCapturedCanvas(canvas) {
+          if (!canvas || !canvas.width || !canvas.height) {
+            throw new Error("El canvas de captura PDF está vacío (dimensiones 0x0).");
+          }
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          if (!ctx) {
+            throw new Error("No se pudo acceder al contexto 2D del canvas PDF.");
+          }
+          const w = canvas.width;
+          const h = canvas.height;
+          const data = ctx.getImageData(0, 0, w, h).data;
+          const stepX = Math.max(2, Math.floor(w / 140));
+          const stepY = Math.max(2, Math.floor(h / 180));
+          let nonWhiteSamples = 0;
+          let darkTextSamples = 0;
+
+          for (let y = 0; y < h; y += stepY) {
+            for (let x = 0; x < w; x += stepX) {
+              const idx = (y * w + x) * 4;
+              const r = data[idx];
+              const g = data[idx + 1];
+              const b = data[idx + 2];
+              const a = data[idx + 3];
+              if (a > 20 && (r < 245 || g < 245 || b < 245)) {
+                nonWhiteSamples++;
+                if (r < 120 && g < 120 && b < 140) {
+                  darkTextSamples++;
+                }
+              }
+            }
+          }
+
+          if (nonWhiteSamples < 120 || darkTextSamples < 25) {
+            throw new Error("La captura PDF resultó prácticamente en blanco.");
+          }
+        }
+
+        function getJsPdfConstructor() {
+          if (window.jspdf && typeof window.jspdf.jsPDF === "function") return window.jspdf.jsPDF;
+          if (typeof window.jsPDF === "function") return window.jsPDF;
+          return null;
+        }
+
+        function generateDirectVectorPdfFallback(folio, options = {}, logoDataUrl = "", filename = "Documento-SoporteGL.pdf") {
+          const JsPdfCtor = getJsPdfConstructor();
+          if (!JsPdfCtor) return false;
+
+          const isReceipt = options.mode === "receipt";
+          const isActa = options.mode === "acta";
+          const doc = new JsPdfCtor({ orientation: "portrait", unit: "pt", format: "letter" });
+          const pageW = doc.internal.pageSize.getWidth();
+          const pageH = doc.internal.pageSize.getHeight();
+          const marginX = 36;
+          const contentW = pageW - marginX * 2;
+
+          const now = new Date();
+          const fechaEmision = now.toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
+          const horaEmision = now.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+
+          const selectedEntries = STEPS.map((step) => ({ step, item: state.selected[step.key] })).filter((e) => e.item);
+          const partsSubtotal = selectedEntries.reduce((acc, e) => acc + e.item.precio_publico, 0);
+          const service = SERVICES[state.serviceId] || SERVICES.esencial;
+          const pricing = calculateOrderPricing(partsSubtotal, service.price);
+          const isInvoice = Boolean(pricing.requiresInvoice);
+          const rfcClean = String(options.invoiceRfc !== undefined ? options.invoiceRfc : state.invoiceRfc || "").trim();
+
+          // Fondo blanco explícito + cabecera azul marino
+          doc.setFillColor(255, 255, 255);
+          doc.rect(0, 0, pageW, pageH, "F");
+          doc.setFillColor(11, 18, 30);
+          doc.rect(marginX, 28, contentW, 68, "F");
+          doc.setFillColor(34, 211, 238);
+          doc.rect(marginX, 94, contentW, 2.5, "F");
+
+          let titleX = marginX + 14;
+          if (logoDataUrl && logoDataUrl.startsWith("data:image/")) {
+            try {
+              doc.addImage(logoDataUrl, "PNG", marginX + 12, 38, 42, 42);
+              titleX = marginX + 64;
+            } catch {
+              // Continuar sin imagen si el formato no es compatible
+            }
+          }
+
+          doc.setTextColor(255, 255, 255);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(13);
+          doc.text("SOPORTE GL · Diagnóstico y Armado de PC", titleX, 50);
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8.5);
+          doc.setTextColor(203, 213, 225);
+          doc.text("Toluca y Zona Metropolitana · Entrega personal sin costo ($0 MXN)", titleX, 65);
+          doc.setTextColor(34, 211, 238);
+          doc.text("WhatsApp Taller: +52 722 723 4136 · soportegl.mx", titleX, 79);
+
+          const docTypeLabel = isActa
+            ? "ACTA DE ENTREGA Y CONFORMIDAD"
+            : isReceipt
+            ? "COMPROBANTE OFICIAL · PAGADO 100%"
+            : "COTIZACIÓN FORMAL";
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8.5);
+          doc.setTextColor(34, 211, 238);
+          doc.text(docTypeLabel, pageW - marginX - 12, 48, { align: "right" });
+          doc.setTextColor(255, 255, 255);
+          doc.setFontSize(10.5);
+          doc.text(`Folio: ${folio}`, pageW - marginX - 12, 64, { align: "right" });
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8.5);
+          doc.setTextColor(148, 163, 184);
+          doc.text(`${fechaEmision} · ${horaEmision} hrs`, pageW - marginX - 12, 78, { align: "right" });
+
+          let y = 114;
+          doc.setTextColor(15, 23, 42);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9.5);
+          if (isActa) {
+            const recipientName = String(options.recipientName || "").trim() || "Cliente Receptor";
+            doc.text(`Recibe de Conformidad: ${recipientName}`, marginX, y);
+            y += 14;
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8.5);
+            doc.text("Lugar de entrega: Toluca / Valle de Toluca, Edo. Méx.", marginX, y);
+            y += 16;
+          } else if (isReceipt) {
+            const clientName = String(options.clientName || "").trim() || "Cliente Particular / Mostrador";
+            const payMethod = String(options.paymentMethod || "Transferencia SPEI (100%)").trim();
+            doc.text(`Cliente: ${clientName}   |   Método de Pago: ${payMethod}   |   PAGADO 100%`, marginX, y);
+            y += 16;
+          }
+
+          if (!isActa && isInvoice) {
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(8.5);
+            doc.setTextColor(30, 58, 138);
+            doc.text(`FACTURA FISCAL CFDI 4.0 (+16% IVA)${rfcClean ? ` · RFC / Razón Social: ${rfcClean}` : ""}`, marginX, y);
+            y += 14;
+          }
+
+          // Encabezado de tabla
+          doc.setFillColor(11, 18, 30);
+          doc.rect(marginX, y, contentW, 20, "F");
+          doc.setTextColor(255, 255, 255);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8.5);
+          doc.text("CATEGORÍA", marginX + 8, y + 13);
+          doc.text("COMPONENTE", marginX + 106, y + 13);
+          doc.text(isActa ? "ESTATUS" : "IMPORTE MXN", pageW - marginX - 8, y + 13, { align: "right" });
+          y += 20;
+
+          const rowH = selectedEntries.length >= 9 ? 19 : 22;
+          selectedEntries.forEach(({ step, item }, idx) => {
+            doc.setFillColor(idx % 2 === 0 ? 255 : 248, idx % 2 === 0 ? 255 : 250, idx % 2 === 0 ? 255 : 252);
+            doc.rect(marginX, y, contentW, rowH, "F");
+            doc.setDrawColor(226, 232, 240);
+            doc.line(marginX, y + rowH, pageW - marginX, y + rowH);
+
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(8);
+            doc.setTextColor(71, 85, 105);
+            doc.text(String(step.shortLabel || step.key).slice(0, 18), marginX + 8, y + 13);
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8.5);
+            doc.setTextColor(15, 23, 42);
+            const nameLines = doc.splitTextToSize(String(item.nombre || ""), contentW - 205);
+            doc.text(nameLines[0] || "", marginX + 106, y + 13);
+
+            doc.setFont("helvetica", "bold");
+            const rightLabel = isActa
+              ? "Entregado"
+              : item.es_incluido && item.precio_publico === 0
+              ? "$0 MXN (Incluido)"
+              : formatMXN(item.precio_publico);
+            doc.setTextColor(isActa ? 4 : 15, isActa ? 120 : 23, isActa ? 87 : 42);
+            doc.text(rightLabel, pageW - marginX - 8, y + 13, { align: "right" });
+            y += rowH;
+          });
+
+          // Fila servicio
+          doc.setFillColor(239, 246, 255);
+          doc.rect(marginX, y, contentW, rowH, "F");
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8);
+          doc.setTextColor(30, 98, 208);
+          doc.text("Servicio", marginX + 8, y + 13);
+          doc.setTextColor(15, 23, 42);
+          doc.text(String(service.name), marginX + 106, y + 13);
+          doc.text(isActa ? "Verificado" : formatMXN(service.price), pageW - marginX - 8, y + 13, { align: "right" });
+          y += rowH + 14;
+
+          if (isActa) {
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(9);
+            doc.setTextColor(11, 18, 30);
+            doc.text("Checklist de Conformidad Verificado en Vivo:", marginX, y);
+            y += 14;
+            const checks = [
+              { ok: Boolean(options.chkPower), text: "Equipo conectado y probado encendiendo en vivo" },
+              { ok: Boolean(options.chkPhysical), text: "Gabinete, cristal templado y componentes sin daños físicos" },
+              { ok: Boolean(options.chkBoxes), text: "Cajas originales, cables y pólizas entregados" }
+            ];
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8.5);
+            checks.forEach((c) => {
+              doc.setTextColor(c.ok ? 4 : 100, c.ok ? 120 : 116, c.ok ? 87 : 139);
+              doc.text(`${c.ok ? "[VERIFICADO]" : "[PENDIENTE]"} ${c.text}`, marginX + 6, y);
+              y += 14;
+            });
+
+            y += 14;
+            const sigData = String(options.signatureDataUrl || "").trim();
+            if (sigData && sigData.startsWith("data:image/")) {
+              try {
+                doc.addImage(sigData, "PNG", marginX + 40, y, 160, 56);
+              } catch {
+                // Ignorar si la imagen de firma falla
+              }
+            }
+            doc.setDrawColor(15, 23, 42);
+            doc.line(marginX + 20, y + 60, marginX + 240, y + 60);
+            doc.setTextColor(15, 23, 42);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(8.5);
+            doc.text(String(options.recipientName || "Firma de Conformidad del Cliente"), marginX + 130, y + 73, { align: "center" });
+          } else {
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(9);
+            doc.setTextColor(71, 85, 105);
+            doc.text(`Subtotal componentes: ${formatMXN(partsSubtotal)}`, pageW - marginX, y, { align: "right" });
+            y += 14;
+            doc.text(`${service.name}: ${formatMXN(service.price)}`, pageW - marginX, y, { align: "right" });
+            y += 14;
+            if (pricing.coupon && pricing.discountAmount > 0) {
+              doc.setTextColor(4, 120, 87);
+              doc.text(`Cupón (${pricing.coupon.code}): -${formatMXN(pricing.discountAmount)}`, pageW - marginX, y, { align: "right" });
+              y += 14;
+            }
+            if (isInvoice) {
+              doc.setTextColor(15, 23, 42);
+              doc.text(`Subtotal: ${formatMXN(pricing.subtotalBeforeTax)}`, pageW - marginX, y, { align: "right" });
+              y += 14;
+              doc.setTextColor(30, 98, 208);
+              doc.text(`IVA (16%): +${formatMXN(pricing.ivaAmount)}`, pageW - marginX, y, { align: "right" });
+              y += 16;
+            }
+            doc.setFillColor(11, 18, 30);
+            doc.rect(pageW - marginX - 240, y - 4, 240, 26, "F");
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(10.5);
+            doc.setTextColor(34, 211, 238);
+            doc.text(`${isInvoice ? "TOTAL FACTURADO" : isReceipt ? "TOTAL PAGADO" : "TOTAL MXN"}: ${formatMXN(pricing.finalTotal)}`, pageW - marginX - 10, y + 13, { align: "right" });
+            y += 38;
+          }
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8);
+          doc.setTextColor(71, 85, 105);
+          doc.text("Garantía directa de taller SOPORTE GL por 1 año · Valle de Toluca y Zona Metropolitana.", marginX, Math.min(pageH - 28, y + 18));
+
+          const buf = doc.output("arraybuffer");
+          if (!buf || buf.byteLength < 1200) {
+            return false;
+          }
+          doc.save(filename);
+          return true;
+        }
+
+        async function triggerCleanPrintFallback(docHtml, noticeMessage) {
+          const printSheet = document.getElementById("formal-quote-print-sheet");
+          if (printSheet) {
+            printSheet.innerHTML = docHtml;
+            printSheet.removeAttribute("aria-hidden");
+            await waitForImagesReady(printSheet, 1800);
+            await waitForNextFrames(2);
+          }
+          showNotice(noticeMessage, "warning");
+          if (typeof window.print === "function") {
+            window.print();
+          }
+        }
+
         async function downloadCorporatePdf(options = {}, triggerBtn = null) {
           const isReceipt = options.mode === "receipt";
           const isActa = options.mode === "acta";
@@ -8917,70 +9285,113 @@
             triggerBtn.innerHTML = "<span>⏳ Generando PDF...</span>";
           }
 
+          const folio = isActa
+            ? generateQuoteFolio("ACT")
+            : isReceipt
+            ? generateQuoteFolio("REC")
+            : getActiveQuoteFolio();
+          const filename = isActa
+            ? `Acta-Entrega-SoporteGL-${folio}.pdf`
+            : isReceipt
+            ? `Recibo-SoporteGL-${folio}.pdf`
+            : `Cotizacion-SoporteGL-${folio}.pdf`;
+
           let pdfHost = null;
+          let logoDataUrl = "";
+          let docHtml = "";
+
           try {
-            const [html2pdfLib, logoDataUrl] = await Promise.all([
+            const [html2pdfLib, loadedLogo] = await Promise.all([
               ensureHtml2PdfLoaded(),
               loadLogoDataUrl()
             ]);
-
-            const folio = isActa
-              ? generateQuoteFolio("ACT")
-              : isReceipt
-              ? generateQuoteFolio("REC")
-              : getActiveQuoteFolio();
-            const filename = isActa
-              ? `Acta-Entrega-SoporteGL-${folio}.pdf`
-              : isReceipt
-              ? `Recibo-SoporteGL-${folio}.pdf`
-              : `Cotizacion-SoporteGL-${folio}.pdf`;
-
-            pdfHost = document.createElement("div");
-            pdfHost.style.position = "absolute";
-            pdfHost.style.top = "0";
-            pdfHost.style.left = "0";
-            pdfHost.style.width = "794px";
-            pdfHost.style.margin = "0";
-            pdfHost.style.padding = "24px";
-            pdfHost.style.boxSizing = "border-box";
-            pdfHost.style.background = "#ffffff";
-            pdfHost.style.zIndex = "9999";
-            pdfHost.innerHTML = isActa
+            logoDataUrl = loadedLogo || "";
+            docHtml = isActa
               ? buildDeliveryActaPrintHtml(folio, options, logoDataUrl)
               : buildFormalQuotePrintHtml(folio, options, logoDataUrl);
-            document.body.appendChild(pdfHost);
 
-            if (document.fonts && document.fonts.ready) {
-              await document.fonts.ready;
+            // Actualizar también la hoja limpia de impresión (@media print)
+            const printSheet = document.getElementById("formal-quote-print-sheet");
+            if (printSheet) {
+              printSheet.innerHTML = docHtml;
             }
 
-            await html2pdfLib()
-              .set({
-                margin: 0,
-                filename,
-                image: { type: "jpeg", quality: 0.98 },
-                html2canvas: {
-                  scale: 2,
-                  useCORS: true,
-                  allowTaint: false,
-                  backgroundColor: "#ffffff",
-                  x: 0,
-                  y: 0,
-                  scrollX: 0,
-                  scrollY: 0,
-                  width: 794,
-                  windowWidth: 794
-                },
-                jsPDF: {
-                  unit: "px",
-                  format: [794, 1028],
-                  orientation: "portrait",
-                  hotfixes: ["px_scaling"]
-                },
-                pagebreak: { mode: ["avoid-all"] }
-              })
+            // Montar en contenedor visible en (0, 0) con fondo blanco explícito para evitar capturas en blanco
+            pdfHost = document.createElement("div");
+            pdfHost.id = "sgl-pdf-capture-root";
+            pdfHost.style.cssText =
+              "position:fixed;top:0;left:0;width:794px;margin:0;padding:24px;" +
+              "box-sizing:border-box;background:#ffffff;color:#0f172a;opacity:1;" +
+              "visibility:visible;z-index:99990;pointer-events:none;";
+            pdfHost.innerHTML = docHtml;
+            document.body.appendChild(pdfHost);
+
+            // Esperar fuentes, logo, firma digital y 2 frames de pintado antes de capturar
+            await waitForFontsReady(900);
+            await waitForImagesReady(pdfHost, 2500);
+            await waitForNextFrames(2);
+
+            const captureHeight = Math.max(1028, Math.ceil(pdfHost.scrollHeight));
+            const pdfOptions = {
+              margin: 0,
+              filename,
+              image: { type: "jpeg", quality: 0.98 },
+              html2canvas: {
+                scale: 2,
+                useCORS: true,
+                allowTaint: false,
+                backgroundColor: "#ffffff",
+                x: 0,
+                y: 0,
+                scrollX: 0,
+                scrollY: 0,
+                width: 794,
+                height: captureHeight,
+                windowWidth: 794,
+                windowHeight: captureHeight,
+                onclone: (clonedDoc) => {
+                  // Remover estilos externos / Tailwind (oklch/oklab) en el clon para evitar fallos de html2canvas
+                  clonedDoc.querySelectorAll('link[rel="stylesheet"], style').forEach((node) => {
+                    node.remove();
+                  });
+                  const cleanStyle = clonedDoc.createElement("style");
+                  cleanStyle.textContent =
+                    "* { box-sizing: border-box; } " +
+                    "html, body { margin: 0 !important; padding: 0 !important; width: 794px !important; background: #ffffff !important; color: #0f172a !important; opacity: 1 !important; overflow: visible !important; } " +
+                    "#sgl-pdf-capture-root { position: static !important; display: block !important; visibility: visible !important; opacity: 1 !important; width: 794px !important; margin: 0 !important; padding: 24px !important; background: #ffffff !important; }";
+                  clonedDoc.head.appendChild(cleanStyle);
+
+                  Array.from(clonedDoc.body.children).forEach((child) => {
+                    if (child.id !== "sgl-pdf-capture-root") {
+                      child.style.setProperty("display", "none", "important");
+                    }
+                  });
+                }
+              },
+              jsPDF: {
+                unit: "px",
+                format: [794, Math.max(1028, captureHeight)],
+                orientation: "portrait",
+                hotfixes: ["px_scaling"]
+              },
+              pagebreak: { mode: ["avoid-all"] }
+            };
+
+            const worker = html2pdfLib()
+              .set(pdfOptions)
               .from(pdfHost)
-              .save();
+              .toCanvas()
+              .toImg()
+              .toPdf();
+            await worker;
+            const capturedCanvas = await worker.get("canvas");
+            validateCapturedCanvas(capturedCanvas);
+            const pdfDoc = await worker.get("pdf");
+            const pdfBuffer = pdfDoc && typeof pdfDoc.output === "function" ? pdfDoc.output("arraybuffer") : null;
+            if (!pdfBuffer || pdfBuffer.byteLength < 1500) {
+              throw new Error("El archivo PDF generado resultó vacío.");
+            }
+            pdfDoc.save(filename);
 
             if (triggerBtn) {
               triggerBtn.innerHTML = "<span>✓ PDF descargado</span>";
@@ -8990,11 +9401,39 @@
               }, 1800);
             }
           } catch (err) {
-            console.error("Error al generar PDF:", err);
-            showNotice("No se pudo descargar el PDF automáticamente. Verifica tu conexión e intenta de nuevo.", "warning");
-            if (triggerBtn) {
-              triggerBtn.innerHTML = originalBtnHtml;
-              triggerBtn.disabled = false;
+            console.error("Error al generar PDF con html2canvas:", err);
+            try {
+              if (!logoDataUrl) logoDataUrl = await loadLogoDataUrl();
+              if (!docHtml) {
+                docHtml = isActa
+                  ? buildDeliveryActaPrintHtml(folio, options, logoDataUrl)
+                  : buildFormalQuotePrintHtml(folio, options, logoDataUrl);
+              }
+              const vectorSaved = generateDirectVectorPdfFallback(folio, options, logoDataUrl, filename);
+              if (vectorSaved) {
+                showNotice(
+                  "Se detectó un fallo al capturar la vista visual; se descargó automáticamente tu PDF directo en formato vectorial.",
+                  "info"
+                );
+              } else {
+                await triggerCleanPrintFallback(
+                  docHtml,
+                  "La librería PDF o la captura del lienzo falló. Se abrió la vista limpia de impresión para guardar como PDF."
+                );
+              }
+            } catch (fallbackErr) {
+              console.error("Fallback PDF también falló:", fallbackErr);
+              showNotice(
+                "No se pudo generar el PDF por un fallo en la librería o el canvas (" +
+                  (err?.message || "error desconocido") +
+                  ").",
+                "warning"
+              );
+            } finally {
+              if (triggerBtn) {
+                triggerBtn.innerHTML = originalBtnHtml;
+                triggerBtn.disabled = false;
+              }
             }
           } finally {
             if (pdfHost && pdfHost.parentNode) {
@@ -9107,8 +9546,31 @@
             const chkPower = Boolean(document.getElementById("admin-acta-chk-power")?.checked);
             const chkPhysical = Boolean(document.getElementById("admin-acta-chk-physical")?.checked);
             const chkBoxes = Boolean(document.getElementById("admin-acta-chk-boxes")?.checked);
-            const signatureDataUrl =
-              sigCanvas && hasSignatureStroke ? sigCanvas.toDataURL("image/png") : "";
+            let signatureDataUrl = "";
+            if (sigCanvas && hasSignatureStroke) {
+              try {
+                const sigCtx = sigCanvas.getContext("2d", { willReadFrequently: true });
+                const sigPixels = sigCtx ? sigCtx.getImageData(0, 0, sigCanvas.width, sigCanvas.height).data : null;
+                let hasInk = false;
+                if (sigPixels) {
+                  for (let i = 3; i < sigPixels.length; i += 16) {
+                    if (sigPixels[i] > 10) {
+                      hasInk = true;
+                      break;
+                    }
+                  }
+                }
+                signatureDataUrl = hasInk ? sigCanvas.toDataURL("image/png") : "";
+                if (hasInk && (!signatureDataUrl || signatureDataUrl === "data:,")) {
+                  showNotice("No se pudo capturar la firma digital desde el lienzo. Limpia y vuelve a firmar.", "warning");
+                  return;
+                }
+              } catch (sigErr) {
+                console.error("Error capturando firma del canvas:", sigErr);
+                showNotice("Ocurrió un error al leer la firma digital del canvas.", "warning");
+                return;
+              }
+            }
 
             downloadCorporatePdf(
               {
