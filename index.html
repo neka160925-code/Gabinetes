@@ -18,6 +18,30 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- Estilo crítico anti-FOUC antes de cargar Tailwind CSS / fuentes -->
+    <style id="critical-fouc-guard">
+      html { background-color: #0B121E; }
+      body { opacity: 0; transition: opacity 0.15s ease-in; }
+      @media print {
+        body { opacity: 1 !important; }
+      }
+    </style>
+    <script>
+      (function () {
+        var revealed = false;
+        function revealBody() {
+          if (revealed) return;
+          revealed = true;
+          if (document.body) {
+            document.body.style.opacity = "1";
+          }
+        }
+        document.addEventListener("DOMContentLoaded", revealBody);
+        window.addEventListener("load", revealBody);
+        setTimeout(revealBody, 300);
+      })();
+    </script>
+
     <!-- Tipografía profesional: Archivo (Display), Plus Jakarta Sans (Cuerpo), IBM Plex Mono (Datos tabulares) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -328,7 +352,7 @@
       <!-- =================================================================== -->
       <!-- PANEL INTERNO DE TALLER: ORDEN DE SURTIDO (?surtido=ID1,ID2,...)    -->
       <!-- =================================================================== -->
-      <section id="workshop-surtido-panel" class="hidden border-b border-[#22D3EE]/30 bg-[#0E1728]/90 backdrop-blur-md">
+      <section id="workshop-surtido-panel" style="display: none;" class="hidden border-b border-[#22D3EE]/30 bg-[#0E1728]/90 backdrop-blur-md">
         <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div class="glass-panel rounded-2xl overflow-hidden">
             <!-- Cabecera del resumen / panel de taller -->
@@ -397,7 +421,7 @@
             </div>
 
             <!-- Resumen financiero privado de taller (OCULTO hasta desbloquear con PIN) -->
-            <div id="surtido-private-footer" class="hidden px-5 sm:px-6 py-4 border-t border-emerald-500/35 bg-[#0B121E]/95 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div id="surtido-private-footer" style="display: none;" class="hidden px-5 sm:px-6 py-4 border-t border-emerald-500/35 bg-[#0B121E]/95 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <p class="text-xs text-slate-400">Costo total en proveedores</p>
                 <p id="surtido-total-cost" class="font-mono-num text-lg font-bold text-[#F8FAFC] mt-0.5">$0 MXN</p>
@@ -1780,6 +1804,7 @@
     <!-- =================================================================== -->
     <div
       id="checkout-modal"
+      style="display: none;"
       role="dialog"
       aria-modal="true"
       aria-labelledby="checkout-modal-title"
@@ -2095,6 +2120,7 @@
     <!-- =================================================================== -->
     <div
       id="admin-pin-modal"
+      style="display: none;"
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-pin-title"
@@ -2166,6 +2192,7 @@
     <!-- =================================================================== -->
     <div
       id="admin-commission-panel"
+      style="display: none;"
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-panel-title"
@@ -2563,6 +2590,7 @@
     <!-- =================================================================== -->
     <div
       id="receipt-quick-modal"
+      style="display: none;"
       role="dialog"
       aria-modal="true"
       aria-labelledby="receipt-quick-title"
@@ -3436,6 +3464,7 @@
         syncInvoiceControls();
         updateQuickReceiptSummaryText();
 
+        modal.style.display = "";
         modal.classList.remove("hidden");
       }
 
@@ -6942,11 +6971,19 @@
           return;
         }
         renderCheckoutModal();
-        document.getElementById("checkout-modal").classList.remove("hidden");
+        const modal = document.getElementById("checkout-modal");
+        if (modal) {
+          modal.style.display = "";
+          modal.classList.remove("hidden");
+        }
       }
 
       function closeCheckoutModal() {
-        document.getElementById("checkout-modal").classList.add("hidden");
+        const modal = document.getElementById("checkout-modal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.style.display = "none";
+        }
       }
 
       function renderWorkshopSurtidoPanel() {
@@ -6964,6 +7001,7 @@
         const items = state.surtidoItems || [];
         if (items.length === 0) {
           panel.classList.add("hidden");
+          panel.style.display = "none";
           return;
         }
 
@@ -6976,7 +7014,10 @@
         if (lockBtn) lockBtn.classList.toggle("hidden", !isUnlocked);
         if (copyBtn) copyBtn.classList.toggle("hidden", !isUnlocked);
         if (publicFooter) publicFooter.classList.toggle("hidden", isUnlocked);
-        if (privateFooter) privateFooter.classList.toggle("hidden", !isUnlocked);
+        if (privateFooter) {
+          privateFooter.classList.toggle("hidden", !isUnlocked);
+          privateFooter.style.display = isUnlocked ? "" : "none";
+        }
 
         if (!isUnlocked) {
           // VISTA PÚBLICA LIMPIA: NUNCA mostrar costos de proveedor, comisiones, ganancias ni links de compra
@@ -7019,6 +7060,7 @@
           if (pubServiceEl) pubServiceEl.textContent = `${service.name} (${formatMXN(service.price)})`;
           if (pubTotalEl) pubTotalEl.textContent = formatMXN(pricing.finalTotal);
 
+          panel.style.display = "";
           panel.classList.remove("hidden");
           return;
         }
@@ -7092,6 +7134,7 @@
           }`;
         }
 
+        panel.style.display = "";
         panel.classList.remove("hidden");
       }
 
@@ -7631,25 +7674,33 @@
         }
         input.value = "";
         if (err) err.classList.add("hidden");
+        modal.style.display = "";
         modal.classList.remove("hidden");
         setTimeout(() => input.focus(), 40);
       }
 
       function closeAdminPinModal() {
         const modal = document.getElementById("admin-pin-modal");
-        if (modal) modal.classList.add("hidden");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.style.display = "none";
+        }
       }
 
       function openAdminCommissionPanel() {
         const panel = document.getElementById("admin-commission-panel");
         if (!panel) return;
         renderAdminCommissionControls();
+        panel.style.display = "";
         panel.classList.remove("hidden");
       }
 
       function closeAdminCommissionPanel() {
         const panel = document.getElementById("admin-commission-panel");
-        if (panel) panel.classList.add("hidden");
+        if (panel) {
+          panel.classList.add("hidden");
+          panel.style.display = "none";
+        }
       }
 
       function renderAll() {
@@ -7897,7 +7948,11 @@
 
         document.getElementById("btn-close-surtido-panel").addEventListener("click", () => {
           state.surtidoItems = [];
-          document.getElementById("workshop-surtido-panel").classList.add("hidden");
+          const surtidoPanel = document.getElementById("workshop-surtido-panel");
+          if (surtidoPanel) {
+            surtidoPanel.classList.add("hidden");
+            surtidoPanel.style.display = "none";
+          }
         });
 
         document.getElementById("btn-copy-surtido-list").addEventListener("click", async (e) => {
@@ -8955,7 +9010,10 @@
         // Modal rápido de Recibo Oficial (?recibo=1)
         const quickReceiptModal = document.getElementById("receipt-quick-modal");
         const closeQuickReceipt = () => {
-          if (quickReceiptModal) quickReceiptModal.classList.add("hidden");
+          if (quickReceiptModal) {
+            quickReceiptModal.classList.add("hidden");
+            quickReceiptModal.style.display = "none";
+          }
         };
         document.getElementById("btn-close-receipt-modal")?.addEventListener("click", closeQuickReceipt);
         document.getElementById("btn-cancel-receipt-modal")?.addEventListener("click", closeQuickReceipt);
