@@ -6,7 +6,9 @@
     "total_productos": 61,
     "actualizados_desde_tienda": 0,
     "con_precio_respaldo": 61,
-    "imagenes_extraidas": 0
+    "imagenes_extraidas": 0,
+    "imagenes_con_foto": 61,
+    "imagenes_buscadas": 61
   },
   "productos": [
     {
@@ -19,14 +21,14 @@
       "ram_tipo": "DDR4",
       "watts": 65,
       "dias_envio_proveedor": 3,
-      "precio_base": 1690.0,
-      "precio_respaldo": 1690.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 1690,
+      "precio_respaldo": 1690,
+      "margen_porcentaje": 8,
       "precio_final": 1825,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+5500",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+5500",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1354600_d479ca3581b4_0.jpg"
     },
     {
       "id": "cpu-ryzen-5-5600",
@@ -38,14 +40,14 @@
       "ram_tipo": "DDR4",
       "watts": 65,
       "dias_envio_proveedor": 3,
-      "precio_base": 2250.0,
-      "precio_respaldo": 2250.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 2250,
+      "precio_respaldo": 2250,
+      "margen_porcentaje": 8,
       "precio_final": 2430,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+5600",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+5600",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/6/1/61493538.jpg"
     },
     {
       "id": "cpu-intel-i5-12400f",
@@ -57,14 +59,14 @@
       "ram_tipo": "DDR4/DDR5",
       "watts": 65,
       "dias_envio_proveedor": 3,
-      "precio_base": 2390.0,
-      "precio_respaldo": 2390.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 2390,
+      "precio_respaldo": 2390,
+      "margen_porcentaje": 8,
       "precio_final": 2581,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Intel+Core+i5+12400F",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Intel+Core+i5+12400F",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1211515_41dd88abb63f_0.jpg"
     },
     {
       "id": "cpu-intel-i5-14400f",
@@ -76,14 +78,14 @@
       "ram_tipo": "DDR4/DDR5",
       "watts": 65,
       "dias_envio_proveedor": 3,
-      "precio_base": 3150.0,
-      "precio_respaldo": 3150.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 3150,
+      "precio_respaldo": 3150,
+      "margen_porcentaje": 8,
       "precio_final": 3402,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Intel+Core+i5+14400F",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Intel+Core+i5+14400F",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6125171_22f26ec73f3a_0.jpg"
     },
     {
       "id": "cpu-ryzen-5-7600x",
@@ -95,14 +97,14 @@
       "ram_tipo": "DDR5",
       "watts": 105,
       "dias_envio_proveedor": 3,
-      "precio_base": 3890.0,
-      "precio_respaldo": 3890.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 3890,
+      "precio_respaldo": 3890,
+      "margen_porcentaje": 7,
       "precio_final": 4162,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+7600X",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+5+7600X",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7592658_7d83bae0ad68_0.jpg"
     },
     {
       "id": "cpu-ryzen-7-7700x",
@@ -114,14 +116,14 @@
       "ram_tipo": "DDR5",
       "watts": 105,
       "dias_envio_proveedor": 3,
-      "precio_base": 5490.0,
-      "precio_respaldo": 5490.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 5490,
+      "precio_respaldo": 5490,
+      "margen_porcentaje": 7,
       "precio_final": 5874,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+7700X",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+7700X",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7595240_093fb2a1c7b3_0.jpg"
     },
     {
       "id": "cpu-ryzen-7-7800x3d",
@@ -133,14 +135,14 @@
       "ram_tipo": "DDR5",
       "watts": 120,
       "dias_envio_proveedor": 3,
-      "precio_base": 7250.0,
-      "precio_respaldo": 7250.0,
-      "margen_porcentaje": 6.0,
+      "precio_base": 7250,
+      "precio_respaldo": 7250,
+      "margen_porcentaje": 6,
       "precio_final": 7685,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+7800X3D",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Ryzen+7+7800X3D",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1549016_145b4f4dcfde_0.jpg"
     },
     {
       "id": "mobo-gigabyte-b550m-ds3h-ac",
@@ -152,14 +154,14 @@
       "ram_tipo": "DDR4",
       "watts": 45,
       "dias_envio_proveedor": 3,
-      "precio_base": 1950.0,
-      "precio_respaldo": 1950.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 1950,
+      "precio_respaldo": 1950,
+      "margen_porcentaje": 8,
       "precio_final": 2106,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Gigabyte+B550M+DS3H+AC+WiFi",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Gigabyte+B550M+DS3H+AC+WiFi",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6912206_9e4764606dee_0.jpg"
     },
     {
       "id": "mobo-asus-tuf-b550-plus-wifi2",
@@ -171,14 +173,14 @@
       "ram_tipo": "DDR4",
       "watts": 50,
       "dias_envio_proveedor": 3,
-      "precio_base": 2790.0,
-      "precio_respaldo": 2790.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 2790,
+      "precio_respaldo": 2790,
+      "margen_porcentaje": 8,
       "precio_final": 3013,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=ASUS+TUF+Gaming+B550-Plus+WiFi+II",
       "url_afiliado": "https://www.amazon.com.mx/s?k=ASUS+TUF+Gaming+B550-Plus+WiFi+II",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_4765412_caece5c154c4_0.jpg"
     },
     {
       "id": "mobo-msi-pro-b760m-p-ddr4",
@@ -190,14 +192,14 @@
       "ram_tipo": "DDR4",
       "watts": 50,
       "dias_envio_proveedor": 3,
-      "precio_base": 2090.0,
-      "precio_respaldo": 2090.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 2090,
+      "precio_respaldo": 2090,
+      "margen_porcentaje": 8,
       "precio_final": 2257,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=MSI+PRO+B760M-P+DDR4",
       "url_afiliado": "https://www.amazon.com.mx/s?k=MSI+PRO+B760M-P+DDR4",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1212311_20d65953c4e9_0.jpg"
     },
     {
       "id": "mobo-asus-prime-b760m-a-wifi-ddr5",
@@ -209,14 +211,14 @@
       "ram_tipo": "DDR5",
       "watts": 55,
       "dias_envio_proveedor": 3,
-      "precio_base": 2980.0,
-      "precio_respaldo": 2980.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 2980,
+      "precio_respaldo": 2980,
+      "margen_porcentaje": 7,
       "precio_final": 3189,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=ASUS+Prime+B760M-A+WiFi+DDR5",
       "url_afiliado": "https://www.amazon.com.mx/s?k=ASUS+Prime+B760M-A+WiFi+DDR5",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7360378_9be2d3899488_0.jpg"
     },
     {
       "id": "mobo-msi-pro-b650m-p",
@@ -228,14 +230,14 @@
       "ram_tipo": "DDR5",
       "watts": 55,
       "dias_envio_proveedor": 3,
-      "precio_base": 2390.0,
-      "precio_respaldo": 2390.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 2390,
+      "precio_respaldo": 2390,
+      "margen_porcentaje": 8,
       "precio_final": 2581,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=MSI+PRO+B650M-P",
       "url_afiliado": "https://www.amazon.com.mx/s?k=MSI+PRO+B650M-P",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1544135_3f4c3fd00a8a_0.jpg"
     },
     {
       "id": "mobo-gigabyte-b650-eagle-ax",
@@ -247,14 +249,14 @@
       "ram_tipo": "DDR5",
       "watts": 60,
       "dias_envio_proveedor": 3,
-      "precio_base": 3290.0,
-      "precio_respaldo": 3290.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 3290,
+      "precio_respaldo": 3290,
+      "margen_porcentaje": 7,
       "precio_final": 3520,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Gigabyte+B650+EAGLE+AX+WiFi",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Gigabyte+B650+EAGLE+AX+WiFi",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6866840_ebf35ec93138_0.jpg"
     },
     {
       "id": "ram-kingston-fury-16gb-ddr4",
@@ -266,14 +268,14 @@
       "ram_tipo": "DDR4",
       "watts": 10,
       "dias_envio_proveedor": 3,
-      "precio_base": 780.0,
-      "precio_respaldo": 780.0,
-      "margen_porcentaje": 10.0,
+      "precio_base": 780,
+      "precio_respaldo": 780,
+      "margen_porcentaje": 10,
       "precio_final": 858,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Kingston+Fury+Beast+16GB+DDR4+3200",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Kingston+Fury+Beast+16GB+DDR4+3200",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_5371244_29069204bed1_0.jpg"
     },
     {
       "id": "ram-corsair-lpx-32gb-ddr4",
@@ -285,14 +287,14 @@
       "ram_tipo": "DDR4",
       "watts": 12,
       "dias_envio_proveedor": 3,
-      "precio_base": 1350.0,
-      "precio_respaldo": 1350.0,
-      "margen_porcentaje": 9.0,
+      "precio_base": 1350,
+      "precio_respaldo": 1350,
+      "margen_porcentaje": 9,
       "precio_final": 1472,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+LPX+32GB+DDR4+3200",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+LPX+32GB+DDR4+3200",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1210147_0c0a857644d6_0.jpg"
     },
     {
       "id": "ram-corsair-vengeance-16gb-ddr5",
@@ -304,14 +306,14 @@
       "ram_tipo": "DDR5",
       "watts": 12,
       "dias_envio_proveedor": 3,
-      "precio_base": 1290.0,
-      "precio_respaldo": 1290.0,
-      "margen_porcentaje": 9.0,
+      "precio_base": 1290,
+      "precio_respaldo": 1290,
+      "margen_porcentaje": 9,
       "precio_final": 1406,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+16GB+DDR5+5200",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+16GB+DDR5+5200",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1213132_a368d33b2574_0.jpg"
     },
     {
       "id": "ram-kingston-fury-32gb-ddr5",
@@ -323,14 +325,14 @@
       "ram_tipo": "DDR5",
       "watts": 14,
       "dias_envio_proveedor": 3,
-      "precio_base": 1990.0,
-      "precio_respaldo": 1990.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 1990,
+      "precio_respaldo": 1990,
+      "margen_porcentaje": 8,
       "precio_final": 2149,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Kingston+Fury+Beast+32GB+DDR5+5600",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Kingston+Fury+Beast+32GB+DDR5+5600",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_5371270_442f1a24b015_0.jpg"
     },
     {
       "id": "ram-xpg-lancer-rgb-32gb-ddr5",
@@ -342,14 +344,14 @@
       "ram_tipo": "DDR5",
       "watts": 15,
       "dias_envio_proveedor": 3,
-      "precio_base": 2390.0,
-      "precio_respaldo": 2390.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 2390,
+      "precio_respaldo": 2390,
+      "margen_porcentaje": 8,
       "precio_final": 2581,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=XPG+Lancer+RGB+32GB+DDR5+6000",
       "url_afiliado": "https://www.amazon.com.mx/s?k=XPG+Lancer+RGB+32GB+DDR5+6000",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/x/p/xpg-ax5u6000c3032gslabrwh_2.jpg"
     },
     {
       "id": "ram-corsair-vengeance-64gb-ddr5",
@@ -361,14 +363,14 @@
       "ram_tipo": "DDR5",
       "watts": 16,
       "dias_envio_proveedor": 3,
-      "precio_base": 3890.0,
-      "precio_respaldo": 3890.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 3890,
+      "precio_respaldo": 3890,
+      "margen_porcentaje": 7,
       "precio_final": 4162,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+64GB+DDR5+6000",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+Vengeance+64GB+DDR5+6000",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1213132_a368d33b2574_0.jpg"
     },
     {
       "id": "gpu-rx-9050-8gb",
@@ -380,14 +382,14 @@
       "ram_tipo": "N/A",
       "watts": 135,
       "dias_envio_proveedor": 3,
-      "precio_base": 5190.0,
-      "precio_respaldo": 5190.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 5190,
+      "precio_respaldo": 5190,
+      "margen_porcentaje": 7,
       "precio_final": 5553,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9050+8GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9050+8GB",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7592658_7d83bae0ad68_0.jpg"
     },
     {
       "id": "gpu-rtx-5050-8gb",
@@ -399,14 +401,14 @@
       "ram_tipo": "N/A",
       "watts": 130,
       "dias_envio_proveedor": 3,
-      "precio_base": 5690.0,
-      "precio_respaldo": 5690.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 5690,
+      "precio_respaldo": 5690,
+      "margen_porcentaje": 7,
       "precio_final": 6088,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5050+8GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5050+8GB",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/1/7166841_1_9ff5b4fe533ec965f764e0dcb164b07cac98c386.jpg"
     },
     {
       "id": "gpu-rtx-5060-8gb",
@@ -418,14 +420,14 @@
       "ram_tipo": "N/A",
       "watts": 150,
       "dias_envio_proveedor": 3,
-      "precio_base": 6850.0,
-      "precio_respaldo": 6850.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 6850,
+      "precio_respaldo": 6850,
+      "margen_porcentaje": 7,
       "precio_final": 7330,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5060+8GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5060+8GB",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/0/7000275_1_c2b95957f5abe2295eaca9a63b6b6ae4533b83a4.jpg"
     },
     {
       "id": "gpu-rx-9060-xt-16gb",
@@ -437,14 +439,14 @@
       "ram_tipo": "N/A",
       "watts": 190,
       "dias_envio_proveedor": 3,
-      "precio_base": 8290.0,
-      "precio_respaldo": 8290.0,
-      "margen_porcentaje": 6.0,
+      "precio_base": 8290,
+      "precio_respaldo": 8290,
+      "margen_porcentaje": 6,
       "precio_final": 8787,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9060+XT+16GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9060+XT+16GB",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7592658_7d83bae0ad68_0.jpg"
     },
     {
       "id": "gpu-rtx-5060-ti-16gb",
@@ -456,14 +458,14 @@
       "ram_tipo": "N/A",
       "watts": 180,
       "dias_envio_proveedor": 3,
-      "precio_base": 9490.0,
-      "precio_respaldo": 9490.0,
-      "margen_porcentaje": 6.0,
+      "precio_base": 9490,
+      "precio_respaldo": 9490,
+      "margen_porcentaje": 6,
       "precio_final": 10059,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5060+Ti+16GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5060+Ti+16GB",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6839229_7de37366f2e2_0.jpg"
     },
     {
       "id": "gpu-rtx-5070-12gb",
@@ -475,14 +477,14 @@
       "ram_tipo": "N/A",
       "watts": 250,
       "dias_envio_proveedor": 3,
-      "precio_base": 12490.0,
-      "precio_respaldo": 12490.0,
-      "margen_porcentaje": 6.0,
+      "precio_base": 12490,
+      "precio_respaldo": 12490,
+      "margen_porcentaje": 6,
       "precio_final": 13239,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5070+12GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NVIDIA+GeForce+RTX+5070+12GB",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6790479_d364ddb3aef3_0.jpg"
     },
     {
       "id": "gpu-rx-9070-xt-16gb",
@@ -494,14 +496,14 @@
       "ram_tipo": "N/A",
       "watts": 304,
       "dias_envio_proveedor": 3,
-      "precio_base": 14290.0,
-      "precio_respaldo": 14290.0,
-      "margen_porcentaje": 6.0,
+      "precio_base": 14290,
+      "precio_respaldo": 14290,
+      "margen_porcentaje": 6,
       "precio_final": 15147,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9070+XT+16GB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=AMD+Radeon+RX+9070+XT+16GB",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/6/2/6234148_1_d8fbcd86d59a57e1eeb201242078bd326e5d16eb.jpg"
     },
     {
       "id": "ssd-kingston-nv3-500gb",
@@ -513,14 +515,14 @@
       "ram_tipo": "N/A",
       "watts": 8,
       "dias_envio_proveedor": 3,
-      "precio_base": 740.0,
-      "precio_respaldo": 740.0,
-      "margen_porcentaje": 10.0,
+      "precio_base": 740,
+      "precio_respaldo": 740,
+      "margen_porcentaje": 10,
       "precio_final": 814,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Kingston+NV3+500GB+NVMe",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Kingston+NV3+500GB+NVMe",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6816034_6be298fc47a6_0.jpg"
     },
     {
       "id": "ssd-kingston-nv3-1tb",
@@ -532,14 +534,14 @@
       "ram_tipo": "N/A",
       "watts": 10,
       "dias_envio_proveedor": 3,
-      "precio_base": 1120.0,
-      "precio_respaldo": 1120.0,
-      "margen_porcentaje": 10.0,
+      "precio_base": 1120,
+      "precio_respaldo": 1120,
+      "margen_porcentaje": 10,
       "precio_final": 1232,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Kingston+NV3+1TB+NVMe",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Kingston+NV3+1TB+NVMe",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6816032_73e8c1602fa5_0.jpg"
     },
     {
       "id": "ssd-wd-black-sn770-1tb",
@@ -551,14 +553,14 @@
       "ram_tipo": "N/A",
       "watts": 10,
       "dias_envio_proveedor": 3,
-      "precio_base": 1490.0,
-      "precio_respaldo": 1490.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 1490,
+      "precio_respaldo": 1490,
+      "margen_porcentaje": 8,
       "precio_final": 1609,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=WD+Black+SN770+1TB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=WD+Black+SN770+1TB",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/8/5/85864046_1.jpg"
     },
     {
       "id": "ssd-kingston-fury-renegade-2tb",
@@ -570,14 +572,14 @@
       "ram_tipo": "N/A",
       "watts": 12,
       "dias_envio_proveedor": 3,
-      "precio_base": 2890.0,
-      "precio_respaldo": 2890.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 2890,
+      "precio_respaldo": 2890,
+      "margen_porcentaje": 7,
       "precio_final": 3092,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Kingston+Fury+Renegade+2TB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Kingston+Fury+Renegade+2TB",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_5371248_39cb02d5774f_0.jpg"
     },
     {
       "id": "ssd-samsung-990-pro-2tb",
@@ -589,14 +591,14 @@
       "ram_tipo": "N/A",
       "watts": 12,
       "dias_envio_proveedor": 3,
-      "precio_base": 3490.0,
-      "precio_respaldo": 3490.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 3490,
+      "precio_respaldo": 3490,
+      "margen_porcentaje": 7,
       "precio_final": 3734,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Samsung+990+PRO+2TB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Samsung+990+PRO+2TB",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/1/5/1584906_1_ee5e81710403645d3f0e6e91bd10de77a1239658.jpg"
     },
     {
       "id": "psu-xpg-pylon-550w",
@@ -608,14 +610,14 @@
       "ram_tipo": "N/A",
       "watts": 550,
       "dias_envio_proveedor": 3,
-      "precio_base": 980.0,
-      "precio_respaldo": 980.0,
-      "margen_porcentaje": 10.0,
+      "precio_base": 980,
+      "precio_respaldo": 980,
+      "margen_porcentaje": 10,
       "precio_final": 1078,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=XPG+Pylon+550W+80+Bronze",
       "url_afiliado": "https://www.amazon.com.mx/s?k=XPG+Pylon+550W+80+Bronze",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_16378_ea9e28dae395_0.jpg"
     },
     {
       "id": "psu-msi-mag-a650bn-650w",
@@ -627,14 +629,14 @@
       "ram_tipo": "N/A",
       "watts": 650,
       "dias_envio_proveedor": 3,
-      "precio_base": 1190.0,
-      "precio_respaldo": 1190.0,
-      "margen_porcentaje": 9.0,
+      "precio_base": 1190,
+      "precio_respaldo": 1190,
+      "margen_porcentaje": 9,
       "precio_final": 1297,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=MSI+MAG+A650BN+650W",
       "url_afiliado": "https://www.amazon.com.mx/s?k=MSI+MAG+A650BN+650W",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/m/s/msi-magbn65a-1.png"
     },
     {
       "id": "psu-xpg-pylon-750w",
@@ -646,14 +648,14 @@
       "ram_tipo": "N/A",
       "watts": 750,
       "dias_envio_proveedor": 3,
-      "precio_base": 1450.0,
-      "precio_respaldo": 1450.0,
-      "margen_porcentaje": 9.0,
+      "precio_base": 1450,
+      "precio_respaldo": 1450,
+      "margen_porcentaje": 9,
       "precio_final": 1581,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=XPG+Pylon+750W+80+Bronze",
       "url_afiliado": "https://www.amazon.com.mx/s?k=XPG+Pylon+750W+80+Bronze",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_988188_a77f5deee644_0.jpg"
     },
     {
       "id": "psu-corsair-rm750e-750w",
@@ -665,14 +667,14 @@
       "ram_tipo": "N/A",
       "watts": 750,
       "dias_envio_proveedor": 3,
-      "precio_base": 2250.0,
-      "precio_respaldo": 2250.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 2250,
+      "precio_respaldo": 2250,
+      "margen_porcentaje": 7,
       "precio_final": 2408,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+RM750e+750W+Gold",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+RM750e+750W+Gold",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_3296849_9b46b331f20a_0.jpg"
     },
     {
       "id": "psu-xpg-core-reactor-ii-850w",
@@ -684,14 +686,14 @@
       "ram_tipo": "N/A",
       "watts": 850,
       "dias_envio_proveedor": 3,
-      "precio_base": 2590.0,
-      "precio_respaldo": 2590.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 2590,
+      "precio_respaldo": 2590,
+      "margen_porcentaje": 7,
       "precio_final": 2771,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=XPG+Core+Reactor+II+850W+Gold",
       "url_afiliado": "https://www.amazon.com.mx/s?k=XPG+Core+Reactor+II+850W+Gold",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7595590_539d862c85c7_0.jpg"
     },
     {
       "id": "psu-corsair-rm1000e-1000w",
@@ -703,14 +705,14 @@
       "ram_tipo": "N/A",
       "watts": 1000,
       "dias_envio_proveedor": 3,
-      "precio_base": 3390.0,
-      "precio_respaldo": 3390.0,
-      "margen_porcentaje": 6.0,
+      "precio_base": 3390,
+      "precio_respaldo": 3390,
+      "margen_porcentaje": 6,
       "precio_final": 3593,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+RM1000e+1000W+Gold",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+RM1000e+1000W+Gold",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1411764_b2ef1af9e387_0.jpg"
     },
     {
       "id": "case-yeyian-hussar-plus",
@@ -722,14 +724,14 @@
       "ram_tipo": "N/A",
       "watts": 15,
       "dias_envio_proveedor": 3,
-      "precio_base": 990.0,
-      "precio_respaldo": 990.0,
-      "margen_porcentaje": 10.0,
+      "precio_base": 990,
+      "precio_respaldo": 990,
+      "margen_porcentaje": 10,
       "precio_final": 1089,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Yeyian+Hussar+Plus",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Yeyian+Hussar+Plus",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1864562_2588aed2ca62_0.jpg"
     },
     {
       "id": "case-xpg-valor-air",
@@ -741,14 +743,14 @@
       "ram_tipo": "N/A",
       "watts": 15,
       "dias_envio_proveedor": 3,
-      "precio_base": 1190.0,
-      "precio_respaldo": 1190.0,
-      "margen_porcentaje": 10.0,
+      "precio_base": 1190,
+      "precio_respaldo": 1190,
+      "margen_porcentaje": 10,
       "precio_final": 1309,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=XPG+Valor+Air+Negro",
       "url_afiliado": "https://www.amazon.com.mx/s?k=XPG+Valor+Air+Negro",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7593088_6ec26548c330_0.jpg"
     },
     {
       "id": "case-cougar-duoface-pro-rgb",
@@ -760,14 +762,14 @@
       "ram_tipo": "N/A",
       "watts": 18,
       "dias_envio_proveedor": 3,
-      "precio_base": 1750.0,
-      "precio_respaldo": 1750.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 1750,
+      "precio_respaldo": 1750,
+      "margen_porcentaje": 8,
       "precio_final": 1890,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Cougar+Duoface+Pro+RGB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Cougar+Duoface+Pro+RGB",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/7/77601782.jpg"
     },
     {
       "id": "case-corsair-4000d-airflow",
@@ -779,14 +781,14 @@
       "ram_tipo": "N/A",
       "watts": 15,
       "dias_envio_proveedor": 3,
-      "precio_base": 1890.0,
-      "precio_respaldo": 1890.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 1890,
+      "precio_respaldo": 1890,
+      "margen_porcentaje": 8,
       "precio_final": 2041,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Corsair+4000D+Airflow+Negro",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Corsair+4000D+Airflow+Negro",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/5/3/5346448_1_0192cda370d22fafb32e2e23035fd490044347a2.jpg"
     },
     {
       "id": "case-nzxt-h5-flow-rgb",
@@ -798,14 +800,14 @@
       "ram_tipo": "N/A",
       "watts": 18,
       "dias_envio_proveedor": 3,
-      "precio_base": 2190.0,
-      "precio_respaldo": 2190.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 2190,
+      "precio_respaldo": 2190,
+      "margen_porcentaje": 8,
       "precio_final": 2365,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NZXT+H5+Flow+RGB",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NZXT+H5+Flow+RGB",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/0/7000209_1_fffec21a06adadfebf9454eb66ed55e325068f5c.jpg"
     },
     {
       "id": "case-lian-li-lancool-216",
@@ -817,14 +819,14 @@
       "ram_tipo": "N/A",
       "watts": 18,
       "dias_envio_proveedor": 3,
-      "precio_base": 2350.0,
-      "precio_respaldo": 2350.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 2350,
+      "precio_respaldo": 2350,
+      "margen_porcentaje": 7,
       "precio_final": 2514,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Lian+Li+Lancool+216",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Lian+Li+Lancool+216",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/0/7000256_1_c65bc93d3eb551db969ae794121867e88132ffac.jpg"
     },
     {
       "id": "cooler-stock-incluido",
@@ -836,14 +838,14 @@
       "ram_tipo": "N/A",
       "watts": 5,
       "dias_envio_proveedor": 1,
-      "precio_base": 0.0,
-      "precio_respaldo": 0.0,
-      "margen_porcentaje": 0.0,
+      "precio_base": 0,
+      "precio_respaldo": 0,
+      "margen_porcentaje": 0,
       "precio_final": 0,
       "fuente_precio": "incluido",
       "url_tienda": "",
       "url_afiliado": "",
-      "imagen_url": "",
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1354600_d479ca3581b4_0.jpg",
       "es_incluido": true
     },
     {
@@ -856,14 +858,14 @@
       "ram_tipo": "N/A",
       "watts": 10,
       "dias_envio_proveedor": 3,
-      "precio_base": 790.0,
-      "precio_respaldo": 790.0,
-      "margen_porcentaje": 10.0,
+      "precio_base": 790,
+      "precio_respaldo": 790,
+      "margen_porcentaje": 10,
       "precio_final": 869,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=DeepCool+AK400",
       "url_afiliado": "https://www.amazon.com.mx/s?k=DeepCool+AK400",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/9/79806384.jpg"
     },
     {
       "id": "cooler-thermalright-peerless-120-se",
@@ -875,14 +877,14 @@
       "ram_tipo": "N/A",
       "watts": 12,
       "dias_envio_proveedor": 3,
-      "precio_base": 1050.0,
-      "precio_respaldo": 1050.0,
-      "margen_porcentaje": 9.0,
+      "precio_base": 1050,
+      "precio_respaldo": 1050,
+      "margen_porcentaje": 9,
       "precio_final": 1144,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Thermalright+Peerless+Assassin+120+SE",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Thermalright+Peerless+Assassin+120+SE",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_423368_5aafe0c70a4a_0.jpg"
     },
     {
       "id": "cooler-cm-ml240l-v2",
@@ -894,14 +896,14 @@
       "ram_tipo": "N/A",
       "watts": 18,
       "dias_envio_proveedor": 3,
-      "precio_base": 1590.0,
-      "precio_respaldo": 1590.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 1590,
+      "precio_respaldo": 1590,
+      "margen_porcentaje": 8,
       "precio_final": 1717,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Cooler+Master+ML240L+V2",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Cooler+Master+ML240L+V2",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1580193_d2fbf44df98f_0.jpg"
     },
     {
       "id": "cooler-nzxt-kraken-240",
@@ -913,14 +915,14 @@
       "ram_tipo": "N/A",
       "watts": 22,
       "dias_envio_proveedor": 3,
-      "precio_base": 2790.0,
-      "precio_respaldo": 2790.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 2790,
+      "precio_respaldo": 2790,
+      "margen_porcentaje": 7,
       "precio_final": 2985,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=NZXT+Kraken+240",
       "url_afiliado": "https://www.amazon.com.mx/s?k=NZXT+Kraken+240",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/0/7000219_1_98d33ee2618a885f4f48816ad98c8be9ca7bc8e4.jpg"
     },
     {
       "id": "mon-office-22-fhd-75hz",
@@ -932,14 +934,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 3,
-      "precio_base": 1890.0,
-      "precio_respaldo": 1890.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 1890,
+      "precio_respaldo": 1890,
+      "margen_porcentaje": 8,
       "precio_final": 2041,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Monitor+22+FHD+75Hz+IPS",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Monitor+22+FHD+75Hz+IPS",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7281030_861dfb6f9545_0.jpg"
     },
     {
       "id": "mon-gamer-24-fhd-180hz",
@@ -951,14 +953,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 3,
-      "precio_base": 3190.0,
-      "precio_respaldo": 3190.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 3190,
+      "precio_respaldo": 3190,
+      "margen_porcentaje": 7,
       "precio_final": 3413,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Monitor+Gamer+24+180Hz+IPS+ASUS+TUF+MSI+G24",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Monitor+Gamer+24+180Hz+IPS+ASUS+TUF+MSI+G24",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/1/f/1f84852ef7fc3e26d591fc9f3b5ab2f6.jpg"
     },
     {
       "id": "mon-gamer-curvo-27-fhd-165hz",
@@ -970,14 +972,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 3,
-      "precio_base": 3590.0,
-      "precio_respaldo": 3590.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 3590,
+      "precio_respaldo": 3590,
+      "margen_porcentaje": 7,
       "precio_final": 3841,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Monitor+Gamer+Curvo+27+FHD+165Hz",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Monitor+Gamer+Curvo+27+FHD+165Hz",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/7/1/7168881_1_30c78fcefdd340c8f0766b45de4badb6.jpg"
     },
     {
       "id": "mon-gamer-27-qhd-180hz",
@@ -989,14 +991,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 4,
-      "precio_base": 5490.0,
-      "precio_respaldo": 5490.0,
-      "margen_porcentaje": 6.0,
+      "precio_base": 5490,
+      "precio_respaldo": 5490,
+      "margen_porcentaje": 6,
       "precio_final": 5819,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Monitor+Gamer+27+QHD+180Hz+IPS",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Monitor+Gamer+27+QHD+180Hz+IPS",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/x/p/xpg-riftr27q8bkcmx-1.jpg"
     },
     {
       "id": "mon-ultrawide-34-wqhd-144hz",
@@ -1008,14 +1010,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 4,
-      "precio_base": 7690.0,
-      "precio_respaldo": 7690.0,
-      "margen_porcentaje": 6.0,
+      "precio_base": 7690,
+      "precio_respaldo": 7690,
+      "margen_porcentaje": 6,
       "precio_final": 8151,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Monitor+Ultrawide+34+WQHD+144Hz",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Monitor+Ultrawide+34+WQHD+144Hz",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7595426_077d13a22d05_0.jpg"
     },
     {
       "id": "kbd-combo-oficina",
@@ -1027,14 +1029,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 3,
-      "precio_base": 290.0,
-      "precio_respaldo": 290.0,
-      "margen_porcentaje": 12.0,
+      "precio_base": 290,
+      "precio_respaldo": 290,
+      "margen_porcentaje": 12,
       "precio_final": 325,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Combo+Teclado+y+Mouse+Logitech+Alambrico",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Combo+Teclado+y+Mouse+Logitech+Alambrico",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6125163_820db70e3484_0.jpg"
     },
     {
       "id": "kbd-mecanico-65-rgb",
@@ -1046,14 +1048,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 3,
-      "precio_base": 790.0,
-      "precio_respaldo": 790.0,
-      "margen_porcentaje": 10.0,
+      "precio_base": 790,
+      "precio_respaldo": 790,
+      "margen_porcentaje": 10,
       "precio_final": 869,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Teclado+Mecanico+65+RGB+Switch+Red",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Teclado+Mecanico+65+RGB+Switch+Red",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/k/6/k616-rgb-wp-1.jpg"
     },
     {
       "id": "kbd-mecanico-tkl-gaming",
@@ -1065,14 +1067,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 3,
-      "precio_base": 1490.0,
-      "precio_respaldo": 1490.0,
-      "margen_porcentaje": 8.0,
+      "precio_base": 1490,
+      "precio_respaldo": 1490,
+      "margen_porcentaje": 8,
       "precio_final": 1609,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Teclado+Mecanico+TKL+HyperX+Logitech",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Teclado+Mecanico+TKL+HyperX+Logitech",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_120560_855aa752b82f_0.jpg"
     },
     {
       "id": "kbd-mecanico-completo-inalambrico",
@@ -1084,14 +1086,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 3,
-      "precio_base": 2490.0,
-      "precio_respaldo": 2490.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 2490,
+      "precio_respaldo": 2490,
+      "margen_porcentaje": 7,
       "precio_final": 2664,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Teclado+Mecanico+Completo+Inalambrico",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Teclado+Mecanico+Completo+Inalambrico",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_120560_855aa752b82f_0.jpg"
     },
     {
       "id": "mouse-ergonomico-oficina",
@@ -1103,14 +1105,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 3,
-      "precio_base": 260.0,
-      "precio_respaldo": 260.0,
-      "margen_porcentaje": 12.0,
+      "precio_base": 260,
+      "precio_respaldo": 260,
+      "margen_porcentaje": 12,
       "precio_final": 291,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Mouse+Ergonomico+Oficina+Logitech",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Mouse+Ergonomico+Oficina+Logitech",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_6125169_e634ed327025_0.jpg"
     },
     {
       "id": "mouse-gamer-ligero-alambrico",
@@ -1122,14 +1124,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 3,
-      "precio_base": 520.0,
-      "precio_respaldo": 520.0,
-      "margen_porcentaje": 10.0,
+      "precio_base": 520,
+      "precio_respaldo": 520,
+      "margen_porcentaje": 10,
       "precio_final": 572,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Mouse+Gamer+Logitech+G203+Razer",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Mouse+Gamer+Logitech+G203+Razer",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_328762_ad9fbff5f1dd_0.jpg"
     },
     {
       "id": "mouse-gamer-inalambrico",
@@ -1141,14 +1143,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 3,
-      "precio_base": 890.0,
-      "precio_respaldo": 890.0,
-      "margen_porcentaje": 9.0,
+      "precio_base": 890,
+      "precio_respaldo": 890,
+      "margen_porcentaje": 9,
       "precio_final": 970,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Mouse+Gamer+Inalambrico+Logitech+G305+Attack+Shark",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Mouse+Gamer+Inalambrico+Logitech+G305+Attack+Shark",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_1212033_49a4fe5e7dc9_0.jpg"
     },
     {
       "id": "mouse-gamer-pro-ultraligero",
@@ -1160,14 +1162,14 @@
       "ram_tipo": "N/A",
       "watts": 0,
       "dias_envio_proveedor": 3,
-      "precio_base": 2190.0,
-      "precio_respaldo": 2190.0,
-      "margen_porcentaje": 7.0,
+      "precio_base": 2190,
+      "precio_respaldo": 2190,
+      "margen_porcentaje": 7,
       "precio_final": 2343,
       "fuente_precio": "respaldo",
       "url_tienda": "https://www.amazon.com.mx/s?k=Mouse+Gamer+Pro+Ultraligero+Inalambrico+Razer",
       "url_afiliado": "https://www.amazon.com.mx/s?k=Mouse+Gamer+Pro+Ultraligero+Inalambrico+Razer",
-      "imagen_url": ""
+      "imagen_url": "https://mipc.com.mx/media/catalog/product/i/c/icecat_7593059_17f6b4fe9361_0.jpg"
     }
   ]
 }
