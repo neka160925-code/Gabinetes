@@ -920,7 +920,7 @@
       <!-- =================================================================== -->
       <section id="armador" class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <!-- Cabecera del configurador -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
           <div>
             <p class="font-mono-num text-[11px] uppercase tracking-[0.12em] text-[#22D3EE] font-semibold">
               Configurador Técnico de 11 Pasos
@@ -930,6 +930,38 @@
             </h2>
             <p class="text-sm text-slate-400 mt-1.5" id="catalog-source-caption">
               Cargando catálogo de componentes actualizados en MXN...
+            </p>
+          </div>
+
+          <!-- Interruptor Vista Simple (por defecto) / Modo Pro -->
+          <div class="flex flex-col lg:items-end gap-1.5 shrink-0">
+            <div
+              id="view-mode-switch"
+              role="group"
+              aria-label="Alternar entre Vista Simple y Modo Pro"
+              class="inline-flex items-center p-1 rounded-xl bg-[#0B121E]/95 border border-[#1E3A5F] shadow-inner self-start lg:self-auto"
+            >
+              <button
+                type="button"
+                id="btn-view-mode-simple"
+                data-view-mode="simple"
+                aria-pressed="true"
+                class="view-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer bg-gradient-to-r from-[#1E62D0] to-[#1A54B5] text-white border border-[#22D3EE]/50 shadow-[0_0_16px_rgba(30,98,208,0.3)]"
+              >
+                ✨ Vista Simple
+              </button>
+              <button
+                type="button"
+                id="btn-view-mode-pro"
+                data-view-mode="pro"
+                aria-pressed="false"
+                class="view-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer text-slate-400 hover:text-white border border-transparent"
+              >
+                🛠️ Modo Pro
+              </button>
+            </div>
+            <p id="view-mode-hint" class="text-[11px] text-slate-400">
+              Vista limpia y compacta · Activa Modo Pro para ver Watts, sockets y métricas técnicas
             </p>
           </div>
         </div>
@@ -1020,8 +1052,8 @@
                   </div>
                 </div>
 
-                <!-- Métricas en vivo: Consumo (Watts) + Equilibrio CPU/GPU -->
-                <div class="px-5 py-4 border-t border-[#1E3A5F]/80 grid grid-cols-1 md:grid-cols-2 gap-5 bg-[#0F182A]/85">
+                <!-- Métricas en vivo: Consumo (Watts) + Equilibrio CPU/GPU (Solo Modo Pro) -->
+                <div id="viz-tech-metrics-panel" class="hidden px-5 py-4 border-t border-[#1E3A5F]/80 grid grid-cols-1 md:grid-cols-2 gap-5 bg-[#0F182A]/85">
                   <!-- Barra 1: Consumo de energía -->
                   <div>
                     <div class="flex items-center justify-between text-xs mb-1.5">
@@ -1059,8 +1091,8 @@
                   </div>
                 </div>
 
-                <!-- ESTIMADOR VISUAL ANIMADO DE FPS EN VIVO (WARZONE, FORTNITE, VALORANT, CYBERPUNK 2077) -->
-                <div class="px-5 py-4 border-t border-[#1E3A5F]/80 bg-[#0B121E]/85">
+                <!-- ESTIMADOR VISUAL ANIMADO DE FPS EN VIVO (WARZONE, FORTNITE, VALORANT, CYBERPUNK 2077) (Solo Modo Pro) -->
+                <div id="viz-fps-panel" class="hidden px-5 py-4 border-t border-[#1E3A5F]/80 bg-[#0B121E]/85">
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div class="flex items-center gap-2">
                       <span class="w-2 h-2 rounded-full bg-[#22D3EE]"></span>
@@ -1335,8 +1367,8 @@
                 <span class="font-mono-num text-[11px] font-semibold text-[#22D3EE] shrink-0">MXN</span>
               </div>
 
-              <!-- Alerta de Watts / Compatibilidad -->
-              <div class="px-5 py-4 border-b border-[#1E3A5F]/80">
+              <!-- Alerta de Watts / Compatibilidad (Solo Modo Pro) -->
+              <div id="summary-watts-panel" class="hidden px-5 py-4 border-b border-[#1E3A5F]/80">
                 <div class="flex items-center justify-between text-xs mb-2">
                   <span class="text-slate-400">Consumo estimado</span>
                   <span class="font-mono-num font-semibold text-[#F8FAFC]" id="watts-summary-label">0 W</span>
@@ -1406,8 +1438,8 @@
                 <!-- Generado por JS -->
               </div>
 
-              <!-- Verificador de Rendimiento en Vivo tipo "Can You RUN It" -->
-              <div id="can-you-run-it-panel" class="px-5 py-4 border-t border-[#1E3A5F]/80 bg-[#0D1627]/85">
+              <!-- Verificador de Rendimiento en Vivo tipo "Can You RUN It" (Solo Modo Pro) -->
+              <div id="can-you-run-it-panel" class="hidden px-5 py-4 border-t border-[#1E3A5F]/80 bg-[#0D1627]/85">
                 <div class="flex items-start justify-between gap-2 mb-2.5">
                   <div>
                     <p class="font-mono-num text-[10px] uppercase tracking-[0.12em] text-[#22D3EE] font-semibold">
@@ -1418,6 +1450,53 @@
                     </h4>
                   </div>
                   <span class="text-[11px] text-[#22D3EE] font-mono-num text-right shrink-0" id="fps-tier-label">Pendiente</span>
+                </div>
+
+                <!-- Buscador interactivo con autocompletado (68+ juegos y programas) -->
+                <div class="relative mb-3" id="perf-search-wrapper">
+                  <label for="perf-title-search" class="sr-only">Buscar juego o programa</label>
+                  <div class="flex items-center gap-1.5">
+                    <div class="relative flex-1 min-w-0">
+                      <input
+                        type="text"
+                        id="perf-title-search"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="🔍 Escribe un juego o programa..."
+                        aria-label="Buscar juego o programa para probar compatibilidad"
+                        aria-autocomplete="list"
+                        aria-controls="perf-search-dropdown"
+                        aria-expanded="false"
+                        class="w-full bg-[#0B121E]/95 border border-[#1E3A5F] focus:border-[#22D3EE] rounded-xl pl-3 pr-7 py-2 text-xs text-[#F8FAFC] placeholder-slate-500 transition-colors"
+                      />
+                      <button
+                        type="button"
+                        id="btn-clear-perf-search"
+                        aria-label="Limpiar búsqueda de juego o programa"
+                        class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full text-slate-400 hover:text-white hover:bg-[#1E3A5F]/60 flex items-center justify-center text-xs cursor-pointer"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      id="btn-submit-perf-search"
+                      class="px-2.5 py-2 rounded-xl bg-[#162744] hover:bg-[#1E62D0] border border-[#1E3A5F] hover:border-[#22D3EE]/60 text-[11px] font-semibold text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      Probar
+                    </button>
+                  </div>
+
+                  <!-- Lista desplegable de autocompletado -->
+                  <div
+                    id="perf-search-dropdown"
+                    role="listbox"
+                    aria-label="Sugerencias de juegos y programas"
+                    class="hidden absolute left-0 right-0 top-full mt-1.5 z-30 rounded-xl bg-[#0B121E] border border-[#22D3EE]/45 shadow-[0_14px_34px_-10px_rgba(2,6,23,0.95)] max-h-56 overflow-y-auto custom-scroll divide-y divide-[#1E3A5F]/60"
+                  ></div>
+
+                  <!-- Tarjeta de Diagnóstico Instantáneo Personalizado -->
+                  <div id="perf-search-result" class="hidden mt-2.5" aria-live="polite"></div>
                 </div>
 
                 <!-- Selector Rápido de Uso Principal (Gaming vs Trabajo / Diseño / IA) -->
@@ -3140,6 +3219,7 @@
         catalog: [],
         catalogSource: "respaldo",
         activeStepIndex: 0,
+        viewMode: "simple",
         autoAdvance: true,
         smartBudget: 16500,
         smartFocus: "gaming",
@@ -3151,6 +3231,8 @@
         deliveryMode: "domicilio",
         lightingMode: "cyan",
         perfCheckerTab: "gaming",
+        perfSearchQuery: "",
+        perfSelectedEntry: null,
         checkoutPayMethod: "spei",
         includeCardFee: true,
         requiresInvoice: false,
@@ -4359,13 +4441,649 @@
           gpuVram,
           isDdr5,
           hasDedicatedGpu,
+          cpuScore,
+          cpuMult,
+          gpuMetrics,
+          gpuGamingScore,
+          gpuWorkScore,
           tierSummary,
           gamingItems,
           workItems
         };
       }
 
+      // Base de datos interna de 68 juegos y programas reales para "Can You RUN It · En Vivo"
+      const CAN_YOU_RUN_IT_DB = [
+        // --- JUEGOS (40) ---
+        { id: "gta-vi", name: "GTA VI", type: "game", tag: "AAA Ultra · Mundo Abierto", aliases: "gta 6 grand theft auto 6 grand theft auto vi rockstar", minCpu: 66, recCpu: 76, optCpu: 84, minGpu: 64, recGpu: 78, optGpu: 88, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, fpsProfile: "ultra", fpsScale: 0.88 },
+        { id: "gta-v", name: "GTA V / FiveM", type: "game", tag: "Mundo Abierto · Roleplay", aliases: "gta 5 fivem grand theft auto v rp", minCpu: 54, recCpu: 62, optCpu: 72, minGpu: 50, recGpu: 60, optGpu: 70, minVram: 4, optVram: 8, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, fpsProfile: "br", fpsScale: 1.12 },
+        { id: "warzone", name: "Call of Duty: Warzone", type: "game", tag: "Battle Royale · 1080p/1440p", aliases: "warzone cod black ops 6 mw3 modern warfare call of duty", minCpu: 58, recCpu: 68, optCpu: 76, minGpu: 56, recGpu: 68, optGpu: 78, minVram: 8, optVram: 12, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, fpsProfile: "br", fpsScale: 1.0 },
+        { id: "fortnite", name: "Fortnite", type: "game", tag: "Battle Royale · Competitivo", aliases: "fortnite epic games br", minCpu: 54, recCpu: 62, optCpu: 70, minGpu: 50, recGpu: 58, optGpu: 68, minVram: 4, optVram: 8, minRam: 16, recRam: 16, optRam: 16, needsGpu: true, fpsProfile: "esports", fpsScale: 0.72 },
+        { id: "valorant", name: "Valorant", type: "game", tag: "Esports · Altos FPS", aliases: "valorant val riot shooter", minCpu: 52, recCpu: 58, optCpu: 64, minGpu: 46, recGpu: 52, optGpu: 60, minVram: 4, optVram: 8, minRam: 8, recRam: 16, optRam: 16, needsGpu: false, fpsProfile: "esports", fpsScale: 1.05 },
+        { id: "cyberpunk-2077", name: "Cyberpunk 2077", type: "game", tag: "AAA Ultra · Ray Tracing", aliases: "cyberpunk cp2077 phantom liberty", minCpu: 62, recCpu: 72, optCpu: 82, minGpu: 62, recGpu: 74, optGpu: 86, minVram: 8, optVram: 12, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, fpsProfile: "ultra", fpsScale: 1.0 },
+        { id: "rdr2", name: "Red Dead Redemption 2", type: "game", tag: "AAA · Mundo Abierto", aliases: "rdr2 red dead 2 rockstar vaqueros", minCpu: 58, recCpu: 66, optCpu: 76, minGpu: 58, recGpu: 68, optGpu: 78, minVram: 8, optVram: 12, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, fpsProfile: "aaa", fpsScale: 1.05 },
+        { id: "forza-horizon-5", name: "Forza Horizon 5", type: "game", tag: "Carreras · Alta Fluidez", aliases: "forza forza horizon fh5 carros carreras", minCpu: 56, recCpu: 64, optCpu: 72, minGpu: 54, recGpu: 64, optGpu: 74, minVram: 8, optVram: 8, minRam: 16, recRam: 16, optRam: 16, needsGpu: true, fpsProfile: "br", fpsScale: 1.06 },
+        { id: "minecraft-shaders", name: "Minecraft (con Shaders)", type: "game", tag: "Sandbox · Shaders / Mods", aliases: "minecraft shaders bsl optifine iris fabric forge mods", minCpu: 58, recCpu: 66, optCpu: 74, minGpu: 58, recGpu: 68, optGpu: 78, minVram: 8, optVram: 12, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, fpsProfile: "aaa", fpsScale: 1.15 },
+        { id: "minecraft-vanilla", name: "Minecraft (Vanilla / Bedrock)", type: "game", tag: "Sandbox · Ligero", aliases: "minecraft java bedrock", minCpu: 50, recCpu: 54, optCpu: 60, minGpu: 40, recGpu: 50, optGpu: 56, minVram: 2, optVram: 4, minRam: 8, recRam: 16, optRam: 16, needsGpu: false, fpsProfile: "esports", fpsScale: 1.15 },
+        { id: "cs2", name: "Counter-Strike 2", type: "game", tag: "Esports · Shooter Táctico", aliases: "cs2 csgo counter strike valve", minCpu: 54, recCpu: 62, optCpu: 70, minGpu: 50, recGpu: 58, optGpu: 68, minVram: 4, optVram: 8, minRam: 16, recRam: 16, optRam: 16, needsGpu: true, fpsProfile: "esports", fpsScale: 0.88 },
+        { id: "lol", name: "League of Legends", type: "game", tag: "MOBA · Esports Ligero", aliases: "lol league riot moba", minCpu: 50, recCpu: 54, optCpu: 60, minGpu: 40, recGpu: 48, optGpu: 54, minVram: 2, optVram: 4, minRam: 8, recRam: 16, optRam: 16, needsGpu: false, fpsProfile: "esports", fpsScale: 1.2 },
+        { id: "apex-legends", name: "Apex Legends", type: "game", tag: "Battle Royale · Competitivo", aliases: "apex ea respawn", minCpu: 56, recCpu: 64, optCpu: 72, minGpu: 54, recGpu: 64, optGpu: 74, minVram: 6, optVram: 8, minRam: 16, recRam: 16, optRam: 16, needsGpu: true, fpsProfile: "br", fpsScale: 1.18 },
+        { id: "pubg", name: "PUBG: Battlegrounds", type: "game", tag: "Battle Royale", aliases: "pubg playerunknown", minCpu: 56, recCpu: 64, optCpu: 72, minGpu: 54, recGpu: 64, optGpu: 74, minVram: 6, optVram: 8, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, fpsProfile: "br", fpsScale: 1.1 },
+        { id: "ea-fc-25", name: "EA Sports FC 25", type: "game", tag: "Deportes · Fútbol", aliases: "fifa fc25 fc 25 fc 26 futbol ea sports", minCpu: 56, recCpu: 62, optCpu: 70, minGpu: 52, recGpu: 62, optGpu: 70, minVram: 6, optVram: 8, minRam: 16, recRam: 16, optRam: 16, needsGpu: true, fpsProfile: "br", fpsScale: 1.15 },
+        { id: "elden-ring", name: "Elden Ring", type: "game", tag: "Action RPG · AAA", aliases: "elden ring shadow of the erdtree fromsoftware souls", minCpu: 58, recCpu: 66, optCpu: 74, minGpu: 56, recGpu: 66, optGpu: 76, minVram: 8, optVram: 8, minRam: 16, recRam: 16, optRam: 16, needsGpu: true, fpsProfile: "aaa", fpsScale: 1.05 },
+        { id: "black-myth-wukong", name: "Black Myth: Wukong", type: "game", tag: "AAA Unreal 5 · Exigente", aliases: "wukong black myth mono ue5", minCpu: 64, recCpu: 74, optCpu: 82, minGpu: 64, recGpu: 78, optGpu: 88, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, fpsProfile: "ultra", fpsScale: 0.92 },
+        { id: "alan-wake-2", name: "Alan Wake 2", type: "game", tag: "AAA Ultra · Path Tracing", aliases: "alan wake remedy terror", minCpu: 64, recCpu: 74, optCpu: 82, minGpu: 66, recGpu: 78, optGpu: 88, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, fpsProfile: "ultra", fpsScale: 0.86 },
+        { id: "starfield", name: "Starfield", type: "game", tag: "RPG Espacial · AAA", aliases: "starfield bethesda", minCpu: 64, recCpu: 74, optCpu: 82, minGpu: 62, recGpu: 74, optGpu: 84, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, fpsProfile: "ultra", fpsScale: 0.95 },
+        { id: "hogwarts-legacy", name: "Hogwarts Legacy", type: "game", tag: "RPG · Mundo Abierto", aliases: "hogwarts harry potter magia", minCpu: 60, recCpu: 70, optCpu: 78, minGpu: 60, recGpu: 72, optGpu: 82, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, fpsProfile: "aaa", fpsScale: 0.98 },
+        { id: "witcher-3", name: "The Witcher 3 (Next-Gen)", type: "game", tag: "RPG · AAA", aliases: "witcher 3 geralt next gen", minCpu: 58, recCpu: 66, optCpu: 74, minGpu: 58, recGpu: 68, optGpu: 80, minVram: 8, optVram: 12, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, fpsProfile: "aaa", fpsScale: 1.02 },
+        { id: "marvel-rivals", name: "Marvel Rivals", type: "game", tag: "Hero Shooter · Unreal 5", aliases: "marvel rivals shooter", minCpu: 60, recCpu: 68, optCpu: 76, minGpu: 58, recGpu: 70, optGpu: 78, minVram: 8, optVram: 12, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, fpsProfile: "br", fpsScale: 0.96 },
+        { id: "overwatch-2", name: "Overwatch 2", type: "game", tag: "Hero Shooter · Esports", aliases: "ow2 overwatch blizzard", minCpu: 54, recCpu: 60, optCpu: 68, minGpu: 50, recGpu: 58, optGpu: 66, minVram: 4, optVram: 8, minRam: 16, recRam: 16, optRam: 16, needsGpu: true, fpsProfile: "esports", fpsScale: 0.85 },
+        { id: "rocket-league", name: "Rocket League", type: "game", tag: "Deportes · Esports", aliases: "rl rocket league carros", minCpu: 50, recCpu: 56, optCpu: 64, minGpu: 44, recGpu: 52, optGpu: 60, minVram: 4, optVram: 8, minRam: 8, recRam: 16, optRam: 16, needsGpu: false, fpsProfile: "esports", fpsScale: 1.08 },
+        { id: "rainbow-six", name: "Rainbow Six Siege", type: "game", tag: "Shooter Táctico · Esports", aliases: "r6 siege rainbow ubisoft", minCpu: 54, recCpu: 62, optCpu: 70, minGpu: 50, recGpu: 58, optGpu: 68, minVram: 4, optVram: 8, minRam: 16, recRam: 16, optRam: 16, needsGpu: true, fpsProfile: "esports", fpsScale: 0.92 },
+        { id: "rust", name: "Rust", type: "game", tag: "Supervivencia · Exige RAM/CPU", aliases: "rust facepunch survival", minCpu: 62, recCpu: 74, optCpu: 82, minGpu: 56, recGpu: 68, optGpu: 78, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, fpsProfile: "br", fpsScale: 0.92 },
+        { id: "tarkov", name: "Escape from Tarkov", type: "game", tag: "Shooter Táctico · 32GB RAM", aliases: "tarkov eft escape", minCpu: 66, recCpu: 78, optCpu: 86, minGpu: 58, recGpu: 70, optGpu: 80, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, fpsProfile: "aaa", fpsScale: 0.95 },
+        { id: "ark-ascended", name: "ARK: Survival Ascended", type: "game", tag: "Supervivencia UE5 · Ultra", aliases: "ark asa dinosaurios survival", minCpu: 64, recCpu: 74, optCpu: 84, minGpu: 66, recGpu: 78, optGpu: 88, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, fpsProfile: "ultra", fpsScale: 0.82 },
+        { id: "msfs-2024", name: "Microsoft Flight Simulator 2024", type: "game", tag: "Simulador · Ultra Exigente", aliases: "msfs flight simulator aviones fs2024", minCpu: 66, recCpu: 78, optCpu: 86, minGpu: 64, recGpu: 78, optGpu: 88, minVram: 8, optVram: 16, minRam: 16, recRam: 32, optRam: 64, needsGpu: true, fpsProfile: "ultra", fpsScale: 0.85 },
+        { id: "assetto-corsa", name: "Assetto Corsa Competizione", type: "game", tag: "SimRacing · Volante / VR", aliases: "assetto acc simracing carreras", minCpu: 58, recCpu: 68, optCpu: 76, minGpu: 56, recGpu: 68, optGpu: 78, minVram: 8, optVram: 12, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, fpsProfile: "br", fpsScale: 1.02 },
+        { id: "baldurs-gate-3", name: "Baldur's Gate 3", type: "game", tag: "RPG · AAA", aliases: "bg3 baldurs gate larian", minCpu: 60, recCpu: 70, optCpu: 78, minGpu: 56, recGpu: 68, optGpu: 78, minVram: 8, optVram: 12, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, fpsProfile: "aaa", fpsScale: 1.08 },
+        { id: "god-of-war", name: "God of War Ragnarök", type: "game", tag: "Acción · AAA", aliases: "gow god of war ragnarok kratos", minCpu: 58, recCpu: 68, optCpu: 76, minGpu: 58, recGpu: 70, optGpu: 80, minVram: 8, optVram: 12, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, fpsProfile: "aaa", fpsScale: 1.05 },
+        { id: "spider-man-2", name: "Marvel's Spider-Man 2", type: "game", tag: "Acción · Mundo Abierto", aliases: "spiderman spider man insomniac", minCpu: 60, recCpu: 70, optCpu: 78, minGpu: 60, recGpu: 72, optGpu: 82, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, fpsProfile: "aaa", fpsScale: 1.0 },
+        { id: "last-of-us", name: "The Last of Us Part I", type: "game", tag: "AAA · Alto Consumo VRAM", aliases: "tlou last of us naughty dog", minCpu: 62, recCpu: 72, optCpu: 80, minGpu: 60, recGpu: 74, optGpu: 84, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, fpsProfile: "ultra", fpsScale: 0.96 },
+        { id: "monster-hunter-wilds", name: "Monster Hunter Wilds", type: "game", tag: "AAA 2025 · Muy Exigente", aliases: "mh wilds monster hunter capcom", minCpu: 64, recCpu: 74, optCpu: 84, minGpu: 64, recGpu: 76, optGpu: 86, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, fpsProfile: "ultra", fpsScale: 0.9 },
+        { id: "roblox", name: "Roblox", type: "game", tag: "Sandbox · Muy Ligero", aliases: "roblox studio", minCpu: 48, recCpu: 54, optCpu: 60, minGpu: 38, recGpu: 46, optGpu: 54, minVram: 2, optVram: 4, minRam: 8, recRam: 16, optRam: 16, needsGpu: false, fpsProfile: "esports", fpsScale: 1.1 },
+        { id: "genshin-impact", name: "Genshin Impact", type: "game", tag: "Action RPG · Optimizado", aliases: "genshin hoyoverse anime", minCpu: 52, recCpu: 58, optCpu: 66, minGpu: 48, recGpu: 56, optGpu: 66, minVram: 4, optVram: 8, minRam: 16, recRam: 16, optRam: 16, needsGpu: false, fpsProfile: "br", fpsScale: 1.15 },
+        { id: "dota-2", name: "Dota 2", type: "game", tag: "MOBA · Esports", aliases: "dota 2 valve moba", minCpu: 52, recCpu: 58, optCpu: 66, minGpu: 44, recGpu: 52, optGpu: 60, minVram: 4, optVram: 8, minRam: 8, recRam: 16, optRam: 16, needsGpu: false, fpsProfile: "esports", fpsScale: 0.95 },
+        { id: "helldivers-2", name: "Helldivers 2", type: "game", tag: "Shooter Coop · AAA", aliases: "helldivers 2 sony", minCpu: 60, recCpu: 70, optCpu: 78, minGpu: 58, recGpu: 70, optGpu: 80, minVram: 8, optVram: 12, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, fpsProfile: "aaa", fpsScale: 1.02 },
+        { id: "resident-evil-4", name: "Resident Evil 4 Remake", type: "game", tag: "Survival Horror · AAA", aliases: "re4 resident evil capcom", minCpu: 56, recCpu: 66, optCpu: 74, minGpu: 56, recGpu: 68, optGpu: 78, minVram: 8, optVram: 12, minRam: 16, recRam: 16, optRam: 16, needsGpu: true, fpsProfile: "aaa", fpsScale: 1.12 },
+
+        // --- PROGRAMAS PROFESIONALES / DISEÑO / IA / ESTUDIO (28) ---
+        { id: "autocad", name: "AutoCAD (2D / 3D)", type: "program", tag: "Diseño CAD · Planos y 3D", aliases: "autocad cad autodesk arquitectura planos", minCpu: 56, recCpu: 64, optCpu: 74, minGpu: 50, recGpu: 60, optGpu: 72, minVram: 4, optVram: 8, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, workload: "cad" },
+        { id: "revit", name: "Autodesk Revit", type: "program", tag: "Arquitectura BIM · 32GB RAM", aliases: "revit bim arquitectura autodesk construccion", minCpu: 62, recCpu: 72, optCpu: 80, minGpu: 56, recGpu: 66, optGpu: 76, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "cad" },
+        { id: "solidworks", name: "SolidWorks", type: "program", tag: "Ingeniería Mecánica 3D", aliases: "solidworks solid ingenieria cad 3d", minCpu: 62, recCpu: 72, optCpu: 80, minGpu: 56, recGpu: 68, optGpu: 78, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "cad" },
+        { id: "premiere-pro", name: "Adobe Premiere Pro", type: "program", tag: "Edición de Video 1080p / 4K", aliases: "premiere adobe edicion video timeline", minCpu: 60, recCpu: 70, optCpu: 78, minGpu: 56, recGpu: 68, optGpu: 80, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "video" },
+        { id: "after-effects", name: "Adobe After Effects", type: "program", tag: "VFX / Motion · Exige 32GB RAM", aliases: "after effects ae motion graphics vfx adobe", minCpu: 64, recCpu: 74, optCpu: 84, minGpu: 58, recGpu: 70, optGpu: 80, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "video" },
+        { id: "davinci-resolve", name: "DaVinci Resolve Studio", type: "program", tag: "Edición 4K · Color Grading GPU", aliases: "davinci resolve blackmagic color video 4k", minCpu: 60, recCpu: 70, optCpu: 78, minGpu: 60, recGpu: 74, optGpu: 84, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "video" },
+        { id: "blender", name: "Blender (Cycles / 3D)", type: "program", tag: "Modelado y Render 3D GPU", aliases: "blender 3d cycles eevee render animacion", minCpu: 58, recCpu: 68, optCpu: 78, minGpu: 60, recGpu: 74, optGpu: 84, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "render3d" },
+        { id: "photoshop", name: "Adobe Photoshop", type: "program", tag: "Diseño Gráfico · Fotografía", aliases: "photoshop ps adobe diseno fotos", minCpu: 54, recCpu: 62, optCpu: 72, minGpu: 46, recGpu: 56, optGpu: 68, minVram: 4, optVram: 8, minRam: 16, recRam: 16, optRam: 32, needsGpu: false, workload: "design" },
+        { id: "illustrator", name: "Adobe Illustrator", type: "program", tag: "Diseño Vectorial", aliases: "illustrator ai vectores adobe", minCpu: 54, recCpu: 62, optCpu: 70, minGpu: 44, recGpu: 54, optGpu: 64, minVram: 4, optVram: 8, minRam: 16, recRam: 16, optRam: 32, needsGpu: false, workload: "design" },
+        { id: "lightroom", name: "Adobe Lightroom Classic", type: "program", tag: "Revelado RAW · IA Denoise", aliases: "lightroom lr fotografia raw", minCpu: 58, recCpu: 68, optCpu: 76, minGpu: 54, recGpu: 64, optGpu: 74, minVram: 6, optVram: 8, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "design" },
+        { id: "obs-studio", name: "OBS Studio (Streaming)", type: "program", tag: "Directos 1080p60 · NVENC", aliases: "obs stream twitch youtube kick grabar", minCpu: 56, recCpu: 66, optCpu: 74, minGpu: 54, recGpu: 64, optGpu: 74, minVram: 6, optVram: 8, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, workload: "stream" },
+        { id: "ollama-ia", name: "Ollama (IA Local / LLMs)", type: "program", tag: "IA Local · Alto Uso de VRAM", aliases: "ollama ia local llm llama deepseek qwen inteligencia artificial", minCpu: 60, recCpu: 70, optCpu: 78, minGpu: 62, recGpu: 76, optGpu: 86, minVram: 8, optVram: 16, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "ai" },
+        { id: "stable-diffusion", name: "Stable Diffusion / ComfyUI", type: "program", tag: "IA Generativa · Imágenes / Flux", aliases: "stable diffusion comfyui flux automatic1111 ia imagenes", minCpu: 58, recCpu: 68, optCpu: 76, minGpu: 64, recGpu: 78, optGpu: 88, minVram: 8, optVram: 16, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "ai" },
+        { id: "sketchup", name: "SketchUp Pro", type: "program", tag: "Modelado Arquitectónico", aliases: "sketchup arquitectura 3d interiores", minCpu: 56, recCpu: 64, optCpu: 74, minGpu: 52, recGpu: 62, optGpu: 72, minVram: 4, optVram: 8, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, workload: "cad" },
+        { id: "lumion", name: "Lumion / Enscape / D5 Render", type: "program", tag: "Render Arquitectónico Ray Tracing", aliases: "lumion enscape d5 render vray arquitectura", minCpu: 62, recCpu: 72, optCpu: 82, minGpu: 64, recGpu: 78, optGpu: 88, minVram: 8, optVram: 16, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "render3d" },
+        { id: "3ds-max", name: "Autodesk 3ds Max / Maya", type: "program", tag: "Animación y Render 3D Pro", aliases: "3ds max maya arnold vray autodesk", minCpu: 62, recCpu: 72, optCpu: 82, minGpu: 60, recGpu: 72, optGpu: 84, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "render3d" },
+        { id: "cinema-4d", name: "Cinema 4D", type: "program", tag: "Motion 3D · Redshift", aliases: "cinema 4d c4d redshift maxon", minCpu: 60, recCpu: 70, optCpu: 80, minGpu: 60, recGpu: 74, optGpu: 84, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "render3d" },
+        { id: "unreal-engine-5", name: "Unreal Engine 5", type: "program", tag: "Desarrollo 3D · Nanite / Lumen", aliases: "ue5 unreal engine desarrollo juegos", minCpu: 66, recCpu: 76, optCpu: 86, minGpu: 64, recGpu: 78, optGpu: 88, minVram: 8, optVram: 16, minRam: 32, recRam: 32, optRam: 64, needsGpu: true, workload: "render3d" },
+        { id: "unity-3d", name: "Unity 3D", type: "program", tag: "Desarrollo de Videojuegos", aliases: "unity c# juegos desarrollo", minCpu: 56, recCpu: 66, optCpu: 76, minGpu: 54, recGpu: 64, optGpu: 74, minVram: 6, optVram: 8, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, workload: "dev" },
+        { id: "capcut-pc", name: "CapCut PC", type: "program", tag: "Edición de Video Ágil", aliases: "capcut tiktok reels shorts video", minCpu: 52, recCpu: 60, optCpu: 68, minGpu: 46, recGpu: 56, optGpu: 66, minVram: 4, optVram: 8, minRam: 8, recRam: 16, optRam: 16, needsGpu: false, workload: "video" },
+        { id: "filmora-vegas", name: "Filmora / Vegas Pro", type: "program", tag: "Edición Video 1080p/4K", aliases: "filmora vegas sony vegas wondershare", minCpu: 56, recCpu: 64, optCpu: 74, minGpu: 52, recGpu: 62, optGpu: 72, minVram: 4, optVram: 8, minRam: 16, recRam: 16, optRam: 32, needsGpu: true, workload: "video" },
+        { id: "fl-studio", name: "FL Studio / Ableton Live", type: "program", tag: "Producción Musical · DAW", aliases: "fl studio ableton audio musica pro tools cubase daw", minCpu: 58, recCpu: 68, optCpu: 78, minGpu: 35, recGpu: 45, optGpu: 55, minVram: 2, optVram: 4, minRam: 16, recRam: 16, optRam: 32, needsGpu: false, workload: "audio" },
+        { id: "vscode-docker", name: "VS Code / Docker / Dev", type: "program", tag: "Programación · Contenedores", aliases: "vscode visual studio code docker python node cursor programacion", minCpu: 56, recCpu: 66, optCpu: 76, minGpu: 35, recGpu: 45, optGpu: 55, minVram: 2, optVram: 4, minRam: 16, recRam: 16, optRam: 32, needsGpu: false, workload: "dev" },
+        { id: "android-studio", name: "Android Studio", type: "program", tag: "Desarrollo Móvil · Emulador", aliases: "android studio kotlin java flutter emulador", minCpu: 60, recCpu: 70, optCpu: 78, minGpu: 40, recGpu: 50, optGpu: 60, minVram: 2, optVram: 4, minRam: 16, recRam: 32, optRam: 32, needsGpu: false, workload: "dev" },
+        { id: "matlab", name: "MATLAB / Simulink", type: "program", tag: "Ingeniería · Cálculo Científico", aliases: "matlab simulink ansys ingenieria datos", minCpu: 60, recCpu: 70, optCpu: 80, minGpu: 48, recGpu: 58, optGpu: 70, minVram: 4, optVram: 8, minRam: 16, recRam: 32, optRam: 32, needsGpu: false, workload: "dev" },
+        { id: "office-excel", name: "Microsoft Office / Excel", type: "program", tag: "Oficina · Estudio · Contabilidad", aliases: "office word excel powerpoint contabilidad zoom tareas escuela", minCpu: 48, recCpu: 54, optCpu: 60, minGpu: 30, recGpu: 40, optGpu: 50, minVram: 0, optVram: 2, minRam: 8, recRam: 16, optRam: 16, needsGpu: false, workload: "office" },
+        { id: "figma-canva", name: "Figma / Canva", type: "program", tag: "Diseño Web / UI · Navegador", aliases: "figma canva ui ux web diseno", minCpu: 50, recCpu: 58, optCpu: 66, minGpu: 38, recGpu: 48, optGpu: 58, minVram: 2, optVram: 4, minRam: 8, recRam: 16, optRam: 16, needsGpu: false, workload: "design" },
+        { id: "archicad-civil3d", name: "Archicad / Civil 3D", type: "program", tag: "Ingeniería Civil · BIM 3D", aliases: "archicad civil 3d topografia arquitectura bim", minCpu: 62, recCpu: 72, optCpu: 80, minGpu: 56, recGpu: 68, optGpu: 78, minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32, needsGpu: true, workload: "cad" }
+      ];
+
+      function normalizePerfText(str) {
+        return String(str || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .trim();
+      }
+
+      function searchCanYouRunItTitles(rawQuery) {
+        const q = normalizePerfText(rawQuery);
+        if (!q) return CAN_YOU_RUN_IT_DB.slice(0, 8);
+
+        const scored = [];
+        for (const entry of CAN_YOU_RUN_IT_DB) {
+          const nameNorm = normalizePerfText(entry.name);
+          const aliasNorm = normalizePerfText(entry.aliases);
+          const tagNorm = normalizePerfText(entry.tag);
+          let score = 0;
+
+          if (nameNorm === q) score = 100;
+          else if (nameNorm.startsWith(q)) score = 88;
+          else if (nameNorm.includes(q)) score = 74;
+          else if (aliasNorm.includes(q)) score = 62;
+          else if (tagNorm.includes(q)) score = 45;
+          else {
+            const words = q.split(/\s+/).filter((w) => w.length >= 2);
+            if (words.length > 1 && words.every((w) => nameNorm.includes(w) || aliasNorm.includes(w))) {
+              score = 55;
+            }
+          }
+
+          if (score > 0) scored.push({ entry, score });
+        }
+
+        scored.sort((a, b) => b.score - a.score || a.entry.name.localeCompare(b.entry.name, "es"));
+        return scored.slice(0, 8).map((s) => s.entry);
+      }
+
+      function classifyCustomTitle(rawTitle) {
+        const cleanTitle = String(rawTitle || "").trim().slice(0, 60);
+        const q = normalizePerfText(cleanTitle);
+
+        // Detectar programas de IA / Render / 3D / CAD / Video / Audio / Oficina
+        if (/(ia|ai|llm|gpt|deepseek|llama|diffusion|comfy|cuda|pytorch|tensorflow|neural)/i.test(q)) {
+          return {
+            id: `custom-${Date.now()}`,
+            name: cleanTitle,
+            type: "program",
+            tag: "IA / Cómputo GPU · Estimado",
+            minCpu: 60, recCpu: 70, optCpu: 78,
+            minGpu: 62, recGpu: 76, optGpu: 86,
+            minVram: 8, optVram: 16, minRam: 16, recRam: 32, optRam: 32,
+            needsGpu: true, workload: "ai", isCustom: true
+          };
+        }
+        if (/(render|3d|cad|bim|vray|corona|houdini|zbrush|keyshot|rhino|twinmotion|unreal|cinema|maya|solid|revit|arquitect)/i.test(q)) {
+          return {
+            id: `custom-${Date.now()}`,
+            name: cleanTitle,
+            type: "program",
+            tag: "Diseño 3D / Render · Estimado",
+            minCpu: 60, recCpu: 70, optCpu: 80,
+            minGpu: 58, recGpu: 72, optGpu: 82,
+            minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32,
+            needsGpu: true, workload: "render3d", isCustom: true
+          };
+        }
+        if (/(video|4k|8k|edit|edicion|vfx|premiere|davinci|after|sony|filmora|camtasia|stream|obs|grab)/i.test(q)) {
+          return {
+            id: `custom-${Date.now()}`,
+            name: cleanTitle,
+            type: "program",
+            tag: "Video / Streaming · Estimado",
+            minCpu: 58, recCpu: 68, optCpu: 78,
+            minGpu: 56, recGpu: 68, optGpu: 78,
+            minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32,
+            needsGpu: true, workload: "video", isCustom: true
+          };
+        }
+        if (/(excel|word|office|pdf|zoom|teams|contabil|factur|admin|point|clase|escuela|oficina|naveg)/i.test(q)) {
+          return {
+            id: `custom-${Date.now()}`,
+            name: cleanTitle,
+            type: "program",
+            tag: "Oficina / Estudio · Estimado",
+            minCpu: 48, recCpu: 54, optCpu: 60,
+            minGpu: 30, recGpu: 40, optGpu: 50,
+            minVram: 0, optVram: 2, minRam: 8, recRam: 16, optRam: 16,
+            needsGpu: false, workload: "office", isCustom: true
+          };
+        }
+        if (/(audio|music|daw|studio|midi|code|ide|python|sql|program|dev|docker|linux|vm|virtual|diseñ|disen|foto|corel|vector)/i.test(q)) {
+          return {
+            id: `custom-${Date.now()}`,
+            name: cleanTitle,
+            type: "program",
+            tag: "Productividad / Pro · Estimado",
+            minCpu: 56, recCpu: 66, optCpu: 76,
+            minGpu: 44, recGpu: 54, optGpu: 64,
+            minVram: 4, optVram: 8, minRam: 16, recRam: 16, optRam: 32,
+            needsGpu: false, workload: "dev", isCustom: true
+          };
+        }
+        if (/(remake|simulator|simulador|vr|ray tracing|shader|2025|2026|2027|ultra|next gen|unreal 5)/i.test(q)) {
+          return {
+            id: `custom-${Date.now()}`,
+            name: cleanTitle,
+            type: "game",
+            tag: "Juego Exigente AAA · Estimado",
+            minCpu: 62, recCpu: 72, optCpu: 82,
+            minGpu: 62, recGpu: 76, optGpu: 86,
+            minVram: 8, optVram: 12, minRam: 16, recRam: 32, optRam: 32,
+            needsGpu: true, fpsProfile: "ultra", fpsScale: 0.94, isCustom: true
+          };
+        }
+        if (/(2d|pixel|indie|retro|cartas|card|board|chess|ajedrez|terraria|stardew|hollow|undertale|among|fall guys)/i.test(q)) {
+          return {
+            id: `custom-${Date.now()}`,
+            name: cleanTitle,
+            type: "game",
+            tag: "Juego Ligero / Indie · Estimado",
+            minCpu: 50, recCpu: 54, optCpu: 60,
+            minGpu: 40, recGpu: 48, optGpu: 56,
+            minVram: 2, optVram: 4, minRam: 8, recRam: 16, optRam: 16,
+            needsGpu: false, fpsProfile: "esports", fpsScale: 1.05, isCustom: true
+          };
+        }
+
+        // Clasificación por defecto para cualquier juego moderno no listado
+        return {
+          id: `custom-${Date.now()}`,
+          name: cleanTitle,
+          type: "game",
+          tag: "Juego PC Moderno · Estimado",
+          minCpu: 58, recCpu: 68, optCpu: 76,
+          minGpu: 56, recGpu: 68, optGpu: 78,
+          minVram: 8, optVram: 12, minRam: 16, recRam: 16, optRam: 32,
+          needsGpu: true, fpsProfile: "aaa", fpsScale: 1.02, isCustom: true
+        };
+      }
+
+      function evaluateSinglePerfTitle(entry, report) {
+        const {
+          cpu,
+          hasDedicatedGpu,
+          ramGb,
+          gpuVram,
+          cpuScore,
+          cpuMult,
+          gpuMetrics,
+          gpuGamingScore,
+          gpuWorkScore
+        } = report;
+
+        const effectiveGpuScore = entry.type === "program" ? Math.max(gpuWorkScore, gpuGamingScore) : gpuGamingScore;
+
+        // Evaluar FPS 1080p y 1440p si es juego
+        let metricLine = "";
+        if (entry.type === "game") {
+          if (cpu && hasDedicatedGpu && gpuMetrics) {
+            let base1080 = gpuMetrics.aaa;
+            if (entry.fpsProfile === "esports") {
+              base1080 = Math.round(gpuMetrics.esports * (0.62 + cpuMult * 0.42));
+            } else if (entry.fpsProfile === "br") {
+              base1080 = Math.round((gpuMetrics.esports * 0.42 + gpuMetrics.aaa * 0.58) * (0.76 + cpuMult * 0.24));
+            } else if (entry.fpsProfile === "ultra") {
+              base1080 = Math.round(gpuMetrics.aaa * 0.84 * (0.85 + cpuMult * 0.15));
+            } else {
+              base1080 = Math.round(gpuMetrics.aaa * (0.82 + cpuMult * 0.18));
+            }
+            const ramPenalty = ramGb > 0 && ramGb < entry.recRam ? 0.88 : 1;
+            const fps1080 = Math.max(35, Math.round(base1080 * (entry.fpsScale || 1) * ramPenalty));
+            const ratio1440 = entry.fpsProfile === "esports" ? 0.8 : entry.fpsProfile === "br" ? 0.72 : 0.68;
+            const fps1440 = Math.max(25, Math.round(fps1080 * ratio1440));
+            metricLine = `FPS estimados: ~${fps1080} FPS (1080p) · ~${fps1440} FPS (1440p)`;
+          } else if (cpu && !hasDedicatedGpu && !entry.needsGpu) {
+            const igpu1080 = Math.round(65 * cpuMult * (entry.fpsScale || 1));
+            metricLine = `FPS con integrados: ~${igpu1080} FPS (1080p bajo) · GPU recomendada para 1440p`;
+          } else {
+            metricLine = "Selecciona CPU y tarjeta gráfica dedicada para calcular FPS exactos en 1080p y 1440p.";
+          }
+        }
+
+        // Detectar cuellos de botella concretos
+        const missingList = [];
+        let primaryUpgrade = null;
+
+        if (!cpu) {
+          missingList.push("un procesador");
+          primaryUpgrade = { action: "pick-cpu", label: "Elegir Procesador" };
+        }
+        if (entry.needsGpu && !hasDedicatedGpu) {
+          missingList.push(entry.optVram >= 12 ? "una gráfica RTX 5060 o 12GB+ VRAM" : "una gráfica dedicada (ej. RTX 5060)");
+          if (!primaryUpgrade) {
+            primaryUpgrade =
+              entry.optVram >= 12
+                ? { action: "upgrade-gpu-12gb", label: "Aplicar GPU 12GB+" }
+                : { action: "upgrade-gpu-rtx5060", label: "Aplicar RTX 5060" };
+          }
+        }
+
+        const needsMoreRam = ramGb === 0 || ramGb < entry.recRam;
+        const needsMoreGpu =
+          hasDedicatedGpu &&
+          (effectiveGpuScore < entry.recGpu || (entry.minVram >= 8 && gpuVram < entry.minVram));
+        const needsMoreVram = hasDedicatedGpu && entry.optVram >= 12 && gpuVram < 12 && effectiveGpuScore < entry.optGpu;
+        const needsMoreCpu = Boolean(cpu) && cpuScore < entry.recCpu;
+
+        // Determinar estado semáforo
+        let level = "fluido";
+        if (!cpu || (entry.needsGpu && !hasDedicatedGpu)) {
+          level = "justo";
+        } else if (
+          cpuScore >= entry.optCpu &&
+          (!entry.needsGpu || (effectiveGpuScore >= entry.optGpu && gpuVram >= Math.min(entry.optVram, 12))) &&
+          ramGb >= entry.optRam
+        ) {
+          level = "optimo";
+        } else if (
+          cpuScore >= entry.recCpu &&
+          (!entry.needsGpu || (effectiveGpuScore >= entry.recGpu && gpuVram >= entry.minVram)) &&
+          ramGb >= entry.recRam
+        ) {
+          level = "fluido";
+        } else if (
+          !entry.needsGpu &&
+          cpuScore >= entry.optCpu &&
+          ramGb >= entry.recRam
+        ) {
+          level = "optimo";
+        } else {
+          level = "justo";
+        }
+
+        // Métrica de fluidez para programas profesionales
+        if (entry.type === "program") {
+          const wl = entry.workload || "dev";
+          if (level === "optimo") {
+            const optText = {
+              video: `Timeline 4K en tiempo real y export acelerado por GPU (${gpuVram}GB VRAM / ${ramGb}GB RAM).`,
+              render3d: `Viewport 3D ultra fluido y renders rápidos en GPU (${gpuVram}GB VRAM).`,
+              cad: `Ensamblajes 3D complejos, planos pesados y multitarea sin pausas (${ramGb}GB RAM).`,
+              ai: `Corre modelos locales avanzados con aceleración GPU (${gpuVram}GB VRAM) y ${ramGb}GB RAM.`,
+              stream: `Streaming 1080p60 / 1440p sin caídas de FPS usando codificador dedicado.`,
+              design: `Capas, filtros IA y archivos pesados instantáneos con ${ramGb}GB RAM.`,
+              audio: `Decenas de pistas, plugins VST y baja latencia sin cortes.`,
+              office: `Respuesta instantánea en hojas pesadas, videollamadas y multitarea.`,
+              dev: `Compilaciones rápidas, contenedores Docker y emuladores sin lentitud.`
+            };
+            metricLine = `Fluidez: ${optText[wl] || optText.dev}`;
+          } else if (level === "fluido") {
+            const fluText = {
+              video: "Edición 1080p fluida y proyectos 4K moderados con proxies ligeros.",
+              render3d: "Viewport fluido y tiempos de render estables en escenas medianas.",
+              cad: "Planos 2D ágiles y modelado 3D intermedio con buen tiempo de respuesta.",
+              ai: `Corre modelos locales 7B–8B en GPU (${gpuVram}GB VRAM) de forma fluida.`,
+              stream: "Transmisiones estables en 1080p60 mientras juegas o grabas pantalla.",
+              design: "Flujo de trabajo ágil para diseño diario, vectores y edición fotográfica.",
+              audio: "Buen margen para proyectos musicales multipista e instrumentos virtuales.",
+              office: "Fluidez total para escuela, oficina, hojas de cálculo y videollamadas.",
+              dev: "Desarrollo fluido, compilación rápida y contenedores moderados."
+            };
+            metricLine = `Fluidez: ${fluText[wl] || fluText.dev}`;
+          } else {
+            metricLine = !cpu || (entry.needsGpu && !hasDedicatedGpu)
+              ? "Fluidez limitada: falta completar los componentes recomendados para acelerar este programa."
+              : "Fluidez básica (requisitos mínimos): puede presentar lentitud en proyectos pesados o renders largos.";
+          }
+        }
+
+        // Construir sugerencia concreta con botón rápido si falta potencia o no llega a Óptimo/Fluido
+        let suggestion = "";
+        if (level === "justo") {
+          const recs = [];
+          if (needsMoreRam) {
+            const targetRam = entry.recRam >= 32 ? "32GB RAM" : "16GB RAM";
+            recs.push(targetRam);
+            if (!primaryUpgrade) {
+              primaryUpgrade =
+                entry.recRam >= 32
+                  ? { action: "upgrade-ram-32", label: "Subir a 32GB RAM" }
+                  : { action: "upgrade-ram-16", label: "Subir a 16GB RAM" };
+            }
+          }
+          if (needsMoreGpu || needsMoreVram) {
+            const gpuRecText = entry.optVram >= 12 && gpuVram >= 8 ? "GPU 12GB/16GB VRAM" : "RTX 5060";
+            recs.push(gpuRecText);
+            if (!primaryUpgrade) {
+              primaryUpgrade =
+                gpuRecText === "RTX 5060"
+                  ? { action: "upgrade-gpu-rtx5060", label: "Aplicar RTX 5060" }
+                  : { action: "upgrade-gpu-12gb", label: "Aplicar GPU 12GB+" };
+            }
+          }
+          if (needsMoreCpu) {
+            recs.push("un procesador de gama superior");
+            if (!primaryUpgrade) {
+              primaryUpgrade = { action: "upgrade-cpu-pro", label: "Mejorar Procesador" };
+            }
+          }
+          const combinedRecs = missingList.length > 0 ? missingList : recs;
+          if (combinedRecs.length > 0) {
+            suggestion = `Para correrlo fluido te recomendamos subir a ${combinedRecs.slice(0, 2).join(" o ")}.`;
+          }
+        } else if (level === "fluido") {
+          // Opcional: sugerir salto a Óptimo si falta RAM 32GB o VRAM 12GB+
+          if (ramGb < entry.optRam && entry.optRam >= 32) {
+            suggestion = "Tip Pro: subir a 32GB RAM te lleva a nivel Óptimo en multitarea y proyectos pesados.";
+            primaryUpgrade = { action: "upgrade-ram-32", label: "Subir a 32GB RAM" };
+          } else if (entry.needsGpu && entry.optVram >= 12 && gpuVram < 12) {
+            suggestion = "Tip Pro: una gráfica de 12GB/16GB VRAM desbloquea calidad Ultra / 1440p.";
+            primaryUpgrade = { action: "upgrade-gpu-12gb", label: "Subir a GPU 12GB+" };
+          }
+        }
+
+        const reqSummary = `Recomendado: ${entry.recRam}GB RAM${entry.needsGpu ? ` · GPU ${entry.minVram >= 8 ? entry.minVram + "GB+" : "dedicada"}` : " · Gráficos integrados o GPU"}`;
+
+        return {
+          entry,
+          level,
+          metricLine,
+          reqSummary,
+          suggestion,
+          upgrade: primaryUpgrade
+        };
+      }
+
+      function renderPerfSearchResult(report) {
+        const resultBox = document.getElementById("perf-search-result");
+        if (!resultBox) return;
+
+        if (!state.perfSelectedEntry) {
+          resultBox.classList.add("hidden");
+          resultBox.innerHTML = "";
+          return;
+        }
+
+        const diag = evaluateSinglePerfTitle(state.perfSelectedEntry, report);
+        const statusMap = {
+          optimo: {
+            label: "🟢 Óptimo / Ultra Fluido",
+            badgeCls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+            borderCls: "border-emerald-500/35"
+          },
+          fluido: {
+            label: "🔵 Fluido / Recomendado",
+            badgeCls: "bg-sky-500/15 text-sky-300 border-sky-500/40",
+            borderCls: "border-sky-500/35"
+          },
+          justo: {
+            label: "🟡 Justo (Requisitos Mínimos)",
+            badgeCls: "bg-amber-500/15 text-amber-300 border-amber-500/40",
+            borderCls: "border-amber-500/40"
+          }
+        };
+        const st = statusMap[diag.level] || statusMap.fluido;
+        const icon = diag.entry.type === "program" ? "💼" : "🎮";
+
+        resultBox.classList.remove("hidden");
+        resultBox.innerHTML = `
+          <div class="rounded-xl border ${st.borderCls} bg-[#0B121E]/95 p-3 space-y-2 shadow-[0_10px_24px_-14px_rgba(34,211,238,0.45)]">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-bold text-[#F8FAFC] leading-snug">${icon} ${escapeHtml(diag.entry.name)}</span>
+                  ${
+                    diag.entry.isCustom
+                      ? `<span class="px-1.5 py-0.5 rounded bg-[#162744] border border-[#1E3A5F] text-[9px] font-medium text-[#22D3EE]">Clasificación auto</span>`
+                      : ""
+                  }
+                </div>
+                <p class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(diag.entry.tag)} · ${escapeHtml(diag.reqSummary)}</p>
+              </div>
+              <button
+                type="button"
+                id="btn-close-perf-result"
+                aria-label="Cerrar diagnóstico"
+                class="text-slate-500 hover:text-white text-xs px-1 cursor-pointer shrink-0"
+              >
+                ×
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-semibold ${st.badgeCls}">
+                ${st.label}
+              </span>
+            </div>
+
+            <p class="text-[11px] font-medium text-slate-200 leading-relaxed">
+              ${escapeHtml(diag.metricLine)}
+            </p>
+
+            ${
+              diag.suggestion
+                ? `<div class="pt-2 border-t border-[#1E3A5F]/75 space-y-1.5">
+                    <p class="text-[11px] text-amber-200/95 leading-snug">${escapeHtml(diag.suggestion)}</p>
+                    ${
+                      diag.upgrade
+                        ? `<button
+                            type="button"
+                            data-perf-upgrade="${escapeHtml(diag.upgrade.action)}"
+                            class="perf-upgrade-btn inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1E62D0] hover:bg-[#2570EA] border border-[#22D3EE]/50 text-[11px] font-semibold text-white transition-colors cursor-pointer"
+                          >
+                            <span>⚡ ${escapeHtml(diag.upgrade.label)}</span>
+                          </button>`
+                        : ""
+                    }
+                  </div>`
+                : ""
+            }
+          </div>
+        `;
+
+        const closeBtn = document.getElementById("btn-close-perf-result");
+        if (closeBtn) {
+          closeBtn.addEventListener("click", () => {
+            state.perfSelectedEntry = null;
+            state.perfSearchQuery = "";
+            const inputEl = document.getElementById("perf-title-search");
+            const clearEl = document.getElementById("btn-clear-perf-search");
+            if (inputEl) inputEl.value = "";
+            if (clearEl) clearEl.classList.add("hidden");
+            renderPerfSearchResult(report);
+          });
+        }
+
+        resultBox.querySelectorAll(".perf-upgrade-btn").forEach((btn) => {
+          btn.addEventListener("click", () => applyPerfUpgrade(btn.dataset.perfUpgrade));
+        });
+      }
+
+      function renderPerfSearchDropdown(rawQuery) {
+        const dropdown = document.getElementById("perf-search-dropdown");
+        const inputEl = document.getElementById("perf-title-search");
+        if (!dropdown || !inputEl) return;
+
+        const q = String(rawQuery || "").trim();
+        const matches = searchCanYouRunItTitles(q);
+
+        if (!q && document.activeElement !== inputEl) {
+          dropdown.classList.add("hidden");
+          inputEl.setAttribute("aria-expanded", "false");
+          return;
+        }
+
+        let html = matches
+          .map((entry) => {
+            const icon = entry.type === "program" ? "💼" : "🎮";
+            return `
+              <button
+                type="button"
+                role="option"
+                data-perf-entry-id="${escapeHtml(entry.id)}"
+                class="perf-suggest-item w-full text-left px-3 py-2 hover:bg-[#162744] transition-colors flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span class="text-xs font-medium text-[#F8FAFC] truncate">${icon} ${escapeHtml(entry.name)}</span>
+                <span class="text-[10px] text-slate-400 whitespace-nowrap shrink-0">${escapeHtml(entry.tag.split("·")[0].trim())}</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        if (q.length >= 2 && !matches.some((m) => normalizePerfText(m.name) === normalizePerfText(q))) {
+          html += `
+            <button
+              type="button"
+              role="option"
+              data-perf-custom-query="${escapeHtml(q)}"
+              class="perf-suggest-custom w-full text-left px-3 py-2 bg-[#0F1B30] hover:bg-[#162744] transition-colors flex items-center justify-between gap-2 cursor-pointer"
+            >
+              <span class="text-xs font-semibold text-[#22D3EE] truncate">⚡ Evaluar "${escapeHtml(q)}"</span>
+              <span class="text-[10px] text-slate-400 whitespace-nowrap shrink-0">Auto-clasificar</span>
+            </button>
+          `;
+        }
+
+        if (!html) {
+          dropdown.classList.add("hidden");
+          inputEl.setAttribute("aria-expanded", "false");
+          return;
+        }
+
+        dropdown.innerHTML = html;
+        dropdown.classList.remove("hidden");
+        inputEl.setAttribute("aria-expanded", "true");
+
+        dropdown.querySelectorAll(".perf-suggest-item").forEach((btn) => {
+          btn.addEventListener("mousedown", (e) => {
+            e.preventDefault();
+            const picked = CAN_YOU_RUN_IT_DB.find((x) => x.id === btn.dataset.perfEntryId);
+            if (picked) selectPerfSearchEntry(picked);
+          });
+        });
+
+        const customBtn = dropdown.querySelector(".perf-suggest-custom");
+        if (customBtn) {
+          customBtn.addEventListener("mousedown", (e) => {
+            e.preventDefault();
+            const customEntry = classifyCustomTitle(customBtn.dataset.perfCustomQuery);
+            selectPerfSearchEntry(customEntry);
+          });
+        }
+      }
+
+      function selectPerfSearchEntry(entry) {
+        if (!entry) return;
+        state.perfSelectedEntry = entry;
+        state.perfSearchQuery = entry.name;
+        const inputEl = document.getElementById("perf-title-search");
+        const clearEl = document.getElementById("btn-clear-perf-search");
+        const dropdown = document.getElementById("perf-search-dropdown");
+        if (inputEl) {
+          inputEl.value = entry.name;
+          inputEl.setAttribute("aria-expanded", "false");
+        }
+        if (clearEl) clearEl.classList.remove("hidden");
+        if (dropdown) dropdown.classList.add("hidden");
+        renderCanYouRunItPanel();
+      }
+
+      function submitPerfTitleSearch() {
+        const inputEl = document.getElementById("perf-title-search");
+        const raw = inputEl ? inputEl.value.trim() : "";
+        if (!raw) {
+          renderPerfSearchDropdown("");
+          return;
+        }
+        const matches = searchCanYouRunItTitles(raw);
+        const exact = matches.find((m) => normalizePerfText(m.name) === normalizePerfText(raw));
+        if (exact) {
+          selectPerfSearchEntry(exact);
+        } else if (matches.length > 0 && normalizePerfText(matches[0].name).includes(normalizePerfText(raw))) {
+          selectPerfSearchEntry(matches[0]);
+        } else if (matches.length > 0 && normalizePerfText(matches[0].aliases).includes(normalizePerfText(raw))) {
+          selectPerfSearchEntry(matches[0]);
+        } else {
+          selectPerfSearchEntry(classifyCustomTitle(raw));
+        }
+      }
+
       function applyPerfUpgrade(action) {
+        if (action === "upgrade-ram-16") {
+          const compatRam = getCompatibleItemsForCategory("RAM")
+            .filter((item) => parseCapacityGb(item.nombre) >= 16)
+            .sort((a, b) => a.precio_publico - b.precio_publico);
+
+          if (compatRam.length > 0) {
+            const best16 = compatRam[0];
+            state.selected.RAM = best16;
+            showNotice(`Memoria actualizada a ${best16.nombre} para cumplir con los requisitos recomendados.`, "success");
+            renderAll();
+            return;
+          }
+          action = "upgrade-ram-32";
+        }
+
         if (action === "upgrade-ram-32") {
           const compatRam = getCompatibleItemsForCategory("RAM")
             .filter((item) => parseCapacityGb(item.nombre) >= 32)
@@ -4393,6 +5111,26 @@
           return;
         }
 
+        if (action === "upgrade-gpu-rtx5060") {
+          const compatGpu = getCompatibleItemsForCategory("GPU").filter((item) => !item.es_incluido);
+          const rtx5060 = compatGpu.find((item) => /5060/i.test(item.nombre));
+          const fallbackGpu = compatGpu
+            .filter((item) => parseCapacityGb(item.nombre) >= 8)
+            .sort((a, b) => a.precio_publico - b.precio_publico)[0];
+          const chosenGpu = rtx5060 || fallbackGpu;
+
+          if (chosenGpu && (!state.selected.GPU || state.selected.GPU.id !== chosenGpu.id)) {
+            state.selected.GPU = chosenGpu;
+            showNotice(
+              `Gráfica actualizada a ${chosenGpu.nombre} para correr tus juegos y programas con fluidez.`,
+              "success"
+            );
+            renderAll();
+            return;
+          }
+          action = "upgrade-gpu-12gb";
+        }
+
         if (action === "upgrade-gpu-12gb") {
           const compatGpu = getCompatibleItemsForCategory("GPU")
             .filter((item) => !item.es_incluido && parseCapacityGb(item.nombre) >= 12)
@@ -4409,6 +5147,27 @@
             return;
           }
           action = "pick-gpu";
+        }
+
+        if (action === "upgrade-cpu-pro") {
+          const mobo = state.selected["Tarjeta Madre"];
+          const currentCpuPrice = state.selected.CPU ? state.selected.CPU.precio_publico : 0;
+          const allCpus = state.catalog.filter((c) => c.categoria === "CPU");
+          const sameSocketCpus = mobo
+            ? allCpus.filter((c) => tokensInclude(mobo.socket, c.socket))
+            : allCpus;
+          const strongerCpus = sameSocketCpus
+            .filter((c) => getCpuScore(c) >= 1.0 && c.precio_publico > currentCpuPrice)
+            .sort((a, b) => a.precio_publico - b.precio_publico);
+
+          if (strongerCpus.length > 0) {
+            const nextCpu = strongerCpus[0];
+            state.selected.CPU = nextCpu;
+            showNotice(`Procesador actualizado a ${nextCpu.nombre} para mayor fluidez y rendimiento.`, "success");
+            renderAll();
+            return;
+          }
+          action = "pick-cpu";
         }
 
         if (action === "pick-gpu") {
@@ -4454,6 +5213,7 @@
 
         const report = evaluateCanYouRunIt();
         fpsTierLabel.textContent = report.tierSummary;
+        renderPerfSearchResult(report);
 
         // Indicador compacto del trío CPU · GPU · RAM
         if (hwStrip) {
@@ -6241,6 +7001,96 @@
         return { label: "Precisión / Sensor", pct: baseByTier };
       }
 
+      function getShortModelName(item) {
+        if (!item || !item.nombre) return "";
+        let name = String(item.nombre).trim();
+        const cat = item.categoria || "";
+
+        // Limpiar paréntesis técnicos largos conservando resoluciones clave en monitores
+        if (cat === "Monitor") {
+          name = name.replace(/\s*\((?!2K|4K)[^)]*\)/gi, "");
+        } else {
+          name = name.replace(/\s*\([^)]*\)/g, "");
+        }
+
+        // Quitar términos técnicos (sockets, DDR, PCIe, Watts individuales fuera de fuentes, etc.)
+        name = name
+          .replace(/\b(?:Socket\s+)?(?:AM4|AM5|LGA\s?1700|LGA\s?1851|LGA\s?1200)\b/gi, "")
+          .replace(/\bDDR[45]\b/gi, "")
+          .replace(/\bGDDR\d+X?\b/gi, "")
+          .replace(/\b\d{4,5}\s*MHz\b/gi, "")
+          .replace(/\b(?:Micro-ATX|Mini-ITX|E-ATX|ATX\s*3\.\d|ATX)\b/gi, "")
+          .replace(/\b(?:M\.2|PCIe\s*\d(?:\.\d)?|NVMe)\b/gi, "")
+          .replace(/\b80\+\s*(?:White|Bronze|Silver|Gold|Platinum|Titanium)\b/gi, "")
+          .replace(/\b(?:Full\s+|Semi-)?Modular\b/gi, "")
+          .replace(/\b(?:Vidrio Templado|Mesh)\b/gi, "")
+          .replace(/\s{2,}/g, " ")
+          .replace(/[\s/·-]+$/g, "")
+          .trim();
+
+        if (cat !== "Fuente") {
+          name = name.replace(/\b\d{2,4}\s*W\b/gi, "").replace(/\s{2,}/g, " ").trim();
+        }
+
+        if (name.length > 46) {
+          name = name.slice(0, 45).trimEnd() + "…";
+        }
+        return name || item.nombre;
+      }
+
+      function applyViewModeUI() {
+        const isPro = state.viewMode === "pro";
+
+        const simpleBtn = document.getElementById("btn-view-mode-simple");
+        const proBtn = document.getElementById("btn-view-mode-pro");
+        const activeClasses =
+          "view-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer bg-gradient-to-r from-[#1E62D0] to-[#1A54B5] text-white border border-[#22D3EE]/50 shadow-[0_0_16px_rgba(30,98,208,0.3)]";
+        const inactiveClasses =
+          "view-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer text-slate-400 hover:text-white border border-transparent";
+
+        if (simpleBtn) {
+          simpleBtn.setAttribute("aria-pressed", isPro ? "false" : "true");
+          simpleBtn.className = isPro ? inactiveClasses : activeClasses;
+        }
+        if (proBtn) {
+          proBtn.setAttribute("aria-pressed", isPro ? "true" : "false");
+          proBtn.className = isPro ? activeClasses : inactiveClasses;
+        }
+
+        const hintEl = document.getElementById("view-mode-hint");
+        if (hintEl) {
+          hintEl.textContent = isPro
+            ? "Modo técnico activo · Mostrando sockets, compatibilidad, Watts y métricas de rendimiento"
+            : "Vista limpia y compacta · Activa Modo Pro para ver Watts, sockets y métricas técnicas";
+        }
+
+        // Paneles técnicos secundarios visibles únicamente en Modo Pro
+        const proOnlyPanelIds = [
+          "viz-tech-metrics-panel",
+          "viz-fps-panel",
+          "summary-watts-panel",
+          "can-you-run-it-panel"
+        ];
+        proOnlyPanelIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle("hidden", !isPro);
+        });
+
+        // Ocultar opción de ordenar por Watts en Vista Simple
+        const sortSelect = document.getElementById("sort-component");
+        if (sortSelect) {
+          const wattsOption = sortSelect.querySelector('option[value="watts-asc"]');
+          if (wattsOption) {
+            wattsOption.hidden = !isPro;
+            wattsOption.disabled = !isPro;
+          }
+          if (!isPro && state.sortBy === "watts-asc") {
+            state.sortBy = "price-asc";
+            sortSelect.value = "price-asc";
+          }
+        }
+      }
+
       function updateStepsScrollArrows() {
         const nav = document.getElementById("steps-nav");
         const leftBtn = document.getElementById("btn-steps-scroll-left");
@@ -6360,7 +7210,9 @@
           `;
         }
 
-        if (contextHtml) {
+        const isSimpleView = state.viewMode !== "pro";
+
+        if (contextHtml && !isSimpleView) {
           filterContext.innerHTML = contextHtml;
           filterContext.classList.remove("hidden");
           const changeCpuBtn = document.getElementById("ctx-change-cpu");
@@ -6511,6 +7363,11 @@
 
         const currentSelected = state.selected[step.key];
 
+        // Ajustar densidad de la cuadrícula según Vista Simple vs Modo Pro
+        grid.className = isSimpleView
+          ? "mt-5 px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5"
+          : "mt-5 px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-4";
+
         grid.innerHTML = items
           .map((item) => {
             const isChosen = currentSelected && currentSelected.id === item.id;
@@ -6519,7 +7376,75 @@
             const badge = getComponentBadge(item);
             const level = getComponentPowerLevel(item);
 
-            // Metadatos técnicos limpios con separadores ·
+            const cardBorder = isChosen
+              ? "border-[#22D3EE] bg-[#162744]/90 shadow-[0_0_22px_rgba(34,211,238,0.13)]"
+              : !isSimpleView && isPsuUnderpowered
+              ? "border-red-500/40 bg-[#121B2E]/85 hover:border-red-400/65"
+              : "border-[#1E3A5F] bg-[#121B2E]/85 hover:border-[#22D3EE]/55";
+
+            const mediaHtml = item.imagen_url
+              ? `<div class="w-full h-full rounded-lg bg-slate-950/70 p-1.5 flex items-center justify-center overflow-hidden">
+                  <img
+                    src="${escapeHtml(item.imagen_url)}"
+                    alt="${escapeHtml(item.nombre)}"
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    class="max-w-full max-h-full object-contain rounded-md brightness-[0.92] contrast-[1.06] transition-transform duration-300 group-hover:scale-[1.04]"
+                    onerror="this.parentElement.classList.add('hidden'); this.parentElement.nextElementSibling.classList.remove('hidden');"
+                  />
+                </div>
+                <div class="hidden w-full h-full flex items-center justify-center">${getCategorySvg(item.categoria)}</div>`
+              : `<div class="w-full h-full flex items-center justify-center">${getCategorySvg(item.categoria)}</div>`;
+
+            // Precio limpio al cliente (sin mención de margen ni comisión)
+            const priceCaption =
+              item.es_incluido && item.precio_publico === 0
+                ? "Incluido con CPU"
+                : "Precio final MXN";
+
+            if (isSimpleView) {
+              const shortName = getShortModelName(item);
+              return `
+                <article
+                  class="group glass-card-interactive min-w-0 rounded-xl border p-3.5 flex flex-col justify-between gap-3 transition-all ${cardBorder}"
+                >
+                  <div class="space-y-2.5 min-w-0">
+                    <div class="relative w-full h-28 bg-slate-900/90 border border-slate-700/50 rounded-xl p-2 overflow-hidden flex items-center justify-center shadow-[inset_0_0_20px_rgba(2,6,23,0.55)]">
+                      ${mediaHtml}
+                      <div class="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-t from-slate-950/30 via-transparent to-slate-950/10"></div>
+                    </div>
+                    <h4
+                      class="font-display text-sm font-semibold text-[#F8FAFC] leading-snug line-clamp-2 min-h-[2.5rem]"
+                      title="${escapeHtml(item.nombre)}"
+                    >
+                      ${escapeHtml(shortName)}
+                    </h4>
+                  </div>
+
+                  <div class="pt-2.5 border-t border-[#1E3A5F]/80 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="font-mono-num text-sm sm:text-base font-bold text-[#F8FAFC] truncate">${formatMXN(item.precio_publico)}</p>
+                      <p class="text-[10px] text-slate-400 font-mono-num">${item.es_incluido && item.precio_publico === 0 ? "Incluido" : "MXN"}</p>
+                    </div>
+
+                    <button
+                      type="button"
+                      data-item-id="${escapeHtml(item.id)}"
+                      class="select-part-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                        isChosen
+                          ? "bg-[#1E62D0] text-white border border-[#22D3EE]/60 hover:bg-[#2570EA]"
+                          : "bg-[#0B121E]/90 text-slate-200 border border-[#1E3A5F] hover:border-[#22D3EE] hover:text-white"
+                      }"
+                    >
+                      ${isChosen ? "Seleccionado ✓" : "Seleccionar"}
+                    </button>
+                  </div>
+                </article>
+              `;
+            }
+
+            // MODO PRO: Metadatos técnicos completos (sockets, DDR, Watts, barras y etiquetas)
             const specs = [];
             if (item.marca && item.marca !== "Otras") {
               specs.push(item.marca);
@@ -6544,33 +7469,6 @@
                 specs.push(`${item.watts} W est.`);
               }
             }
-
-            const cardBorder = isChosen
-              ? "border-[#22D3EE] bg-[#162744]/90 shadow-[0_0_22px_rgba(34,211,238,0.13)]"
-              : isPsuUnderpowered
-              ? "border-red-500/40 bg-[#121B2E]/85 hover:border-red-400/65"
-              : "border-[#1E3A5F] bg-[#121B2E]/85 hover:border-[#22D3EE]/55";
-
-            const mediaHtml = item.imagen_url
-              ? `<div class="w-full h-full rounded-lg bg-slate-950/70 p-1.5 flex items-center justify-center overflow-hidden">
-                  <img
-                    src="${escapeHtml(item.imagen_url)}"
-                    alt="${escapeHtml(item.nombre)}"
-                    loading="lazy"
-                    decoding="async"
-                    referrerpolicy="no-referrer"
-                    class="max-w-full max-h-full object-contain rounded-md brightness-[0.92] contrast-[1.06] transition-transform duration-300 group-hover:scale-[1.04]"
-                    onerror="this.parentElement.classList.add('hidden'); this.parentElement.nextElementSibling.classList.remove('hidden');"
-                  />
-                </div>
-                <div class="hidden w-full h-full flex items-center justify-center">${getCategorySvg(item.categoria)}</div>`
-              : `<div class="w-full h-full flex items-center justify-center">${getCategorySvg(item.categoria)}</div>`;
-
-            // Precio limpio al cliente (sin mención de margen ni comisión)
-            const priceCaption =
-              item.es_incluido && item.precio_publico === 0
-                ? "Incluido con CPU"
-                : "Precio final MXN";
 
             const badgeHtml = badge
               ? `<span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-md text-[10px] font-semibold tracking-tight backdrop-blur-sm ${badge.cls}">${badge.text}</span>`
@@ -6894,12 +7792,13 @@
               `;
             }
 
+            const displayItemName = state.viewMode === "pro" ? item.nombre : getShortModelName(item);
             return `
               <div class="py-2.5 flex items-start justify-between gap-3 text-xs">
                 <div class="min-w-0 flex-1">
                   <p class="text-[11px] text-slate-400">${escapeHtml(step.shortLabel)}${step.optional ? " · Periférico" : ""}</p>
                   <p class="text-[#F8FAFC] font-medium truncate mt-0.5" title="${escapeHtml(item.nombre)}">
-                    ${escapeHtml(item.nombre)}
+                    ${escapeHtml(displayItemName)}
                   </p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -7915,6 +8814,7 @@
       }
 
       function renderAll() {
+        applyViewModeUI();
         renderSmartBudgetControls();
         updateHeroStarBuildPrice();
         renderCaseVisualizer();
@@ -8235,6 +9135,17 @@
           }
         });
 
+        // Interruptor Vista Simple (por defecto) / Modo Pro
+        document.querySelectorAll(".view-mode-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const nextMode = btn.dataset.viewMode === "pro" ? "pro" : "simple";
+            if (state.viewMode !== nextMode) {
+              state.viewMode = nextMode;
+              renderAll();
+            }
+          });
+        });
+
         // Interruptor de avance automático entre categorías
         const autoAdvanceToggle = document.getElementById("toggle-auto-advance");
         if (autoAdvanceToggle) {
@@ -8327,6 +9238,62 @@
             renderCanYouRunItPanel();
           });
         });
+
+        // Buscador interactivo con autocompletado dentro de "Can You RUN It · En Vivo"
+        const perfSearchInput = document.getElementById("perf-title-search");
+        const perfSearchClear = document.getElementById("btn-clear-perf-search");
+        const perfSearchSubmit = document.getElementById("btn-submit-perf-search");
+        const perfSearchDropdown = document.getElementById("perf-search-dropdown");
+
+        if (perfSearchInput) {
+          perfSearchInput.addEventListener("focus", () => {
+            renderPerfSearchDropdown(perfSearchInput.value);
+          });
+
+          perfSearchInput.addEventListener("input", () => {
+            const val = perfSearchInput.value;
+            state.perfSearchQuery = val;
+            if (perfSearchClear) {
+              perfSearchClear.classList.toggle("hidden", !val.trim());
+            }
+            renderPerfSearchDropdown(val);
+          });
+
+          perfSearchInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              submitPerfTitleSearch();
+            } else if (e.key === "Escape") {
+              if (perfSearchDropdown) perfSearchDropdown.classList.add("hidden");
+              perfSearchInput.setAttribute("aria-expanded", "false");
+            }
+          });
+
+          perfSearchInput.addEventListener("blur", () => {
+            setTimeout(() => {
+              if (perfSearchDropdown) perfSearchDropdown.classList.add("hidden");
+              perfSearchInput.setAttribute("aria-expanded", "false");
+            }, 160);
+          });
+        }
+
+        if (perfSearchSubmit) {
+          perfSearchSubmit.addEventListener("click", submitPerfTitleSearch);
+        }
+
+        if (perfSearchClear) {
+          perfSearchClear.addEventListener("click", () => {
+            state.perfSearchQuery = "";
+            state.perfSelectedEntry = null;
+            if (perfSearchInput) {
+              perfSearchInput.value = "";
+              perfSearchInput.focus();
+            }
+            perfSearchClear.classList.add("hidden");
+            if (perfSearchDropdown) perfSearchDropdown.classList.add("hidden");
+            renderCanYouRunItPanel();
+          });
+        }
 
         // Accesos directos en el Hero
         const heroPresetBtn = document.getElementById("btn-preset-hero");
